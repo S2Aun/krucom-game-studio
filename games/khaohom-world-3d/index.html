@@ -7,6 +7,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="theme-color" content="#0e4230">
+<meta name="color-scheme" content="light only">
 <title>โลกผจญภัย การเรียนรู้ ป.1–ป.6 • น้องข้าวหอม (BG Model Style)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -14,6 +15,7 @@
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 :root{
+  color-scheme:light only;
   --ink:#12382c;--ink-soft:#2c5e4b;
   --panel:linear-gradient(155deg,rgba(14,64,48,.92),rgba(8,38,29,.90));
   --panel-border:rgba(166,247,214,.62);
@@ -130,9 +132,9 @@ body.home #scene{pointer-events:none}
 #tools i{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:22px;border:2.5px solid #ffefb3;background:linear-gradient(180deg,#1f7d5b,#0d4531);box-shadow:0 4px 0 #07291d,0 6px 14px rgba(0,0,0,.32)}
 
 #touchPad{display:none;bottom:calc(var(--gap) + var(--safe-b));left:calc(var(--gap) + var(--safe-l));align-items:flex-end;gap:12px}
-#stick{width:112px;height:112px;border-radius:50%;background:rgba(10,44,34,.55);backdrop-filter:blur(4px);border:3px solid rgba(255,255,255,.85);position:relative;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.28)}
+#stick{width:108px;height:108px;border-radius:50%;background:rgba(10,44,34,.55);backdrop-filter:blur(4px);border:3px solid rgba(255,255,255,.85);position:relative;touch-action:none;box-shadow:0 6px 16px rgba(0,0,0,.28)}
 #stick i{position:absolute;inset:25%;border-radius:50%;background:radial-gradient(circle at 35% 25%,#fff,#b5f5d8);border:2px solid #fff;box-shadow:0 3px 8px rgba(0,0,0,.25)}
-#jumpTouch{width:68px;height:68px;border-radius:50%;font-size:14px;font-weight:900;padding:0}
+#jumpTouch{display:none;bottom:calc(84px + var(--safe-b));right:calc(var(--gap) + var(--safe-r));width:64px;height:64px;border-radius:50%;font-size:13px;font-weight:900;padding:0;place-items:center}
 
 #notice{position:fixed;left:50%;top:calc(16% + var(--safe-t));transform:translateX(-50%);background:rgba(10,42,32,.94);border:2px solid #8ef5c8;border-radius:99px;padding:9px 20px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:20;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis;box-shadow:0 8px 24px rgba(0,0,0,.35)}
 
@@ -262,7 +264,7 @@ dialog.cert{width:min(820px,96vw);max-width:none;padding:56px 18px 18px;backgrou
 }
 
 /* Touch & Narrow Portrait Layout: Reserve 3D character window above Lobby picker */
-@media(pointer:coarse),(max-width:860px){#controlsHint,#actionBtn kbd,#camHint{display:none}#touchPad{display:flex}}
+@media(pointer:coarse),(max-width:860px){#controlsHint,#actionBtn kbd,#camHint{display:none}#touchPad{display:flex}#jumpTouch{display:grid}}
 @media(max-width:860px){
   #lobby{display:flex;flex-direction:column;justify-content:flex-start;align-items:center;padding:calc(12px + var(--safe-t)) calc(12px + var(--safe-r)) calc(28px + var(--safe-b)) calc(12px + var(--safe-l))}
   #brand{position:relative;top:0;left:0;transform:none;max-width:100%;margin:4px auto 155px}
@@ -274,11 +276,40 @@ dialog.cert{width:min(820px,96vw);max-width:none;padding:56px 18px 18px;backgrou
   #fittingRoom{min-height:220px}
   #shopCards{grid-template-columns:repeat(2,1fr)}
 }
+@media(max-width:600px){
+  /* Top HUD Portrait: Clean 2-column split (Left: Profile+Quest, Right: 2-row Stats+Location) */
+  #hudLeft{max-width:47vw;gap:6px}
+  #profileBtn{min-height:46px;padding:5px 10px 5px 6px;gap:7px}
+  #lvBadge{width:36px;height:36px;font-size:11px;border-width:2px}
+  #who{font-size:13px}
+  #xpTxt{font-size:10px}
+  #questBox{min-height:auto;padding:7px 10px}
+  #questBox .qhead{font-size:11px;margin-bottom:3px}
+  #goalTxt{font-size:12px;gap:5px}
+
+  #hudRight{max-width:49vw;gap:6px}
+  #statRow{flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:176px}
+  .stat-pill{min-height:36px;padding:3px 9px;font-size:13px;gap:4px}
+  .icon-btn{width:36px;height:36px;font-size:16px}
+
+  /* Move Location pill cleanly under Top-Right stats so it NEVER collides with Profile or Coins */
+  #location{top:calc(90px + var(--safe-t));left:auto;right:calc(var(--gap) + var(--safe-r));transform:none;max-width:47vw;padding:4px 10px;border-radius:14px;text-align:right}
+  #location:hover{transform:none}
+  #locSub{font-size:10px;overflow:hidden;text-overflow:ellipsis}
+  #locMain{font-size:13px;overflow:hidden;text-overflow:ellipsis}
+
+  /* Bottom HUD Portrait: Clean tiered layout — ZERO overlaps! */
+  #stick{width:88px;height:88px}
+  #tools{gap:6px}
+  #tools button{min-width:44px;min-height:44px;font-size:10px;gap:2px}
+  #tools i{width:42px;height:42px;font-size:18px;border-width:2px}
+  #jumpTouch{bottom:calc(74px + var(--safe-b));right:calc(12px + var(--safe-r));width:56px;height:56px;font-size:12px}
+  #actionWrap{bottom:calc(110px + var(--safe-b));left:50%;transform:translateX(-50%)}
+  #actionBtn{min-height:44px;padding:8px 16px;font-size:14px;gap:6px}
+}
 @media(max-width:480px){
   #courses{grid-template-columns:repeat(2,1fr)}
   #grades{grid-template-columns:repeat(3,1fr)}
-  #tools{gap:6px}
-  #tools i{width:46px;height:46px;font-size:20px}
 }
 </style>
 </head>
@@ -381,8 +412,8 @@ dialog.cert{width:min(820px,96vw);max-width:none;padding:56px 18px 18px;backgrou
 
   <div id="touchPad">
     <div id="stick"><i></i></div>
-    <button id="jumpTouch" class="btn-emerald">กระโดด</button>
   </div>
+  <button id="jumpTouch" class="btn-emerald">กระโดด</button>
 
   <div id="actionWrap">
     <button id="actionBtn" class="btn-gold"><span id="verbTxt">คุยกับน้องข้าวหอม</span><kbd>E</kbd></button>
