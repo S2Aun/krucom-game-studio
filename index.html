@@ -197,6 +197,34 @@ header{
 }
 .iconbtn:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px)}
 
+/* Unified Bold Line-Art SVG Icon System (currentColor — adapts to all 4 themes!) */
+.svg-sprite{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.ico{
+  width:18px;height:18px;
+  display:inline-block;flex-shrink:0;
+  fill:none;stroke:currentColor;
+  stroke-width:2.1;stroke-linecap:round;stroke-linejoin:round;
+  vertical-align:-0.18em;
+}
+.iconbtn .ico{width:19px;height:19px;vertical-align:0}
+.button .ico{width:17px;height:17px;vertical-align:0}
+.pill .ico{width:15px;height:15px;vertical-align:-0.15em;margin-right:4px}
+#coffeeBtn .ico{width:18px;height:18px}
+.coffee-tier .ico{width:17px;height:17px;color:var(--accent);vertical-align:0}
+.support-lead{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+.support-lead .ico{width:24px;height:24px;color:var(--accent);vertical-align:0}
+.modalhead h2{display:inline-flex;align-items:center;gap:9px}
+.modalhead h2 .ico{width:22px;height:22px;color:var(--accent);vertical-align:0}
+.play-badge{display:inline-flex;align-items:center;gap:5px}
+.play-badge .ico{width:12px;height:12px;vertical-align:0}
+.favorite[aria-pressed="true"] .ico,.favorite-toggle.active .ico{fill:currentColor}
+.marquee-sep{display:inline-flex;align-items:center}
+.marquee-sep .ico{width:15px;height:15px;stroke-width:2.2;vertical-align:0}
+.ribbon-link,.footer a{display:inline-flex;align-items:center;gap:6px}
+.ribbon-link .ico,.footer a .ico{width:15px;height:15px;vertical-align:0}
+.rating-badge{display:inline-flex;align-items:center;gap:5px;color:var(--accent);font-weight:700}
+.rating-badge .ico{width:14px;height:14px;fill:currentColor;vertical-align:0}
+
 .mobile-menu-toggle,.mobile-nav{display:none}
 
 /* ==========================================================================
@@ -1040,10 +1068,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   .brandmark{width:36px;height:36px;font-size:23px}
   .brandname{font-size:20px}
   .brandname small{font-size:9px}
-  #coffeeBtn{font-size:0;padding:0;width:40px;min-width:40px;height:40px}
-  #coffeeBtn::before{content:"☕";font-size:18px}
-  #adminBtn{font-size:0;padding:0;width:40px;min-width:40px;height:40px}
-  #adminBtn::before{content:"⚙";font-size:19px}
+  #coffeeBtn,#adminBtn{padding:0;width:40px;min-width:40px;height:40px;gap:0}
+  #coffeeBtn span,#adminBtn span{display:none}
   .iconbtn{width:40px;height:40px}
 
   .hero{min-height:auto;display:block}
@@ -1084,6 +1110,85 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 </style>
 </head>
 <body>
+<!-- Unified Line-Art Vector Icon Sprite (24x24, currentColor) -->
+<svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="ico-coffee" viewBox="0 0 24 24">
+    <path d="M4 11h12v3.5a5.5 5.5 0 0 1-5.5 5.5h-1A5.5 5.5 0 0 1 4 14.5V11z"/>
+    <path d="M16 12h1.6a2.4 2.4 0 0 1 0 4.8H16"/>
+    <path d="M3 21.5h14.5"/>
+    <path d="M7.5 14a2.8 2.8 0 0 0 1.3 2.3"/>
+    <path d="M7 7.5c0-1.1 1-1.6 1-2.8"/>
+    <path d="M10.2 7.5c0-1.1 1-1.6 1-2.8"/>
+    <path d="M13.4 7.5c0-1.1 1-1.6 1-2.8"/>
+  </symbol>
+  <symbol id="ico-theme" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="8.5"/>
+    <path d="M12 3.5v17"/>
+    <path d="M12 7.5l4.8 4.8"/>
+    <path d="M12 12l5.2 5.2"/>
+    <path d="M12 16.2l3.1 3.1"/>
+  </symbol>
+  <symbol id="ico-settings" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="3.2"/>
+    <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h.08a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+  </symbol>
+  <symbol id="ico-menu" viewBox="0 0 24 24">
+    <path d="M4 7h16M4 12h16M4 17h16"/>
+  </symbol>
+  <symbol id="ico-play" viewBox="0 0 24 24">
+    <polygon points="7 4.5 19.5 12 7 19.5 7 4.5"/>
+  </symbol>
+  <symbol id="ico-arrow-ur" viewBox="0 0 24 24">
+    <path d="M7 17L17 7M9 7h8v8"/>
+  </symbol>
+  <symbol id="ico-arrow-down" viewBox="0 0 24 24">
+    <path d="M12 5v14M6.5 13.5L12 19l5.5-5.5"/>
+  </symbol>
+  <symbol id="ico-arrow-up" viewBox="0 0 24 24">
+    <path d="M12 19V5M6.5 10.5L12 5l5.5 5.5"/>
+  </symbol>
+  <symbol id="ico-heart" viewBox="0 0 24 24">
+    <path d="M12 20.4l-1.3-1.2C5.6 14.6 2.5 11.8 2.5 8.3A4.8 4.8 0 0 1 7.3 3.5c1.7 0 3.4.8 4.7 2.2 1.3-1.4 3-2.2 4.7-2.2a4.8 4.8 0 0 1 4.8 4.8c0 3.5-3.1 6.3-8.2 10.9L12 20.4z"/>
+  </symbol>
+  <symbol id="ico-grid" viewBox="0 0 24 24">
+    <rect x="4" y="4" width="6.5" height="6.5" rx="1.4"/>
+    <rect x="13.5" y="4" width="6.5" height="6.5" rx="1.4"/>
+    <rect x="4" y="13.5" width="6.5" height="6.5" rx="1.4"/>
+    <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.4"/>
+  </symbol>
+  <symbol id="ico-list" viewBox="0 0 24 24">
+    <path d="M9 6.5h11M9 12h11M9 17.5h11"/>
+    <circle cx="4.8" cy="6.5" r="1.1"/>
+    <circle cx="4.8" cy="12" r="1.1"/>
+    <circle cx="4.8" cy="17.5" r="1.1"/>
+  </symbol>
+  <symbol id="ico-share" viewBox="0 0 24 24">
+    <rect x="9" y="9" width="11" height="11" rx="2.2"/>
+    <path d="M5 15H4.5A2.5 2.5 0 0 1 2 12.5v-8A2.5 2.5 0 0 1 4.5 2h8A2.5 2.5 0 0 1 15 4.5V5"/>
+  </symbol>
+  <symbol id="ico-zap" viewBox="0 0 24 24">
+    <polygon points="13 2.5 4 13.5 11.5 13.5 10.5 21.5 20 10.5 12.5 10.5 13 2.5"/>
+  </symbol>
+  <symbol id="ico-expand" viewBox="0 0 24 24">
+    <path d="M15 4h5v5M9 20H4v-5M20 4l-6.5 6.5M4 20l6.5-6.5"/>
+  </symbol>
+  <symbol id="ico-download" viewBox="0 0 24 24">
+    <path d="M12 4v11M7.5 10.5L12 15l4.5-4.5"/>
+    <path d="M4 17.5v1.5a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-1.5"/>
+  </symbol>
+  <symbol id="ico-close" viewBox="0 0 24 24">
+    <path d="M6 6l12 12M18 6L6 18"/>
+  </symbol>
+  <symbol id="ico-plus" viewBox="0 0 24 24">
+    <path d="M12 5v14M5 12h14"/>
+  </symbol>
+  <symbol id="ico-sparkle" viewBox="0 0 24 24">
+    <path d="M12 3l2.3 6.7L21 12l-6.7 2.3L12 21l-2.3-6.7L3 12l6.7-2.3L12 3z"/>
+  </symbol>
+  <symbol id="ico-star" viewBox="0 0 24 24">
+    <polygon points="12 3 14.9 8.9 21.4 9.8 16.7 14.4 17.8 20.8 12 17.7 6.2 20.8 7.3 14.4 2.6 9.8 9.1 8.9 12 3"/>
+  </symbol>
+</svg>
 <a href="#games" class="skiplink">ข้ามไปคลังเกม</a>
 <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -1110,10 +1215,10 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
     <a href="#community">ความคิดเห็น</a>
   </nav>
   <div class="topright">
-    <button class="button magnetic" id="coffeeBtn" type="button" title="เลี้ยงกาแฟเป็นกำลังใจพัฒนาเกม" aria-label="เลี้ยงกาแฟสนับสนุน">☕ เลี้ยงกาแฟ</button>
-    <button class="iconbtn magnetic" id="themeBtn" aria-expanded="false" aria-controls="themebox" aria-label="เปลี่ยนธีมสี" title="เปลี่ยนธีมสี">◐</button>
-    <button class="button ghost" id="adminBtn" title="จัดการเกม" aria-label="จัดการเกม">⚙ จัดการเกม</button>
-    <button class="iconbtn mobile-menu-toggle" id="menuBtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileNav">☰</button>
+    <button class="button magnetic" id="coffeeBtn" type="button" title="เลี้ยงกาแฟเป็นกำลังใจพัฒนาเกม" aria-label="เลี้ยงกาแฟสนับสนุน"><svg class="ico" aria-hidden="true"><use href="#ico-coffee"></use></svg><span>เลี้ยงกาแฟ</span></button>
+    <button class="iconbtn magnetic" id="themeBtn" aria-expanded="false" aria-controls="themebox" aria-label="เปลี่ยนธีมสี" title="เปลี่ยนธีมสี"><svg class="ico" aria-hidden="true"><use href="#ico-theme"></use></svg></button>
+    <button class="button ghost" id="adminBtn" title="จัดการเกม" aria-label="จัดการเกม"><svg class="ico" aria-hidden="true"><use href="#ico-settings"></use></svg><span>จัดการเกม</span></button>
+    <button class="iconbtn mobile-menu-toggle" id="menuBtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileNav"><svg class="ico" aria-hidden="true"><use href="#ico-menu"></use></svg></button>
   </div>
 </header>
 
@@ -1154,8 +1259,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
         เล่นให้สนุก เรียนรู้ด้วยตัวเอง <span style="display:inline-block">กับเกมที่สร้างเพื่อเด็กไทย</span>
       </p>
       <div class="actions">
-        <a class="button primary skew-cta magnetic" href="#games"><span>สำรวจคลังเกม ↗</span></a>
-        <button class="button ghost magnetic" id="heroPlay">▶ เล่นเกมแนะนำ</button>
+        <a class="button primary skew-cta magnetic" href="#games"><span>สำรวจคลังเกม <svg class="ico" aria-hidden="true"><use href="#ico-arrow-ur"></use></svg></span></a>
+        <button class="button ghost magnetic" id="heroPlay"><svg class="ico" aria-hidden="true"><use href="#ico-play"></use></svg> เล่นเกมแนะนำ</button>
       </div>
     </div>
 
@@ -1168,7 +1273,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
         <small><span class="pulse-dot"></span> เกมแนะนำ</small>
         <strong id="heroTitle" data-scramble="WORD BATTLE ARENA 3D">WORD BATTLE ARENA 3D</strong>
         <div class="hero-feature-actions">
-          <button id="heroQuickPlay" class="button primary" type="button">▶ เล่นเลย</button>
+          <button id="heroQuickPlay" class="button primary" type="button"><svg class="ico" aria-hidden="true"><use href="#ico-play"></use></svg> เล่นเลย</button>
           <button id="heroDetail" class="button ghost" type="button">รายละเอียด</button>
         </div>
       </div>
@@ -1181,23 +1286,23 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   <div class="studio-ribbon" aria-label="แถบประกาศเกม">
     <div class="marquee-viewport" aria-hidden="true">
       <div class="marquee-track" id="marqueeTrack">
-        <span>PLAY TO LEARN.</span><span class="marquee-sep">✦</span>
-        <span>KRUCOM GAME STUDIO</span><span class="marquee-sep">✦</span>
-        <span>KHAO HOM WORLD 3D</span><span class="marquee-sep">✦</span>
-        <span>WORD BATTLE ARENA 3D</span><span class="marquee-sep">✦</span>
-        <span>HOT KEYS 3D</span><span class="marquee-sep">✦</span>
-        <span>เล่นสนุก เรียนรู้ได้ทุกที่</span><span class="marquee-sep">✦</span>
-        <span>PLAY TO LEARN.</span><span class="marquee-sep">✦</span>
-        <span>KRUCOM GAME STUDIO</span><span class="marquee-sep">✦</span>
-        <span>KHAO HOM WORLD 3D</span><span class="marquee-sep">✦</span>
-        <span>WORD BATTLE ARENA 3D</span><span class="marquee-sep">✦</span>
-        <span>HOT KEYS 3D</span><span class="marquee-sep">✦</span>
-        <span>เล่นสนุก เรียนรู้ได้ทุกที่</span><span class="marquee-sep">✦</span>
+        <span>PLAY TO LEARN.</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>KRUCOM GAME STUDIO</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>KHAO HOM WORLD 3D</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>WORD BATTLE ARENA 3D</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>HOT KEYS 3D</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>เล่นสนุก เรียนรู้ได้ทุกที่</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>PLAY TO LEARN.</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>KRUCOM GAME STUDIO</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>KHAO HOM WORLD 3D</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>WORD BATTLE ARENA 3D</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>HOT KEYS 3D</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
+        <span>เล่นสนุก เรียนรู้ได้ทุกที่</span><span class="marquee-sep"><svg class="ico" aria-hidden="true"><use href="#ico-sparkle"></use></svg></span>
       </div>
     </div>
     <div class="ribbon-right">
       <span id="ribbonStats">3 เกม • 7 หมวดหมู่</span>
-      <a href="#games" class="ribbon-link">คลังเกม ↓</a>
+      <a href="#games" class="ribbon-link">คลังเกม <svg class="ico" aria-hidden="true"><use href="#ico-arrow-down"></use></svg></a>
     </div>
   </div>
 
@@ -1234,10 +1339,10 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
           <option value="popular">เล่นบ่อยที่สุด</option>
           <option value="title">ชื่อเกม A–Z</option>
         </select>
-        <button id="favoritesBtn" class="button ghost favorite-toggle" aria-pressed="false">♡ โปรด</button>
+        <button id="favoritesBtn" class="button ghost favorite-toggle" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ico-heart"></use></svg> โปรด</button>
         <div class="viewtoggle">
-          <button id="gridBtn" class="active" aria-label="มุมมองตาราง" aria-pressed="true" title="มุมมองตาราง">▦</button>
-          <button id="listBtn" aria-label="มุมมองรายการ" aria-pressed="false" title="มุมมองรายการ">☰</button>
+          <button id="gridBtn" class="active" aria-label="มุมมองตาราง" aria-pressed="true" title="มุมมองตาราง"><svg class="ico" aria-hidden="true"><use href="#ico-grid"></use></svg></button>
+          <button id="listBtn" aria-label="มุมมองรายการ" aria-pressed="false" title="มุมมองรายการ"><svg class="ico" aria-hidden="true"><use href="#ico-list"></use></svg></button>
         </div>
       </div>
     </div>
@@ -1282,7 +1387,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
       </div>
 
       <div class="teacher-actions">
-        <a class="button primary skew-cta magnetic" href="#games"><span>เลือกเกมสำหรับห้องเรียน ↗</span></a>
+        <a class="button primary skew-cta magnetic" href="#games"><span>เลือกเกมสำหรับห้องเรียน <svg class="ico" aria-hidden="true"><use href="#ico-arrow-ur"></use></svg></span></a>
         <p class="name">By Kru Apirat Saowapakrattanachat</p>
       </div>
     </section>
@@ -1297,14 +1402,14 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
           <h2 class="reveal-text" aria-label="FUEL THE NEXT GAME.">
             <span class="text-mask"><span class="text-mask__line">FUEL THE <span class="accent-span">NEXT GAME.</span></span></span>
           </h2>
-          <p class="support-lead">เลี้ยงกาแฟครูสักแก้ว เป็นกำลังใจสร้างเว็บและเกมการเรียนรู้ต่อไป ☕</p>
+          <p class="support-lead"><svg class="ico" aria-hidden="true"><use href="#ico-coffee"></use></svg><span>เลี้ยงกาแฟครูสักแก้ว เป็นกำลังใจสร้างเว็บและเกมการเรียนรู้ต่อไป</span></p>
           <p class="support-desc">
             เกมการเรียนรู้ 3D ทุกเกมใน <strong>KRUCOM GAME STUDIO</strong> พัฒนาขึ้นด้วยใจและเปิดให้คุณครูกับนักเรียนไทยใช้งาน<strong>ฟรี 100% ไม่มีโฆษณา</strong> หากชื่นชอบหรือได้นำไปใช้สนุกในห้องเรียน สามารถร่วมสนับสนุนค่ากาแฟตามกำลังศรัทธา เพื่อเป็นพลังใจในการอัปเกรดคลังเกมและสร้างเกมใหม่ ๆ ต่อไปครับ
           </p>
           <div class="coffee-tiers">
-            <span class="coffee-tier">☕ เอสเพรสโซ่ 1 แก้ว · เติมไฟเขียนโค้ดดึก ๆ</span>
-            <span class="coffee-tier">⚡ ลาเต้เย็น · ปลดล็อกด่านและเกมใหม่ไวขึ้น</span>
-            <span class="coffee-tier">💛 ตามกำลังศรัทธา · ระบุยอดได้เอง</span>
+            <span class="coffee-tier"><svg class="ico" aria-hidden="true"><use href="#ico-coffee"></use></svg> เอสเพรสโซ่ 1 แก้ว · เติมไฟเขียนโค้ดดึก ๆ</span>
+            <span class="coffee-tier"><svg class="ico" aria-hidden="true"><use href="#ico-zap"></use></svg> ลาเต้เย็น · ปลดล็อกด่านและเกมใหม่ไวขึ้น</span>
+            <span class="coffee-tier"><svg class="ico" aria-hidden="true"><use href="#ico-heart"></use></svg> ตามกำลังศรัทธา · ระบุยอดได้เอง</span>
           </div>
           <p class="support-sign">ขอบคุณทุกกำลังใจที่ช่วยขับเคลื่อนสื่อการเรียนรู้ฟรีเพื่อเด็กไทยครับ — <strong>Kru Apirat</strong></p>
         </div>
@@ -1317,8 +1422,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
           <div class="qr-badge">THAI QR · PROMPTPAY</div>
           <p class="qr-sub">สแกนได้ทุกแอปธนาคาร · ระบุจำนวนเงินตามสะดวก</p>
           <div class="qr-actions">
-            <button class="button primary" id="openCoffeeQrBtn" type="button">⤢ ขยาย QR</button>
-            <a class="button ghost" href="assets/coffee-qr.png" download="krucom-coffee-qr.png">↓ บันทึกภาพ</a>
+            <button class="button primary" id="openCoffeeQrBtn" type="button"><svg class="ico" aria-hidden="true"><use href="#ico-expand"></use></svg> ขยาย QR</button>
+            <a class="button ghost" href="assets/coffee-qr.png" download="krucom-coffee-qr.png"><svg class="ico" aria-hidden="true"><use href="#ico-download"></use></svg> บันทึกภาพ</a>
           </div>
         </div>
       </div>
@@ -1412,14 +1517,14 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   <a href="#top" class="brandname" id="footerbrand">KRUCOM GAME STUDIO</a>
   <span>© 2026 By Kru Apirat Saowapakrattanachat</span>
   <button type="button" class="privacy-footer" id="privacySettings">ตั้งค่าความเป็นส่วนตัว</button>
-  <a href="#top">กลับด้านบน ↑</a>
+  <a href="#top">กลับด้านบน <svg class="ico" aria-hidden="true"><use href="#ico-arrow-up"></use></svg></a>
 </footer>
 
 <!-- DIALOGS -->
 <dialog id="detailDialog" aria-labelledby="detailModalTitle">
   <div class="modalhead">
     <h2 id="detailModalTitle">รายละเอียดเกม</h2>
-    <button class="iconbtn" data-close="detailDialog" aria-label="ปิด">×</button>
+    <button class="iconbtn" data-close="detailDialog" aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
   </div>
   <div class="modalbody" id="detailbody"></div>
 </dialog>
@@ -1430,7 +1535,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
       <h2 id="guideDialogTitle">คู่มือการเล่น</h2>
       <span id="guideGameTitle"></span>
     </div>
-    <button class="iconbtn" type="button" data-close="guideDialog" aria-label="ปิดคู่มือ" autofocus>×</button>
+    <button class="iconbtn" type="button" data-close="guideDialog" aria-label="ปิดคู่มือ" autofocus><svg class="ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
   </div>
   <div class="guide-modalbody">
     <div class="guide-toolbar">
@@ -1448,7 +1553,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   <div class="modalhead">
     <h2 id="playTitle">เกม</h2>
     <div class="actions">
-      <button class="button ghost" id="fullScreenBtn">เต็มจอ</button>
+      <button class="button ghost" id="fullScreenBtn"><svg class="ico" aria-hidden="true"><use href="#ico-expand"></use></svg> เต็มจอ</button>
       <button class="button ghost" data-close="playDialog">ออกจากเกม</button>
     </div>
   </div>
@@ -1467,8 +1572,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 
 <dialog id="coffeeDialog" class="coffee-modal" aria-labelledby="coffeeModalTitle">
   <div class="modalhead">
-    <h2 id="coffeeModalTitle">☕ เลี้ยงกาแฟเป็นกำลังใจ</h2>
-    <button class="iconbtn" type="button" data-close="coffeeDialog" aria-label="ปิด">×</button>
+    <h2 id="coffeeModalTitle"><svg class="ico" aria-hidden="true"><use href="#ico-coffee"></use></svg> เลี้ยงกาแฟเป็นกำลังใจ</h2>
+    <button class="iconbtn" type="button" data-close="coffeeDialog" aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
   </div>
   <div class="modalbody">
     <div class="coffee-modal-body">
@@ -1478,7 +1583,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
       <h3>เติมพลังให้ KRUCOM GAME STUDIO</h3>
       <p>สแกน PromptPay ได้ทุกแอปธนาคาร ระบุจำนวนเงินได้ตามกำลังศรัทธา ทุกแก้วคือกำลังใจในการสร้างเกมการเรียนรู้ฟรีสำหรับเด็กไทยต่อไปครับ</p>
       <div class="coffee-modal-actions">
-        <a class="button primary" href="assets/coffee-qr.png" download="krucom-coffee-qr.png">↓ บันทึกภาพ QR</a>
+        <a class="button primary" href="assets/coffee-qr.png" download="krucom-coffee-qr.png"><svg class="ico" aria-hidden="true"><use href="#ico-download"></use></svg> บันทึกภาพ QR</a>
         <button class="button ghost" type="button" data-close="coffeeDialog">ปิดหน้าต่าง</button>
       </div>
     </div>
@@ -1487,8 +1592,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 
 <dialog id="adminDialog" class="admin-modal" aria-labelledby="adminModalTitle">
   <div class="modalhead">
-    <h2 id="adminModalTitle">STUDIO ADMIN • จัดการเว็บไซต์</h2>
-    <button class="iconbtn" data-close="adminDialog" aria-label="ปิด">×</button>
+    <h2 id="adminModalTitle"><svg class="ico" aria-hidden="true"><use href="#ico-settings"></use></svg> STUDIO ADMIN • จัดการเว็บไซต์</h2>
+    <button class="iconbtn" data-close="adminDialog" aria-label="ปิด"><svg class="ico" aria-hidden="true"><use href="#ico-close"></use></svg></button>
   </div>
   <div class="modalbody" id="adminbody"></div>
 </dialog>
@@ -1496,6 +1601,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script>
+const ico=id=>'<svg class="ico" aria-hidden="true"><use href="#ico-'+id+'"></use></svg>';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const themeDefs={
   cyber:{label:'Cyber Blue',bg:'#101326',panel:'#1b2036',ink:'#fcfcff',muted:'#b0b8cb',accent:'#d9ff3f',heroA:'#2738a5',heroB:'#11152e'},
@@ -1718,8 +1824,8 @@ function drawGames(){
       <div class="cover" data-detail="${safe(g.id)}" role="button" tabindex="0" aria-label="รายละเอียด ${safe(g.title)}">
         ${g.cover?`<div class="cover-backdrop" style="background-image:url('${safe(g.cover)}')"></div><img src="${safe(g.cover)}" alt="ปก ${safe(g.title)}" loading="lazy">`:`<div class="cover-fallback">${safe(g.title)}</div>`}
         <div class="cover-glare" aria-hidden="true"></div>
-        <span class="play-badge">▶ ${(g.plays||0).toLocaleString('th-TH')} ครั้ง</span>
-        <button class="iconbtn favorite" data-fav="${safe(g.id)}" aria-label="${favorites.has(g.id)?'นำออกจากรายการโปรด':'เพิ่มในรายการโปรด'}" aria-pressed="${favorites.has(g.id)}">${favorites.has(g.id)?'♥':'♡'}</button>
+        <span class="play-badge">${ico('play')} ${(g.plays||0).toLocaleString('th-TH')} ครั้ง</span>
+        <button class="iconbtn favorite" data-fav="${safe(g.id)}" aria-label="${favorites.has(g.id)?'นำออกจากรายการโปรด':'เพิ่มในรายการโปรด'}" aria-pressed="${favorites.has(g.id)}">${ico('heart')}</button>
       </div>
       <div class="content">
         <div class="meta">
@@ -1729,10 +1835,10 @@ function drawGames(){
         <h3 data-scramble="${safe(g.title)}"><span class="scramble-text">${safe(g.title)}</span></h3>
         <p>${safe(g.description)}</p>
         <div class="cardbottom${g.guide?' has-guide':''}">
-          <button class="button primary" data-play="${safe(g.id)}">▶ เล่นเกม</button>
+          <button class="button primary" data-play="${safe(g.id)}">${ico('play')} เล่นเกม</button>
           <button class="button ghost" data-detail="${safe(g.id)}">รายละเอียด</button>
           ${g.guide?`<button class="button ghost guide-trigger" data-guide="${safe(g.id)}" aria-haspopup="dialog">คู่มือ</button>`:''}
-          <button class="iconbtn" data-share="${safe(g.id)}" aria-label="คัดลอกลิงก์" title="คัดลอกลิงก์">⎘</button>
+          <button class="iconbtn" data-share="${safe(g.id)}" aria-label="คัดลอกลิงก์" title="คัดลอกลิงก์">${ico('share')}</button>
         </div>
       </div>
     </article>`).join('')
@@ -1827,7 +1933,7 @@ function showDetail(id){
         <p>${safe(g.description)}</p>
         ${g.id==='word-battle-arena-3d'?'<p class="community-note">ดูวิธีเล่นได้จากเมนูภายในเกม หรือกดปุ่มคู่มือ</p>':''}
         <div class="actions">
-          <button class="button primary" data-play="${safe(g.id)}">▶ เริ่มเล่น</button>
+          <button class="button primary" data-play="${safe(g.id)}">${ico('play')} เริ่มเล่น</button>
           ${g.guide?`<button class="button ghost" data-guide="${safe(g.id)}">คู่มือการเล่น</button>`:''}
           <button class="button ghost" data-share="${safe(g.id)}">แชร์เกม</button>
           <button class="button ghost" data-community="${safe(g.id)}">เสนอแนะเกมนี้</button>
@@ -1920,7 +2026,7 @@ let adminTab='games',editId=null,adminBusy=false;
 async function openAdmin(){if(adminBusy)return;adminBusy=true;$('#adminBtn').disabled=true;try{let data=await api('/api/admin');adminGames=data.games;model.settings=data.settings;adminTab='games';renderAdmin();if(!$('#adminDialog').open)$('#adminDialog').showModal()}catch(e){toast(usingLocalDemo?'โหมดพรีวิวในเครื่อง: ระบบ Admin ทำงานบนเว็บจริงเท่านั้น':e.message)}finally{adminBusy=false;$('#adminBtn').disabled=false}}
 $('#adminBtn').onclick=openAdmin;
 
-function adminMenu(){return '<div class="admin-nav"><button class="pill '+(adminTab==='games'?'active':'')+'" data-admin-tab="games">คลังเกม</button><button class="pill '+(adminTab==='edit'?'active':'')+'" data-admin-tab="edit">＋ เพิ่มเกม</button><button class="pill '+(adminTab==='design'?'active':'')+'" data-admin-tab="design">ธีมและเว็บไซต์</button><button class="pill '+(adminTab==='community'?'active':'')+'" data-admin-tab="community">ความคิดเห็น</button><button class="pill '+(adminTab==='analytics'?'active':'')+'" data-admin-tab="analytics">ประวัติผู้เข้าใช้</button>'+(!['community','analytics'].includes(adminTab)?'<button class="pill" id="exportBtn">ส่งออกข้อมูลเกม</button>':'')+'</div>'}
+function adminMenu(){return '<div class="admin-nav"><button class="pill '+(adminTab==='games'?'active':'')+'" data-admin-tab="games">คลังเกม</button><button class="pill '+(adminTab==='edit'?'active':'')+'" data-admin-tab="edit">'+ico('plus')+'เพิ่มเกม</button><button class="pill '+(adminTab==='design'?'active':'')+'" data-admin-tab="design">ธีมและเว็บไซต์</button><button class="pill '+(adminTab==='community'?'active':'')+'" data-admin-tab="community">ความคิดเห็น</button><button class="pill '+(adminTab==='analytics'?'active':'')+'" data-admin-tab="analytics">ประวัติผู้เข้าใช้</button>'+(!['community','analytics'].includes(adminTab)?'<button class="pill" id="exportBtn">ส่งออกข้อมูลเกม</button>':'')+'</div>'}
 function adminStatus(g){if(g.deleted)return ['removed','นำออกจากคลัง'];if(g.draft)return ['draft','ฉบับร่าง'];if(g.publishedAt&&Date.parse(g.publishedAt)>Date.now())return ['draft','รอเผยแพร่'];return ['live','เผยแพร่แล้ว']}
 function adminRow(g){let [kind,label]=adminStatus(g);return '<tr><td>'+(g.cover?'<img src="'+safe(g.cover)+'" alt="">':'—')+'</td><td><strong>'+safe(g.title)+'</strong><br><small>'+safe((g.categories||[]).join(' • '))+'</small></td><td><span class="admin-status '+kind+'">'+label+'</span>'+(kind==='draft'&&!g.draft&&g.publishedAt?'<br><small>'+safe(new Date(g.publishedAt).toLocaleString('th-TH'))+'</small>':'')+'</td><td>'+(g.plays||0)+'</td><td><div class="admin-actions">'+(g.deleted?'<button class="button primary" data-state="restore" data-id="'+safe(g.id)+'">กู้คืน</button>':'<button class="button ghost" data-edit="'+safe(g.id)+'">แก้ไข</button>'+(kind==='live'?'<button class="button ghost" data-state="draft" data-id="'+safe(g.id)+'">พักเผยแพร่</button>':'<button class="button primary" data-state="publish" data-id="'+safe(g.id)+'">เผยแพร่</button>')+'<button class="button danger" data-delete="'+safe(g.id)+'">นำออก</button>')+'</div></td></tr>'}
 function adminTable(list){return list.length?'<div class="tablewrap"><table class="admintable"><thead><tr><th>ปก</th><th>ชื่อเกม</th><th>สถานะ</th><th>เปิดเกม</th><th>จัดการ</th></tr></thead><tbody>'+list.map(adminRow).join('')+'</tbody></table></div>':'<div class="notice">ยังไม่มีเกมในส่วนนี้</div>'}
@@ -1931,13 +2037,13 @@ function renderAdmin(){
   let html=adminMenu();
   if(adminTab==='games'){
     let active=adminGames.filter(g=>!g.deleted),live=active.filter(g=>adminStatus(g)[0]==='live'),removed=adminGames.filter(g=>g.deleted);
-    html+='<div class="adminstats"><div class="stat"><small>เกมในคลัง</small><strong>'+active.length+'</strong></div><div class="stat"><small>เผยแพร่แล้ว</small><strong>'+live.length+'</strong></div><div class="stat"><small>ฉบับร่าง / รอเผยแพร่</small><strong>'+(active.length-live.length)+'</strong></div><div class="stat"><small>ครั้งที่เปิดเกม</small><strong>'+active.reduce((n,g)=>n+(g.plays||0),0)+'</strong></div></div><div class="admin-summary-head"><h3>รายการเกม</h3><button class="button primary" data-admin-tab="edit">＋ เพิ่มเกมใหม่</button></div>'+adminTable(active)+(removed.length?'<h3 class="admin-section-title">นำออกจากคลัง · กู้คืนได้</h3>'+adminTable(removed):'');
+    html+='<div class="adminstats"><div class="stat"><small>เกมในคลัง</small><strong>'+active.length+'</strong></div><div class="stat"><small>เผยแพร่แล้ว</small><strong>'+live.length+'</strong></div><div class="stat"><small>ฉบับร่าง / รอเผยแพร่</small><strong>'+(active.length-live.length)+'</strong></div><div class="stat"><small>ครั้งที่เปิดเกม</small><strong>'+active.reduce((n,g)=>n+(g.plays||0),0)+'</strong></div></div><div class="admin-summary-head"><h3>รายการเกม</h3><button class="button primary" data-admin-tab="edit">'+ico('plus')+' เพิ่มเกมใหม่</button></div>'+adminTable(active)+(removed.length?'<h3 class="admin-section-title">นำออกจากคลัง · กู้คืนได้</h3>'+adminTable(removed):'');
   }else if(adminTab==='edit'){
     let g=adminGames.find(x=>x.id===editId)||{};
     html+='<form id="gameForm"><div class="formgrid"><label class="full">ชื่อเกม<input required maxlength="100" name="title" class="field" value="'+safe(g.title)+'"></label><label>หมวดหมู่ (คั่นด้วยเครื่องหมาย ,)<input required name="categories" class="field" value="'+safe((g.categories||[]).join(', '))+'" placeholder="ภาษาอังกฤษ, คณิตศาสตร์"></label><label>ระดับชั้น<select class="field" name="level">'+['ทุกระดับ','อนุบาล','ประถมต้น','ประถมปลาย','มัธยม'].map(l=>'<option '+(l===g.level?'selected':'')+'>'+l+'</option>').join('')+'</select></label><label class="full">รายละเอียด<textarea required maxlength="600" class="field" name="description">'+safe(g.description)+'</textarea></label><label>ภาพปกเกม<input type="file" accept="image/png,image/jpeg,image/webp" name="cover" class="field"><small>ภาพแนวนอน 16:9</small></label><label class="full">ภาพคู่มือการเล่น (ไม่บังคับ)<input type="file" accept="image/png,image/jpeg,image/webp" name="guide" class="field"><small>จะแสดงเมื่อผู้เล่นกดปุ่มคู่มือบนการ์ดเกมเท่านั้น</small></label><label class="full">ไฟล์เกม HTML หรือ ZIP<input type="file" name="game" accept=".html,.htm,.zip" class="field" '+(!editId?'required':'')+'><small>ZIP ต้องมี index.html และไฟล์ประกอบอยู่ในโฟลเดอร์เดียวกัน ขนาดรวมไม่เกิน 20 MB</small></label><label>ตั้งเวลาเผยแพร่<input type="datetime-local" name="publishedAt" class="field" value="'+(g.publishedAt?new Date(Date.parse(g.publishedAt)-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'')+'"><small>เว้นว่างเพื่อเผยแพร่ทันที เมื่อไม่ได้เลือกฉบับร่าง</small></label><label class="full checkbox-label"><input type="checkbox" name="draft" '+(g.draft?'checked':'')+'> บันทึกเป็นฉบับร่าง (ผู้เล่นยังมองไม่เห็น)</label></div><div class="notice" id="uploadStatus" hidden></div><div class="actions" style="margin-top:22px;display:flex;gap:10px"><button class="button primary" type="submit">บันทึกเกม</button><button class="button ghost" type="button" data-admin-tab="games">ยกเลิก</button></div></form>';
   }else{
     let s=model.settings;
-    html+='<form id="designForm"><div class="formgrid"><label class="full">ชื่อเว็บไซต์<input name="name" required maxlength="60" value="'+safe(s.name)+'" class="field"></label><label>ธีมหลัก<select name="theme" class="field">'+Object.entries(themeDefs).map(([k,t])=>'<option value="'+k+'" '+(s.theme===k?'selected':'')+'>'+t.label+'</option>').join('')+'</select></label><label>สีไฮไลต์ที่กำหนดเอง<input name="accent" type="color" class="field" value="'+(hex(s.accent)||themeDefs[s.theme]?.accent||'#d9ff3f')+'"><small><input type="checkbox" name="useAccent" '+(s.accent?'checked':'')+'> ใช้สีที่เลือกแทนธีม</small></label><label class="full">เกมแนะนำ<select name="featured" class="field">'+adminGames.filter(g=>!g.deleted).map(g=>'<option value="'+safe(g.id)+'" '+(s.featured===g.id?'selected':'')+'>'+safe(g.title)+'</option>').join('')+'</select></label></div><div class="actions" style="margin-top:22px"><button class="button primary" type="submit">บันทึกการตั้งค่า</button></div></form><p class="notice">ธีมนี้เป็นค่าเริ่มต้นของผู้เข้าชมทุกคน ผู้เล่นสามารถเลือกธีมส่วนตัวได้จากปุ่ม ◐</p>';
+    html+='<form id="designForm"><div class="formgrid"><label class="full">ชื่อเว็บไซต์<input name="name" required maxlength="60" value="'+safe(s.name)+'" class="field"></label><label>ธีมหลัก<select name="theme" class="field">'+Object.entries(themeDefs).map(([k,t])=>'<option value="'+k+'" '+(s.theme===k?'selected':'')+'>'+t.label+'</option>').join('')+'</select></label><label>สีไฮไลต์ที่กำหนดเอง<input name="accent" type="color" class="field" value="'+(hex(s.accent)||themeDefs[s.theme]?.accent||'#d9ff3f')+'"><small><input type="checkbox" name="useAccent" '+(s.accent?'checked':'')+'> ใช้สีที่เลือกแทนธีม</small></label><label class="full">เกมแนะนำ<select name="featured" class="field">'+adminGames.filter(g=>!g.deleted).map(g=>'<option value="'+safe(g.id)+'" '+(s.featured===g.id?'selected':'')+'>'+safe(g.title)+'</option>').join('')+'</select></label></div><div class="actions" style="margin-top:22px"><button class="button primary" type="submit">บันทึกการตั้งค่า</button></div></form><p class="notice">ธีมนี้เป็นค่าเริ่มต้นของผู้เข้าชมทุกคน ผู้เล่นสามารถเลือกธีมส่วนตัวได้จากปุ่มเปลี่ยนธีมด้านบน</p>';
   }
   $('#adminbody').innerHTML=html;
   $('#gameForm')?.addEventListener('submit',saveGame);
@@ -2067,7 +2173,7 @@ async function loadComments(){
     const filterG=$('#commentGame').value;
     const all=readLocalComments().filter(m=>!filterG||m.game_id===filterG);
     target.innerHTML=all.length
-      ? all.map(m=>'<article class="community-message"><small>'+safe(m.game_title||'เว็บไซต์')+' · '+safe(thaiDate(m.created_at))+'</small>'+(m.rating?'<div style="color:var(--accent)">★ '+m.rating+'/5</div>':'')+'<p>'+safe(m.message)+'</p></article>').join('')
+      ? all.map(m=>'<article class="community-message"><small>'+safe(m.game_title||'เว็บไซต์')+' · '+safe(thaiDate(m.created_at))+'</small>'+(m.rating?'<div class="rating-badge">'+ico('star')+' '+m.rating+'/5</div>':'')+'<p>'+safe(m.message)+'</p></article>').join('')
       : '<div class="community-empty"><strong>ยังไม่มีความคิดเห็นในส่วนนี้</strong><span>พิมพ์รีวิวหรือให้คะแนนเกมในช่องด้านซ้ายได้เลย!</span></div>';
     $('#commentsPager').innerHTML=pagination(1,false,'comments');
     return;
@@ -2077,7 +2183,7 @@ async function loadComments(){
     let r=await api('/api/comments?'+new URLSearchParams({game:$('#commentGame').value,page:commentsPage}));
     if(nonce!==commentRequest)return;
     target.innerHTML=r.comments.length
-      ? r.comments.map(m=>'<article class="community-message"><small>'+safe(m.game_title||'เว็บไซต์')+' · '+safe(thaiDate(m.created_at))+'</small>'+(m.rating?'<div style="color:var(--accent)">★ '+m.rating+'/5</div>':'')+'<p>'+safe(m.message)+'</p>'+(m.owner_reply?'<div class="community-reply"><strong>ผู้ดูแลตอบกลับ</strong>'+safe(m.owner_reply)+'</div>':'')+'</article>').join('')
+      ? r.comments.map(m=>'<article class="community-message"><small>'+safe(m.game_title||'เว็บไซต์')+' · '+safe(thaiDate(m.created_at))+'</small>'+(m.rating?'<div class="rating-badge">'+ico('star')+' '+m.rating+'/5</div>':'')+'<p>'+safe(m.message)+'</p>'+(m.owner_reply?'<div class="community-reply"><strong>ผู้ดูแลตอบกลับ</strong>'+safe(m.owner_reply)+'</div>':'')+'</article>').join('')
       : '<div class="community-empty"><strong>ยังไม่มีความคิดเห็นในส่วนนี้</strong><span>มาเป็นคนแรกที่แชร์ไอเดียหรือรีวิวเกมในช่องด้านซ้ายได้เลย!</span></div>';
     $('#commentsPager').innerHTML=pagination(commentsPage,r.hasMore,'comments');
   }catch(e){
@@ -2112,7 +2218,7 @@ let communityAdmin={kind:'',status:'',page:1},analyticsAdmin={days:30,kind:'',vi
 const selectOptions=(entries,value)=>entries.map(([v,l])=>'<option value="'+safe(v)+'" '+(String(v)===String(value)?'selected':'')+'>'+safe(l)+'</option>').join('');
 const statsCards=items=>'<div class="adminstats">'+items.map(([label,value])=>'<div class="stat"><small>'+safe(label)+'</small><strong>'+safe(String(value??0))+'</strong></div>').join('')+'</div>';
 function renderCommunityAdmin(){const allStates=[['','ทุกสถานะ'],...Object.entries(states)];$('#adminbody').innerHTML=adminMenu()+'<div class="admin-community-tools"><label>ประเภท<select class="field" id="adminCommunityKind">'+selectOptions([['','ทั้งหมด'],['feedback','Feedback ส่วนตัว'],['comment','Comment สาธารณะ']],communityAdmin.kind)+'</select></label><label>สถานะ<select class="field" id="adminCommunityStatus">'+selectOptions(allStates,communityAdmin.status)+'</select></label><button class="button ghost" data-admin-refresh="community">รีเฟรช</button></div><div id="adminCommunityContent" aria-live="polite">กำลังโหลด...</div>';loadCommunityAdmin()}
-async function loadCommunityAdmin(){const nonce=++adminRequest,target=$('#adminCommunityContent');if(!target)return;target.textContent='กำลังโหลด...';try{let r=await api('/api/admin/community?'+new URLSearchParams(communityAdmin));if(nonce!==adminRequest||adminTab!=='community')return;const s=r.summary;target.innerHTML=statsCards([['ข้อความทั้งหมด',s.total],['Feedback ใหม่',s.new_feedback||0],['Comment รอตรวจ',s.pending_comments||0],['คะแนน Feedback เฉลี่ย',s.rating_count?Number(s.average_rating).toFixed(1)+'/5':'–']])+(!r.items.length?'<p class="notice">ยังไม่มีข้อความตามตัวกรองนี้</p>':r.items.map(m=>{const options=m.kind==='feedback'?['new','read','archived']:['pending','published','hidden'];return '<article class="admin-community-msg"><div class="community-tools"><strong>'+safe(m.kind==='feedback'?'Feedback · '+(topics[m.topic]||'อื่น ๆ'):'Comment')+'</strong><span class="chip">'+safe(states[m.status])+'</span><small>'+safe(thaiDate(m.created_at))+'</small></div><small>'+safe(m.game_title||'เว็บไซต์โดยรวม')+(m.rating?' · ★ '+m.rating+'/5':'')+'</small><p>'+safe(m.message)+'</p><div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">'+options.filter(v=>v!==m.status).map(v=>'<button class="button '+(v==='published'||v==='read'?'primary':'ghost')+'" data-message-id="'+safe(m.id)+'" data-message-status="'+v+'">'+safe(v==='published'?'อนุมัติและเผยแพร่':states[v])+'</button>').join('')+'</div>'+(m.kind==='comment'?'<label class="community-note" style="display:block;margin-top:10px">ตอบกลับในนามผู้ดูแล (จะแสดงเมื่อเผยแพร่)<textarea class="field" maxlength="1000" id="reply-'+safe(m.id)+'">'+safe(m.owner_reply)+'</textarea></label><button class="button ghost" data-reply-id="'+safe(m.id)+'">บันทึกคำตอบ</button>':'')+'</article>'}).join(''))+'<div class="pager">'+pagination(r.page,r.hasMore,'adminCommunity')+'</div>'}catch(e){if(nonce===adminRequest)target.textContent=e.message}}
+async function loadCommunityAdmin(){const nonce=++adminRequest,target=$('#adminCommunityContent');if(!target)return;target.textContent='กำลังโหลด...';try{let r=await api('/api/admin/community?'+new URLSearchParams(communityAdmin));if(nonce!==adminRequest||adminTab!=='community')return;const s=r.summary;target.innerHTML=statsCards([['ข้อความทั้งหมด',s.total],['Feedback ใหม่',s.new_feedback||0],['Comment รอตรวจ',s.pending_comments||0],['คะแนน Feedback เฉลี่ย',s.rating_count?Number(s.average_rating).toFixed(1)+'/5':'–']])+(!r.items.length?'<p class="notice">ยังไม่มีข้อความตามตัวกรองนี้</p>':r.items.map(m=>{const options=m.kind==='feedback'?['new','read','archived']:['pending','published','hidden'];return '<article class="admin-community-msg"><div class="community-tools"><strong>'+safe(m.kind==='feedback'?'Feedback · '+(topics[m.topic]||'อื่น ๆ'):'Comment')+'</strong><span class="chip">'+safe(states[m.status])+'</span><small>'+safe(thaiDate(m.created_at))+'</small></div><small>'+safe(m.game_title||'เว็บไซต์โดยรวม')+(m.rating?' · '+ico('star')+' '+m.rating+'/5':'')+'</small><p>'+safe(m.message)+'</p><div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">'+options.filter(v=>v!==m.status).map(v=>'<button class="button '+(v==='published'||v==='read'?'primary':'ghost')+'" data-message-id="'+safe(m.id)+'" data-message-status="'+v+'">'+safe(v==='published'?'อนุมัติและเผยแพร่':states[v])+'</button>').join('')+'</div>'+(m.kind==='comment'?'<label class="community-note" style="display:block;margin-top:10px">ตอบกลับในนามผู้ดูแล (จะแสดงเมื่อเผยแพร่)<textarea class="field" maxlength="1000" id="reply-'+safe(m.id)+'">'+safe(m.owner_reply)+'</textarea></label><button class="button ghost" data-reply-id="'+safe(m.id)+'">บันทึกคำตอบ</button>':'')+'</article>'}).join(''))+'<div class="pager">'+pagination(r.page,r.hasMore,'adminCommunity')+'</div>'}catch(e){if(nonce===adminRequest)target.textContent=e.message}}
 function renderAnalyticsAdmin(){$('#adminbody').innerHTML=adminMenu()+'<p class="community-note">ข้อมูลเฉพาะเบราว์เซอร์ที่ยินยอม ไม่ใช่จำนวนคนจริง · เวลาไทย · ย้อนหลังสูงสุด 90 วัน</p><div class="admin-community-tools"><label>ช่วงเวลา<select class="field" id="analyticsDays">'+selectOptions([[7,'7 วัน'],[30,'30 วัน'],[90,'90 วัน']],analyticsAdmin.days)+'</select></label><label>เหตุการณ์<select class="field" id="analyticsKind">'+selectOptions([['','ทั้งหมด'],['visit','เข้าชม'],['game_open','เปิดเกม']],analyticsAdmin.kind)+'</select></label><label>ค้นหารหัสเบราว์เซอร์<input class="field" id="analyticsVisitor" placeholder="V-..." maxlength="14" value="'+safe(analyticsAdmin.visitor)+'"></label><button class="button ghost" data-admin-refresh="analytics">ค้นหา / รีเฟรช</button><button class="button primary" id="analyticsExport">ส่งออก CSV</button></div><div id="analyticsContent" aria-live="polite">กำลังโหลด...</div>';loadAnalyticsAdmin()}
 async function loadAnalyticsAdmin(){const nonce=++adminRequest,target=$('#analyticsContent');if(!target)return;target.textContent='กำลังโหลด...';try{const r=await api('/api/admin/analytics?'+new URLSearchParams(analyticsAdmin));if(nonce!==adminRequest||adminTab!=='analytics')return;let rows=r.daily.slice(-14),max=Math.max(1,...rows.map(d=>d.visits+d.opens));target.innerHTML=statsCards([['เบราว์เซอร์ที่ยินยอม',r.summary.devices],['ช่วงการเข้าชม',r.summary.sessions],['การเปิดเกม',r.summary.game_opens]])+'<div class="analytics-panels"><div class="analytics-card"><h3>กิจกรรมรายวัน (ล่าสุด 14 วันที่มีข้อมูล)</h3><div class="analytics-legend">สีธีม = เข้าชม · สีม่วง = เปิดเกม</div>'+(rows.length?rows.map(d=>'<div class="analytics-row"><span>'+safe(d.day.slice(5))+'</span><span class="analytics-bar"><i style="width:'+d.visits/max*100+'%"></i><b style="width:'+d.opens/max*100+'%"></b></span><span>'+d.visits+' / '+d.opens+'</span></div>').join(''):'<p>ยังไม่มีข้อมูลที่ยินยอม</p>')+'</div><div class="analytics-card"><h3>เกมที่ถูกเปิดมากที่สุด</h3>'+(r.top.length?r.top.map(g=>'<p>'+safe(g.game_title)+' <strong>· '+g.opens+' ครั้ง</strong></p>').join(''):'<p>ยังไม่มีข้อมูล</p>')+'</div></div><h3>ประวัติการเข้าใช้</h3><div class="analytics-table"><table><thead><tr><th>เวลา</th><th>รหัสเบราว์เซอร์</th><th>กิจกรรม</th><th>เกม</th></tr></thead><tbody>'+(r.events.length?r.events.map(e=>'<tr><td>'+safe(thaiDate(e.created_at))+'</td><td>'+safe(e.visitor)+'</td><td>'+safe(e.type==='visit'?'เข้าชม':'เปิดเกม')+'</td><td>'+safe(e.game_title||'–')+'</td></tr>').join(''):'<tr><td colspan="4">ยังไม่มีประวัติในช่วงเวลานี้</td></tr>')+'</tbody></table></div><div class="pager">'+pagination(r.page,r.hasMore,'analytics')+'</div>'}catch(e){if(nonce===adminRequest)target.textContent=e.message}}
 async function exportAnalytics(){let b=$('#analyticsExport');b.disabled=true;try{let r=await api('/api/admin/analytics?'+new URLSearchParams({...analyticsAdmin,export:1}));const csv=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const data=[['เวลาไทย','เบราว์เซอร์','กิจกรรม','เกม'],...r.events.map(e=>[thaiDate(e.created_at),e.visitor,e.type==='visit'?'เข้าชม':'เปิดเกม',e.game_title])].map(row=>row.map(csv).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));a.download='krucom-visitor-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(r.hasMore?'ส่งออก 1,000 รายการล่าสุดตามตัวกรอง':'ส่งออกประวัติแล้ว')}catch(e){toast(e.message)}finally{b.disabled=false}}
