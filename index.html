@@ -173,7 +173,18 @@ header{
 .skew-cta > span{display:inline-flex;align-items:center;gap:8px;transform:skewX(10deg)}
 .skew-cta:hover{transform:skewX(-10deg) translateY(-2px)}
 
-/* Compact Admin Utility Button (lower visual clutter for students) */
+/* Compact Admin & Coffee Support Utility Buttons */
+#coffeeBtn{
+  font-size:13px;padding:8px 14px;min-height:40px;
+  border-color:color-mix(in srgb,var(--accent) 55%,var(--line));
+  background:color-mix(in srgb,var(--accent) 12%,var(--panel));
+  color:var(--ink);
+}
+#coffeeBtn:hover{
+  border-color:var(--accent);
+  background:var(--accent);color:var(--accentInk);
+  box-shadow:0 8px 22px color-mix(in srgb,var(--accent) 30%,transparent);
+}
 #adminBtn{
   font-size:13px;padding:8px 13px;min-height:40px;
   color:var(--muted);border-color:color-mix(in srgb,var(--line) 85%,transparent);
@@ -685,6 +696,103 @@ select.field{
 .about .name{font-size:14px;font-weight:700;color:var(--muted)}
 
 /* ==========================================================================
+   SUPPORT / BUY ME A COFFEE SECTION (#support) — BRUTAL-POP STUDIO CARD
+   ========================================================================== */
+.support-wrap{
+  border-top:1px solid var(--line);
+  background:radial-gradient(ellipse 68% 80% at 85% 50%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 72%), var(--bg);
+}
+.support-card{
+  position:relative;overflow:hidden;
+  display:grid;grid-template-columns:minmax(0,1.25fr) minmax(270px,340px);gap:clamp(26px,4vw,54px);align-items:center;
+  padding:clamp(26px,4vw,48px);border-radius:18px;
+  background:color-mix(in srgb,var(--panel) 92%,var(--bg));
+  border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));
+  box-shadow:0 24px 64px rgba(0,0,0,.32);
+}
+.support-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 25%,transparent) 75%);
+}
+.support-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 12px;border-radius:999px;margin-bottom:16px;
+  background:color-mix(in srgb,var(--accent) 14%,var(--bg));
+  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+  font:700 11px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);
+}
+.support-eyebrow .pulse-dot{background:var(--accent);box-shadow:0 0 10px var(--accent)}
+.support-copy h2{
+  font:900 italic clamp(44px,5.6vw,84px)/.86 var(--display);
+  letter-spacing:-.02em;text-transform:uppercase;margin-bottom:14px;
+}
+.support-copy h2 .accent-span{display:inline-block;color:var(--accent)}
+.support-lead{
+  font:700 clamp(18px,1.7vw,22px)/1.4 var(--display-th);color:var(--ink);margin-bottom:10px;
+}
+.support-desc{
+  font-size:15px;line-height:1.78;color:var(--muted);max-width:600px;margin-bottom:22px;
+}
+.coffee-tiers{display:flex;flex-wrap:wrap;gap:9px;margin-bottom:22px}
+.coffee-tier{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 13px;border-radius:8px;
+  background:color-mix(in srgb,var(--bg) 68%,transparent);
+  border:1px solid var(--line);
+  font:600 13px/1.25 var(--sans);color:var(--ink);
+  transition:border-color .2s ease,transform .2s var(--ease-expo);
+}
+.coffee-tier:hover{border-color:var(--accent);transform:translateY(-2px)}
+.support-sign{font:600 13px/1.5 var(--sans);color:var(--muted)}
+
+.support-qr-panel{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  padding:22px 20px;border-radius:16px;
+  background:color-mix(in srgb,var(--bg) 82%,var(--panel));
+  border:1px solid color-mix(in srgb,var(--accent) 42%,var(--line));
+}
+.qr-frame{
+  position:relative;padding:12px;border-radius:16px;background:#ffffff;
+  box-shadow:0 14px 34px rgba(0,0,0,.35);
+  width:min(228px,100%);aspect-ratio:1/1;
+  display:grid;place-items:center;overflow:hidden;
+}
+.qr-frame::before,.qr-frame::after{
+  content:"";position:absolute;inset:5px;border-radius:12px;pointer-events:none;
+}
+.qr-frame img{width:100%;height:100%;object-fit:contain;image-rendering:pixelated;border-radius:6px}
+.qr-scan-line{
+  position:absolute;left:10px;right:10px;height:2px;top:14px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  box-shadow:0 0 10px var(--accent);opacity:.65;pointer-events:none;
+  animation:qrScan 3.2s ease-in-out infinite;
+}
+@keyframes qrScan{
+  0%,100%{transform:translateY(0);opacity:.25}
+  50%{transform:translateY(192px);opacity:.78}
+}
+.no-motion .qr-scan-line{display:none}
+@media(prefers-reduced-motion:reduce){.qr-scan-line{display:none}}
+
+.qr-badge{
+  margin-top:14px;font:700 12px/1.2 var(--mono);letter-spacing:.12em;
+  color:var(--ink);text-transform:uppercase;
+}
+.qr-sub{margin-top:4px;font-size:12px;color:var(--muted);line-height:1.5}
+.qr-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;margin-top:14px}
+.qr-actions .button{min-height:40px;padding:8px 10px;font-size:13px}
+
+/* Coffee Support Modal */
+.coffee-modal{max-width:460px}
+.coffee-modal-body{display:flex;flex-direction:column;align-items:center;text-align:center;gap:14px}
+.coffee-modal-body .qr-frame{width:min(276px,72vw)}
+.coffee-modal-body .qr-scan-line{animation:none;display:none}
+.coffee-modal-body h3{font:700 20px/1.3 var(--display-th);color:var(--ink);margin:0}
+.coffee-modal-body p{font-size:14px;line-height:1.65;color:var(--muted);max-width:360px}
+.coffee-modal-actions{display:flex;gap:10px;width:100%;margin-top:4px}
+.coffee-modal-actions .button{flex:1}
+
+/* ==========================================================================
    COMMUNITY SECTION (#community)
    ========================================================================== */
 .community-wrap{border-top:1px solid var(--line);background:var(--bg)}
@@ -919,7 +1027,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   .hero{flex-direction:column;align-items:flex-start}
   .hero-feature{position:relative;right:auto;bottom:auto;width:calc(100% - var(--gutter)*2);max-width:440px;margin:0 var(--gutter) 54px}
   .hero-content{padding-bottom:24px}
-  .about-head,.community-grid,.detail-grid,.analytics-panels{grid-template-columns:1fr}
+  .about-head,.support-card,.community-grid,.detail-grid,.analytics-panels{grid-template-columns:1fr}
   .teacher-steps{grid-template-columns:1fr}
   .teacher-step{flex-direction:row;align-items:flex-start}
   .gamegrid.single .gamecard,.gamegrid.list .gamecard{grid-template-columns:1fr}
@@ -932,6 +1040,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   .brandmark{width:36px;height:36px;font-size:23px}
   .brandname{font-size:20px}
   .brandname small{font-size:9px}
+  #coffeeBtn{font-size:0;padding:0;width:40px;min-width:40px;height:40px}
+  #coffeeBtn::before{content:"☕";font-size:18px}
   #adminBtn{font-size:0;padding:0;width:40px;min-width:40px;height:40px}
   #adminBtn::before{content:"⚙";font-size:19px}
   .iconbtn{width:40px;height:40px}
@@ -996,9 +1106,11 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
     <a href="#top" aria-current="location">หน้าแรก</a>
     <a href="#games">คลังเกม</a>
     <a href="#about">สำหรับคุณครู</a>
+    <a href="#support">สนับสนุน</a>
     <a href="#community">ความคิดเห็น</a>
   </nav>
   <div class="topright">
+    <button class="button magnetic" id="coffeeBtn" type="button" title="เลี้ยงกาแฟเป็นกำลังใจพัฒนาเกม" aria-label="เลี้ยงกาแฟสนับสนุน">☕ เลี้ยงกาแฟ</button>
     <button class="iconbtn magnetic" id="themeBtn" aria-expanded="false" aria-controls="themebox" aria-label="เปลี่ยนธีมสี" title="เปลี่ยนธีมสี">◐</button>
     <button class="button ghost" id="adminBtn" title="จัดการเกม" aria-label="จัดการเกม">⚙ จัดการเกม</button>
     <button class="iconbtn mobile-menu-toggle" id="menuBtn" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mobileNav">☰</button>
@@ -1009,6 +1121,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   <a href="#top" aria-current="location">หน้าแรก</a>
   <a href="#games">คลังเกม</a>
   <a href="#about">สำหรับคุณครู</a>
+  <a href="#support">สนับสนุน</a>
   <a href="#community">ความคิดเห็น</a>
 </nav>
 
@@ -1175,6 +1288,43 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
     </section>
   </div>
 
+  <!-- SUPPORT / BUY ME A COFFEE SECTION -->
+  <div class="support-wrap">
+    <section class="section" id="support" aria-label="สนับสนุนค่ากาแฟ KRUCOM GAME STUDIO">
+      <div class="support-card reveal-up">
+        <div class="support-copy">
+          <div class="support-eyebrow"><span class="pulse-dot"></span> FUEL THE STUDIO · FREE FOR CLASSROOMS</div>
+          <h2 class="reveal-text" aria-label="FUEL THE NEXT GAME.">
+            <span class="text-mask"><span class="text-mask__line">FUEL THE <span class="accent-span">NEXT GAME.</span></span></span>
+          </h2>
+          <p class="support-lead">เลี้ยงกาแฟครูสักแก้ว เป็นกำลังใจสร้างเว็บและเกมการเรียนรู้ต่อไป ☕</p>
+          <p class="support-desc">
+            เกมการเรียนรู้ 3D ทุกเกมใน <strong>KRUCOM GAME STUDIO</strong> พัฒนาขึ้นด้วยใจและเปิดให้คุณครูกับนักเรียนไทยใช้งาน<strong>ฟรี 100% ไม่มีโฆษณา</strong> หากชื่นชอบหรือได้นำไปใช้สนุกในห้องเรียน สามารถร่วมสนับสนุนค่ากาแฟตามกำลังศรัทธา เพื่อเป็นพลังใจในการอัปเกรดคลังเกมและสร้างเกมใหม่ ๆ ต่อไปครับ
+          </p>
+          <div class="coffee-tiers">
+            <span class="coffee-tier">☕ เอสเพรสโซ่ 1 แก้ว · เติมไฟเขียนโค้ดดึก ๆ</span>
+            <span class="coffee-tier">⚡ ลาเต้เย็น · ปลดล็อกด่านและเกมใหม่ไวขึ้น</span>
+            <span class="coffee-tier">💛 ตามกำลังศรัทธา · ระบุยอดได้เอง</span>
+          </div>
+          <p class="support-sign">ขอบคุณทุกกำลังใจที่ช่วยขับเคลื่อนสื่อการเรียนรู้ฟรีเพื่อเด็กไทยครับ — <strong>Kru Apirat</strong></p>
+        </div>
+
+        <div class="support-qr-panel">
+          <div class="qr-frame">
+            <img src="assets/coffee-qr.png" alt="PromptPay QR สำหรับร่วมสนับสนุนค่ากาแฟ KRUCOM GAME STUDIO" loading="lazy">
+            <span class="qr-scan-line" aria-hidden="true"></span>
+          </div>
+          <div class="qr-badge">THAI QR · PROMPTPAY</div>
+          <p class="qr-sub">สแกนได้ทุกแอปธนาคาร · ระบุจำนวนเงินตามสะดวก</p>
+          <div class="qr-actions">
+            <button class="button primary" id="openCoffeeQrBtn" type="button">⤢ ขยาย QR</button>
+            <a class="button ghost" href="assets/coffee-qr.png" download="krucom-coffee-qr.png">↓ บันทึกภาพ</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
   <!-- COMMUNITY SECTION -->
   <div class="community-wrap">
     <section class="section" id="community">
@@ -1315,6 +1465,26 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   </div>
 </dialog>
 
+<dialog id="coffeeDialog" class="coffee-modal" aria-labelledby="coffeeModalTitle">
+  <div class="modalhead">
+    <h2 id="coffeeModalTitle">☕ เลี้ยงกาแฟเป็นกำลังใจ</h2>
+    <button class="iconbtn" type="button" data-close="coffeeDialog" aria-label="ปิด">×</button>
+  </div>
+  <div class="modalbody">
+    <div class="coffee-modal-body">
+      <div class="qr-frame">
+        <img src="assets/coffee-qr.png" alt="PromptPay QR สำหรับร่วมสนับสนุนค่ากาแฟ KRUCOM GAME STUDIO">
+      </div>
+      <h3>เติมพลังให้ KRUCOM GAME STUDIO</h3>
+      <p>สแกน PromptPay ได้ทุกแอปธนาคาร ระบุจำนวนเงินได้ตามกำลังศรัทธา ทุกแก้วคือกำลังใจในการสร้างเกมการเรียนรู้ฟรีสำหรับเด็กไทยต่อไปครับ</p>
+      <div class="coffee-modal-actions">
+        <a class="button primary" href="assets/coffee-qr.png" download="krucom-coffee-qr.png">↓ บันทึกภาพ QR</a>
+        <button class="button ghost" type="button" data-close="coffeeDialog">ปิดหน้าต่าง</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+
 <dialog id="adminDialog" class="admin-modal" aria-labelledby="adminModalTitle">
   <div class="modalhead">
     <h2 id="adminModalTitle">STUDIO ADMIN • จัดการเว็บไซต์</h2>
@@ -1440,7 +1610,7 @@ function setActiveNavHash(hash){
   }
 }
 function initScrollSpy(){
-  const sections = ['#top','#games','#about','#community'].map(s=>$(s)).filter(Boolean);
+  const sections = ['#top','#games','#about','#support','#community'].map(s=>$(s)).filter(Boolean);
   function updateSpy(){
     const y = window.scrollY + 260;
     let active = '#top';
@@ -1719,6 +1889,9 @@ $('#gameRetry').onclick=()=>{let id=playingId;playingId=null;if(id)play(id)};
 $('#heroPlay').onclick=()=>featured()&&play(featured().id);
 $('#heroQuickPlay').onclick=()=>featured()&&play(featured().id);
 $('#heroDetail').onclick=()=>featured()&&showDetail(featured().id);
+function openCoffeeModal(){if(!$('#coffeeDialog').open)$('#coffeeDialog').showModal()}
+$('#coffeeBtn').onclick=openCoffeeModal;
+$('#openCoffeeQrBtn').onclick=openCoffeeModal;
 
 document.addEventListener('click',e=>{
   let b=e.target.closest('[data-play],[data-detail],[data-guide],[data-share],[data-close]');
