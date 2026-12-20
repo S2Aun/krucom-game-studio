@@ -37,17 +37,22 @@ Deno.serve(async req=>{
  if(req.method==='OPTIONS')return new Response(null,{status:204,headers:cors})
  const url=new URL(req.url)
  url.pathname=url.pathname.replace(/^\/(?:functions\/v1\/)?studio(?=\/)/,'')
- let uid=''
+ let uid='',owner=get('STUDIO_OWNER_ID')
  const bearer=req.headers.get('Authorization')
  if(bearer&&(url.pathname.startsWith('/api/admin')||url.pathname==='/api/community')){
    const user=await fetch(base+'/auth/v1/user',{headers:{apikey:key,Authorization:bearer}})
    if(user.ok){
      const u=await user.json()
-     if(u.email_confirmed_at&&u.app_metadata?.provider==='google')uid=u.id
+     if(u.is_anonymous===true && url.pathname==='/api/community')uid=u.id
+     if(!u.is_anonymous&&u.email_confirmed_at&&['google','email'].includes(u.app_metadata?.provider)){
+       uid=u.id
+       const email=get('STUDIO_OWNER_EMAIL').trim().toLowerCase()
+       if(!owner&&email&&u.email?.trim().toLowerCase()===email)owner=uid
+     }
    }
  }
  try{
-  const response=await handle(new Request(url,req),{DB:db,BUCKET:bucket,uid,owner:get('STUDIO_OWNER_ID'),origin})
+  const response=await handle(new Request(url,req),{DB:db,BUCKET:bucket,uid,owner,origin})
   const headers=new Headers(response.headers)
   for(const [k,v] of Object.entries(cors))headers.set(k,v)
   if(url.pathname.startsWith('/gamefiles/')){

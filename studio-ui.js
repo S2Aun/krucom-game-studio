@@ -4,7 +4,14 @@ const studioConfig=window.STUDIO_CONFIG||{}
 const cloudStudio=!localStudio && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(studioConfig.url) && !!studioConfig.publishableKey
 const studioBase=cloudStudio?studioConfig.url+'/functions/v1/studio':''
 const studioDocs='https://github.com/s2aun/krucom-game-studio/blob/main/ADMIN.md'
-let studioClient,studioToken='',studioUid=''
+let studioClient,studioToken='',studioUid='',studioGuest=false
+async function studioAuth(){
+ if(!studioClient){
+  const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4')
+  studioClient=createClient(studioConfig.url,studioConfig.publishableKey,{auth:{flowType:'pkce',storage:sessionStorage,storageKey:'kgs8-session',detectSessionInUrl:false}})
+ }
+ return studioClient
+}
 async function startStudio(){
  if(localStudio){
    if(/^#studio=[0-9a-f]{64}$/.test(location.hash)){
@@ -12,12 +19,9 @@ async function startStudio(){
      history.replaceState(null,'',location.pathname+'#admin')
      sessionStorage.setItem('studio-owner',studioToken)
    }else studioToken=sessionStorage.getItem('studio-owner')||''
- }else if(cloudStudio){
-   const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4')
-   studioClient=createClient(studioConfig.url,studioConfig.publishableKey,{auth:{flowType:'pkce',storage:sessionStorage}})
-   const callback=new URLSearchParams(location.search).get('studio')
+ }else if(cloudStudio&&sessionStorage.getItem('kgs8-session')){
+   await studioAuth()
    await currentStudioUser()
-   if(callback) history.replaceState(null,'',location.pathname+(callback==='admin'?'#admin':'#community'))
  }
 }
 async function currentStudioUser(){
@@ -25,7 +29,34 @@ async function currentStudioUser(){
  const {data:{session}}=await studioClient.auth.getSession()
  studioToken=session?.access_token||''
  studioUid=session?.user?.id||''
+ studioGuest=!!session?.user?.is_anonymous
 }
+const loginPanel=()=>`<div class="owner-entry">
+ <small>KRUCOM &nbsp; / &nbsp; STUDIO 08</small>
+ <h3>เข้าสู่ระบบผู้ดูแล</h3>
+ <p>เฉพาะบัญชีเจ้าของเว็บไซต์</p>
+ <form id="studioLogin">
+ <label>อีเมลผู้ดูแล<input class="field" type="email" name="email" autocomplete="username" inputmode="email" required></label>
+ <label>รหัสผ่าน<input class="field" type="password" name="password" autocomplete="current-password" required></label>
+ <button class="button primary" type="submit">เข้าสู่ระบบ</button>
+ <p role="status"></p></form></div>`
+document.addEventListener('submit',async e=>{
+ const form=e.target
+ if(form.id!=='studioLogin')return
+ e.preventDefault()
+ const btn=form.querySelector('button'),msg=form.querySelector('[role=status]')
+ btn.disabled=true;msg.textContent='กำลังตรวจสอบบัญชี…'
+ try{
+   const client=await studioAuth()
+   const {error}=await client.auth.signInWithPassword({email:form.elements.email.value.trim(),password:form.elements.password.value})
+   if(error){msg.textContent='ตรวจสอบอีเมลและรหัสผ่าน แล้วลองอีกครั้ง';return}
+   await currentStudioUser()
+   studioCommunity()
+   await openAdmin()
+ }catch{msg.textContent='เชื่อมต่อระบบบัญชีไม่ได้ กรุณาลองใหม่'}
+ finally{form.elements.password.value='';btn.disabled=false}
+})
+
 async function studioRequest(url,options){
  if(!localStudio&&!cloudStudio)throw Error('ยังไม่ได้เชื่อมฐานข้อมูล')
  const headers=new Headers(options.headers)
@@ -54,16 +85,23 @@ document.addEventListener('click',async event=>{
     location.replace(location.pathname+'?signedout=1')
     return
   }
-  if(!studioClient)throw Error('โหลดระบบเข้าสู่ระบบไม่สำเร็จ ลองรีเฟรชหน้า')
-  const {error}=await studioClient.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+location.pathname+'?studio='+action}})
-  if(error)throw error
- }catch{toast('เข้าสู่ระบบไม่ได้ กรุณาลองใหม่อีกครั้ง')}
+  if(action==='guest'){
+    b.disabled=true
+    const client=await studioAuth()
+    const {error}=await client.auth.signInAnonymously()
+    if(error)throw error
+    await currentStudioUser()
+    studioCommunity()
+    $('#messageText').focus()
+  }
+ }catch{b.disabled=false;toast('เชื่อมต่อบัญชีไม่ได้ หรือมีผู้ใช้งานมาก กรุณาลองใหม่ภายหลัง')}
 })
+
 function studioAccess(error=''){
  let content=''
  if(cloudStudio){
-  content=studioToken?`<h3>สิทธิ์ผู้ดูแล</h3><p>${safe(error)} · บัญชีนี้มีรหัส <code>${safe(studioUid)}</code></p><button class="button ghost" data-studio-auth="exit">ออกจากระบบ</button>`:
-  '<h3>เข้าสู่ระบบผู้ดูแล</h3><p>เฉพาะบัญชีที่เจ้าของกำหนดไว้ในระบบ</p><button class="button primary" data-studio-auth="admin">เข้าสู่ระบบด้วย Google</button>'
+  content=studioToken&&!studioGuest?`<h3>สิทธิ์ผู้ดูแล</h3><p>${safe(error)} · บัญชีนี้มีรหัส <code>${safe(studioUid)}</code></p><button class="button ghost" data-studio-auth="exit">ออกจากระบบ</button>`:
+  loginPanel()
  }else if(localStudio){
   content='<h3>จัดการในเครื่อง</h3><p>เปิดลิงก์ส่วนตัวจากหน้าต่าง START-STUDIO.cmd อีกครั้ง</p><p>'+safe(error)+'</p>'
  }else{
@@ -80,7 +118,7 @@ function studioCommunity(){
  form.hidden=disabled
  form.style.display=disabled?'none':''
  $('#communityAccess').innerHTML=usingLocalDemo?'<p>ยังไม่ได้เชื่อมระบบรับข้อความออนไลน์ จึงยังส่งข้อความถึงครูไม่ได้</p>':!studioToken?
- (cloudStudio?'<button class="button primary" data-studio-auth="community">เข้าสู่ระบบด้วย Google เพื่อส่งข้อความ</button>':'<p>ใช้ลิงก์ส่วนตัวเพื่อทดสอบในเครื่อง</p>'):
+ (cloudStudio?'<p>ระบบจะสร้างบัญชีไม่ระบุชื่อสำหรับส่งข้อความ จำกัด 5 ข้อความต่อชั่วโมงต่อบัญชี คอมเมนต์จะขึ้นหลังครูตรวจแล้ว</p><button class="button primary" data-studio-auth="guest">เขียนข้อความโดยไม่ระบุชื่อ</button>':'<p>ใช้ลิงก์ส่วนตัวเพื่อทดสอบในเครื่อง</p>'):
  '<p>กรุณาอย่าใส่ชื่อจริง เบอร์โทร หรือข้อมูลนักเรียน</p><button class="pill" data-studio-auth="exit">ออกจากระบบ</button>'
 }
 function studioDesign(form){

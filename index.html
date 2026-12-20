@@ -1117,6 +1117,14 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 .gamegrid .gamecard .cardbottom .iconbtn{flex:0 0 44px}
 @media(max-width:960px){.gamegrid.list .gamecard .cover{aspect-ratio:16/9;height:auto}}
 @media(max-width:650px){.gamegrid .gamecard .cardbottom .primary{flex-basis:100%}.gamegrid .cardbottom .button{padding:8px}}
+.owner-entry{max-width:440px;padding:clamp(16px,3vw,32px);border:1px solid var(--line);background:var(--bg);margin:12px auto;border-radius:18px}
+.owner-entry h3{font-size:clamp(24px,4vw,34px);margin:4px 0;line-height:1.35}
+.owner-entry small{color:var(--accent);letter-spacing:2px;font-weight:700}
+.owner-entry label{display:block;margin-bottom:18px}
+.owner-entry .field{margin-top:6px;font-size:16px}
+.owner-entry button{width:100%}
+.owner-entry p[role=status]{margin-bottom:0}
+#adminDialog:has(.owner-entry){width:min(560px,96vw)}
 #studioBanner{overflow-wrap:anywhere;background:var(--accent);color:var(--accentInk);padding:12px;text-align:center;font-weight:bold}
 .studio-intro{max-width:700px;margin:auto;line-height:1.75;overflow-wrap:anywhere}
 .studio-intro p,.studio-panels p,#communityAccess p{color:var(--muted);margin:8px 0 18px}
@@ -1635,8 +1643,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 
 <div class="toast" id="toast" role="status" hidden></div>
 
-<script src="studio-config.js"></script>
-<script src="studio-ui.js"></script>
+<script src="studio-config.js?v=8.1"></script>
+<script src="studio-ui.js?v=8.1"></script>
 <script>
 const ico=id=>'<svg class="ico" aria-hidden="true"><use href="#ico-'+id+'"></use></svg>';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -2066,7 +2074,7 @@ $('#fullScreenBtn').onclick=async()=>{try{document.fullscreenElement?await docum
    ADMIN PANEL (100% ORIGINAL API CONTRACTS + ZIP UNPACKER PRESERVED)
    ========================================================================== */
 let adminTab='games',editId=null,adminBusy=false;
-async function openAdmin(){if(adminBusy)return;if(!studioToken)return studioAccess();adminBusy=true;$('#adminBtn').disabled=true;try{let data=await api('/api/admin');adminGames=data.games;model.settings=data.settings;adminTab='dashboard';renderAdmin();if(!$('#adminDialog').open)$('#adminDialog').showModal()}catch(e){studioAccess(e.message)}finally{adminBusy=false;$('#adminBtn').disabled=false}}
+async function openAdmin(){if(adminBusy)return;if(!studioToken||studioGuest)return studioAccess();adminBusy=true;$('#adminBtn').disabled=true;try{let data=await api('/api/admin');adminGames=data.games;model.settings=data.settings;adminTab='dashboard';renderAdmin();if(!$('#adminDialog').open)$('#adminDialog').showModal()}catch(e){studioAccess(e.message)}finally{adminBusy=false;$('#adminBtn').disabled=false}}
 $('#adminBtn').onclick=openAdmin;
 
 function adminMenu(){
