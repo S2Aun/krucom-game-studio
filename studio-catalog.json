@@ -1,0 +1,66 @@
+{
+  "games": [
+    {
+      "id": "khaohom-world-3d",
+      "title": "KHAO HOM WORLD 3D",
+      "categories": [
+        "คณิตศาสตร์",
+        "ภาษาไทย",
+        "วิทยาศาสตร์",
+        "เทคโนโลยี",
+        "สังคมศึกษา",
+        "ภาษาอังกฤษ"
+      ],
+      "level": "ทุกระดับ",
+      "plays": 0,
+      "description": "โลกผจญภัยการเรียนรู้ ป.1–ป.6 กับน้องข้าวหอม ตะลุย 5 โลก 6 วิชาหลัก สะสมดาว แต่งตัว 360° และรับเกียรติบัตร PNG",
+      "cover": "assets/khaohom-cover.jpg",
+      "guide": "assets/khaohom-guide.jpg",
+      "playUrl": "games/khaohom-world-3d/index.html",
+      "trusted": true,
+      "createdAt": "2026-12-19T03:00:00Z",
+      "deleted": false
+    },
+    {
+      "id": "hot-keys-3d",
+      "title": "HOT KEYS 3D",
+      "categories": [
+        "คอมพิวเตอร์",
+        "ภาษาไทย",
+        "ภาษาอังกฤษ"
+      ],
+      "level": "ทุกระดับ",
+      "plays": 2,
+      "description": "เกมฝึกพิมพ์ไทย–อังกฤษ WebGL 3D อัปเกรดใหม่ 4 โหมด พร้อมตารางคะแนน คำแปล 2 ภาษา คีย์บอร์ด 5 ธีม และไกด์ฝึกพิมพ์ 10 นิ้ว",
+      "cover": "assets/hot-keys-cover.webp",
+      "guide": "assets/hot-keys-guide.webp",
+      "playUrl": "games/hot-keys-3d/index.html",
+      "trusted": true,
+      "createdAt": "2026-12-19T02:00:00Z",
+      "deleted": false
+    },
+    {
+      "id": "word-battle-arena-3d",
+      "title": "WORD BATTLE ARENA 3D",
+      "categories": [
+        "ภาษาอังกฤษ",
+        "คณิตศาสตร์"
+      ],
+      "level": "ทุกระดับ",
+      "plays": 6,
+      "description": "ศึกประลองคำศัพท์ 1,000 คำและคณิตคิดเร็ว พร้อม 4 สนาม 3D เล่นกับเพื่อนหรือบอท และร่วมมือปราบบอส",
+      "cover": "assets/cover.webp",
+      "guide": "assets/guide.webp",
+      "playUrl": "games/word-battle-arena-3d/index.html",
+      "trusted": true,
+      "createdAt": "2026-12-19T01:00:00Z",
+      "deleted": false
+    }
+  ],
+  "settings": {
+    "theme": "cyber",
+    "name": "KRUCOM GAME STUDIO",
+    "accent": "",
+    "featured": "word-battle-arena-3d"
+  }
+}

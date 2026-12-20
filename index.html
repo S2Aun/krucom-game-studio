@@ -14,8 +14,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,700;0,800;0,900;1,800;1,900&family=IBM+Plex+Sans+Thai:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&family=Kanit:ital,wght@0,500;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
 <style>
 /* ==========================================================================
-   KRUCOM GAME STUDIO — V7 AAA BRUTAL-POP KINETIC EDITION
-   Drop-in single-file upgrade preserving 100% of /api/* & Admin contracts
+   KRUCOM GAME STUDIO — V8 STUDIO
+   Public catalog and authenticated management
    ========================================================================== */
 :root{
   --bg:#101326;
@@ -1108,6 +1108,40 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
   .footer{flex-direction:column;align-items:flex-start}
 }
 </style>
+<style>
+.gamegrid .gamecard{min-width:0;overflow-wrap:anywhere}
+.gamegrid .gamecard .cover{max-width:100%;min-width:0;align-self:stretch}
+.gamegrid.list .gamecard .cover{aspect-ratio:auto;height:auto}
+.gamegrid .gamecard .cardbottom{display:flex;flex-wrap:wrap;max-width:100%}
+.gamegrid .gamecard .cardbottom .button{flex:1 1 auto;white-space:nowrap}
+.gamegrid .gamecard .cardbottom .iconbtn{flex:0 0 44px}
+@media(max-width:960px){.gamegrid.list .gamecard .cover{aspect-ratio:16/9;height:auto}}
+@media(max-width:650px){.gamegrid .gamecard .cardbottom .primary{flex-basis:100%}.gamegrid .cardbottom .button{padding:8px}}
+#studioBanner{overflow-wrap:anywhere;background:var(--accent);color:var(--accentInk);padding:12px;text-align:center;font-weight:bold}
+.studio-intro{max-width:700px;margin:auto;line-height:1.75;overflow-wrap:anywhere}
+.studio-intro p,.studio-panels p,#communityAccess p{color:var(--muted);margin:8px 0 18px}
+.studio-head,.studio-list>div,.studio-day,.studio-rank,.studio-event{display:flex;align-items:center;gap:14px}
+.studio-head{justify-content:space-between;flex-wrap:wrap;margin:20px 0}
+.studio-head small,.studio-panels em,.studio-rank b{color:var(--accent);font-style:normal}
+.studio-head h3{font-size:clamp(20px,3vw,30px);line-height:1.4;margin:4px 0}
+.studio-list img{width:112px;aspect-ratio:2;object-fit:cover;border-radius:8px}
+.studio-list>div,.studio-rank,.studio-event{border-bottom:1px solid var(--line);padding:14px 0}
+.studio-list,.studio-rank:last-of-type{margin-bottom:20px}
+.studio-panels{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0}
+.studio-panels article{border:1px solid var(--line);border-radius:16px;padding:clamp(14px,2vw,24px);background:var(--bg);overflow-wrap:anywhere}
+.studio-day{font:14px/1.4 system-ui;margin:10px 0}
+.studio-day div,.studio-rank strong{flex:1;min-width:0}
+.studio-rank span,.studio-event time{color:var(--muted);white-space:nowrap}
+.studio-day i{display:block;border-radius:4px;background:var(--accent);height:6px;margin:3px 0}
+.studio-day i+i{background:#55afec}
+.studio-panels p span{color:#55afec}
+.studio-event{overflow-wrap:anywhere;flex-wrap:wrap}
+#adminbody .stat{min-width:0;overflow-wrap:anywhere}
+#adminbody .stat strong{font-size:clamp(20px,3vw,34px)}
+#adminbody .pill{min-height:42px}
+#adminbody .formgrid>*{min-width:0}
+@media(max-width:740px){.studio-panels{grid-template-columns:1fr}.studio-event{gap:5px;align-items:flex-start;flex-direction:column}.admin-nav{flex-wrap:nowrap;overflow-x:auto;padding-bottom:8px}.admin-nav button{flex:none}.studio-list img{width:78px}#adminbody .adminstats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
 </head>
 <body>
 <!-- Unified Line-Art Vector Icon Sprite (24x24, currentColor) -->
@@ -1239,6 +1273,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 </div>
 
 <main id="top">
+  <div id="studioBanner" hidden></div>
   <!-- HERO STAGE -->
   <section class="hero" aria-label="KRUCOM GAME STUDIO">
     <div class="hero-stage">
@@ -1254,7 +1289,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
         <span class="text-mask"><span class="hero-title-line hero-line-learn" data-hero-text="LEARN."></span></span>
         <span class="text-mask"><span class="hero-title-line hero-line-level" data-hero-text="LEVEL UP."></span></span>
       </h1>
-      <p class="reveal-up is-visible" style="--delay:260ms">
+      <p id="studioIntro" class="reveal-up is-visible" style="--delay:260ms">
         เปลี่ยนห้องเรียนให้เป็นสนามประลอง<br>
         เล่นให้สนุก เรียนรู้ด้วยตัวเอง <span style="display:inline-block">กับเกมที่สร้างเพื่อเด็กไทย</span>
       </p>
@@ -1451,7 +1486,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
             <button class="pill" id="kindComment" type="button" aria-pressed="false">ความคิดเห็นสาธารณะ</button>
           </div>
           <p class="community-note" id="messagePrivacy">ข้อเสนอแนะนี้อ่านได้เฉพาะผู้ดูแลเว็บไซต์</p>
-          <form id="communityForm" class="community-fields">
+          <div id="communityAccess"></div><form id="communityForm" hidden class="community-fields">
             <label>เกี่ยวกับเกม
               <select class="field" id="messageGame"><option value="">เว็บไซต์โดยรวม</option></select>
             </label>
@@ -1503,7 +1538,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 <div class="privacy-panel" id="privacyPanel" hidden>
   <div>
     <strong>ช่วยเราปรับปรุงเกมโดยแบ่งปันสถิติการใช้งาน</strong>
-    <p>บันทึกเฉพาะการเข้าชมและการเปิดเกมด้วยรหัสสุ่ม ไม่เก็บชื่อจริง อีเมล หรือ IP (เก็บไม่เกิน 90 วัน)</p>
+    <p>บันทึกเฉพาะการเข้าชมและการเปิดเกมด้วยรหัสสุ่ม ตารางสถิติไม่เก็บชื่อ อีเมล หรือ IP ล้างรายการเกิน 90 วันเมื่อบันทึกหรือเปิดรายงาน</p>
     <p id="privacyState">สถานะ: ยังไม่ได้เลือก</p>
   </div>
   <div class="actions">
@@ -1600,6 +1635,8 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 
 <div class="toast" id="toast" role="status" hidden></div>
 
+<script src="studio-config.js"></script>
+<script src="studio-ui.js"></script>
 <script>
 const ico=id=>'<svg class="ico" aria-hidden="true"><use href="#ico-'+id+'"></use></svg>';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -1612,8 +1649,8 @@ const themeDefs={
   minimal:{label:'Minimal',bg:'#f7f8fa',panel:'#ffffff',ink:'#172033',muted:'#4e596b',accent:'#315df0',heroA:'#415caf',heroB:'#1d2f63'}
 };
 
-const isLocalPreview = location.hostname==='localhost' || location.hostname==='127.0.0.1' || location.protocol==='file:';
-const LIVE_ORIGIN = 'https://krucom-game-studio.maroonbunch64.chatgpt.site';
+
+
 const LOCAL_FALLBACK_CATALOG = {
   settings:{theme:'cyber',name:'KRUCOM GAME STUDIO',accent:'',featured:'word-battle-arena-3d'},
   games:[
@@ -1735,42 +1772,34 @@ let toastTimer;
 function toast(s){let t=$('#toast'),d=document.querySelector('dialog[open]');(d||document.body).append(t);t.textContent=s;t.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.hidden=true,3500)}
 
 async function api(url,options={}){
-  let r=await fetch(url,options);
+  let r=await studioRequest(url,options);
   if(!r.ok){let msg=await r.json().catch(()=>({error:'เกิดข้อผิดพลาด ('+r.status+')'}));throw Error(msg.error||'เกิดข้อผิดพลาด')}
-  return r.json();
+  return studioAssets(await r.json());
 }
 
 async function load(){
   $('#gamegrid').setAttribute('aria-busy','true');
   try{
-    model=await api('/api/catalog');
-    usingLocalDemo=false;
+    usingLocalDemo=!cloudStudio&&!localStudio;
+    if(usingLocalDemo){
+      let data=location.protocol==='file:'?null:await fetch('studio-catalog.json',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);
+      model=Array.isArray(data?.games)?data:structuredClone(LOCAL_FALLBACK_CATALOG);
+      try{
+        const saved=JSON.parse(localStorage.getItem('kru-local-plays')||'{}');
+        for(const g of model.games)if(typeof saved[g.id]==='number')g.plays=Math.max(g.plays||0,saved[g.id])
+      }catch{}
+    }else model=await api('/api/catalog');
     $('#localDemoPill').hidden=true;
+    $('#privacySettings').hidden=usingLocalDemo;
     catalogReady=true;
-    $('#gamegrid').setAttribute('aria-busy','false');
-    applyTheme();render();loadComments();
+    applyTheme();render();studioCommunity();loadComments();privacyUI();trackActivity('visit');
     let id=new URLSearchParams(location.search).get('game');
     if(id){if(model.games.some(g=>g.id===id))showDetail(id);else{toast('เกมจากลิงก์นี้ไม่พร้อมใช้งาน');location.hash='#games'}}
   }catch(e){
-    /* Seamless Static Hosting Mode (GitHub Pages, Cloudflare Pages, Netlify, Local Preview) */
-    model=structuredClone(LOCAL_FALLBACK_CATALOG);
-    try{
-      const savedPlays=JSON.parse(localStorage.getItem('kru-local-plays')||'{}');
-      for(const g of model.games){if(typeof savedPlays[g.id]==='number')g.plays=Math.max(g.plays||0,savedPlays[g.id])}
-    }catch{}
-    usingLocalDemo=true;
-    $('#localDemoPill').hidden=!isLocalPreview;
-    if(!isLocalPreview){
-      $('#adminBtn').hidden=true;
-      $('#privacyPanel').hidden=true;
-      $('#privacySettings').hidden=true;
-    }
-    catalogReady=true;
-    $('#gamegrid').setAttribute('aria-busy','false');
-    applyTheme();render();loadComments();
-    let id=new URLSearchParams(location.search).get('game');
-    if(id && model.games.some(g=>g.id===id)) showDetail(id);
-  }
+    catalogReady=false;
+    $('#gamegrid').innerHTML='<div class="notice">โหลดคลังเกมไม่สำเร็จ <button class="button ghost" id="retryCatalog">ลองอีกครั้ง</button></div>';
+    $('#communityForm').style.display='none';
+  }finally{$('#gamegrid').setAttribute('aria-busy','false')}
 }
 
 function featured(){return model.games.find(g=>g.id===model.settings.featured)||model.games[0]}
@@ -1785,6 +1814,13 @@ function render(){
   const defaultCover = 'assets/cover.webp';
   $('#heroCover').src=f?.cover||defaultCover;
   $('#heroImage').src=(f && f.id!=='word-battle-arena-3d' && f.cover) ? f.cover : defaultHero;
+  if(model.settings.hero)$('#heroImage').src=model.settings.hero;
+  $('#studioBanner').hidden=!model.settings.banner;
+  $('#studioBanner').textContent=model.settings.banner||'';
+  const intro=$('#studioIntro');
+  if(!intro.dataset.defaultText)intro.dataset.defaultText=intro.innerHTML;
+  if(model.settings.intro)intro.textContent=model.settings.intro;
+  else intro.innerHTML=intro.dataset.defaultText;
   $('#heroCover').alt=f?.title||'ภาพเกม';
   $('#heroTitle').textContent=f?.title||'GAME STUDIO';
   $('#heroTitle').dataset.scramble=f?.title||'GAME STUDIO';
@@ -1954,7 +1990,7 @@ function gameLoading(on,message=''){
 function applyGameSandbox(frame, game){
   /* Grant allow-same-origin ONLY for trusted first-party studio games (needed for localStorage saves).
      External URLs or games flagged untrusted stay isolated without allow-same-origin. */
-  const isFirstPartyTrusted = !game.untrusted && !/^https?:\/\//i.test(String(game.playUrl||''));
+  const isFirstPartyTrusted = game.trusted===true && !game.untrusted && /^games\/[a-z0-9-]+\/index\.html$/i.test(game.playUrl);
   frame.setAttribute('sandbox', isFirstPartyTrusted
     ? 'allow-scripts allow-same-origin allow-forms allow-pointer-lock allow-modals allow-downloads'
     : 'allow-scripts allow-forms allow-pointer-lock allow-modals allow-downloads');
@@ -1976,7 +2012,14 @@ async function play(id){
     let f=$('#gameFrame');
     applyGameSandbox(f, g);
     f.onload=()=>{if(nonce!==playNonce||!$('#playDialog').open)return;clearTimeout(gameTimer);gameLoading(false);try{f.contentWindow?.focus()}catch{}};
-    f.src=g.playUrl;
+    if(cloudStudio&&g.untrusted){
+      const res=await fetch(g.playUrl);
+      if(!res.ok)throw Error('ไม่พบเกม');
+      const html=await res.text();
+      if(nonce!==playNonce)return;
+      const base='<base href="'+safe(new URL('.',g.playUrl).href)+'">';
+      f.srcdoc=/<head\b[^>]*>/i.test(html)?html.replace(/<head\b[^>]*>/i,match=>match+base):base+html
+    }else{f.removeAttribute('srcdoc');f.src=g.playUrl}
     gameTimer=setTimeout(()=>{if(nonce===playNonce&&$('#playDialog').open)gameLoading(true,'เกมใช้เวลาโหลดนาน ลองเปิดใหม่อีกครั้ง')},18000);
     recentId=id;setLocal('kru-recent',id);renderRecent();
     if(usingLocalDemo){
@@ -2013,7 +2056,7 @@ document.addEventListener('keydown',e=>{
 });
 $('#playDialog').addEventListener('close',()=>{
   ++playNonce;clearTimeout(gameTimer);playingId=null;
-  $('#gameFrame').onload=null;$('#gameFrame').src='about:blank';gameLoading(false);
+  $('#gameFrame').onload=null;$('#gameFrame').removeAttribute('srcdoc');$('#gameFrame').src='about:blank';gameLoading(false);
   if(document.fullscreenElement===$('#playDialog'))document.exitFullscreen().catch(()=>{});
 });
 document.addEventListener('fullscreenchange',()=>{$('#fullScreenBtn').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'});
@@ -2023,15 +2066,19 @@ $('#fullScreenBtn').onclick=async()=>{try{document.fullscreenElement?await docum
    ADMIN PANEL (100% ORIGINAL API CONTRACTS + ZIP UNPACKER PRESERVED)
    ========================================================================== */
 let adminTab='games',editId=null,adminBusy=false;
-async function openAdmin(){if(adminBusy)return;adminBusy=true;$('#adminBtn').disabled=true;try{let data=await api('/api/admin');adminGames=data.games;model.settings=data.settings;adminTab='games';renderAdmin();if(!$('#adminDialog').open)$('#adminDialog').showModal()}catch(e){toast(usingLocalDemo?'โหมดพรีวิวในเครื่อง: ระบบ Admin ทำงานบนเว็บจริงเท่านั้น':e.message)}finally{adminBusy=false;$('#adminBtn').disabled=false}}
+async function openAdmin(){if(adminBusy)return;if(!studioToken)return studioAccess();adminBusy=true;$('#adminBtn').disabled=true;try{let data=await api('/api/admin');adminGames=data.games;model.settings=data.settings;adminTab='dashboard';renderAdmin();if(!$('#adminDialog').open)$('#adminDialog').showModal()}catch(e){studioAccess(e.message)}finally{adminBusy=false;$('#adminBtn').disabled=false}}
 $('#adminBtn').onclick=openAdmin;
 
-function adminMenu(){return '<div class="admin-nav"><button class="pill '+(adminTab==='games'?'active':'')+'" data-admin-tab="games">คลังเกม</button><button class="pill '+(adminTab==='edit'?'active':'')+'" data-admin-tab="edit">'+ico('plus')+'เพิ่มเกม</button><button class="pill '+(adminTab==='design'?'active':'')+'" data-admin-tab="design">ธีมและเว็บไซต์</button><button class="pill '+(adminTab==='community'?'active':'')+'" data-admin-tab="community">ความคิดเห็น</button><button class="pill '+(adminTab==='analytics'?'active':'')+'" data-admin-tab="analytics">ประวัติผู้เข้าใช้</button>'+(!['community','analytics'].includes(adminTab)?'<button class="pill" id="exportBtn">ส่งออกข้อมูลเกม</button>':'')+'</div>'}
+function adminMenu(){
+  const tabs={dashboard:'ภาพรวม',games:'คลังเกม',edit:'+ เพิ่มเกม',design:'ธีมและเว็บไซต์',community:'ข้อความ',analytics:'ประวัติผู้เข้าใช้',log:'ประวัติแก้ไข'};
+  return '<div class="admin-nav">'+Object.entries(tabs).map(([k,v])=>'<button class="pill '+(adminTab===k?'active':'')+'" data-admin-tab="'+k+'">'+v+'</button>').join('')+(adminTab==='games'?'<button class="pill" id="exportBtn">ส่งออกข้อมูลเกม</button>':'')+'<button class="pill" data-studio-auth="exit">ออกจากระบบ</button></div>'
+}
 function adminStatus(g){if(g.deleted)return ['removed','นำออกจากคลัง'];if(g.draft)return ['draft','ฉบับร่าง'];if(g.publishedAt&&Date.parse(g.publishedAt)>Date.now())return ['draft','รอเผยแพร่'];return ['live','เผยแพร่แล้ว']}
 function adminRow(g){let [kind,label]=adminStatus(g);return '<tr><td>'+(g.cover?'<img src="'+safe(g.cover)+'" alt="">':'—')+'</td><td><strong>'+safe(g.title)+'</strong><br><small>'+safe((g.categories||[]).join(' • '))+'</small></td><td><span class="admin-status '+kind+'">'+label+'</span>'+(kind==='draft'&&!g.draft&&g.publishedAt?'<br><small>'+safe(new Date(g.publishedAt).toLocaleString('th-TH'))+'</small>':'')+'</td><td>'+(g.plays||0)+'</td><td><div class="admin-actions">'+(g.deleted?'<button class="button primary" data-state="restore" data-id="'+safe(g.id)+'">กู้คืน</button>':'<button class="button ghost" data-edit="'+safe(g.id)+'">แก้ไข</button>'+(kind==='live'?'<button class="button ghost" data-state="draft" data-id="'+safe(g.id)+'">พักเผยแพร่</button>':'<button class="button primary" data-state="publish" data-id="'+safe(g.id)+'">เผยแพร่</button>')+'<button class="button danger" data-delete="'+safe(g.id)+'">นำออก</button>')+'</div></td></tr>'}
 function adminTable(list){return list.length?'<div class="tablewrap"><table class="admintable"><thead><tr><th>ปก</th><th>ชื่อเกม</th><th>สถานะ</th><th>เปิดเกม</th><th>จัดการ</th></tr></thead><tbody>'+list.map(adminRow).join('')+'</tbody></table></div>':'<div class="notice">ยังไม่มีเกมในส่วนนี้</div>'}
 
 function renderAdmin(){
+  if(adminTab==='dashboard'||adminTab==='log')return studioOverview();
   if(adminTab==='community'){renderCommunityAdmin();return}
   if(adminTab==='analytics'){renderAnalyticsAdmin();return}
   let html=adminMenu();
@@ -2047,6 +2094,7 @@ function renderAdmin(){
   }
   $('#adminbody').innerHTML=html;
   $('#gameForm')?.addEventListener('submit',saveGame);
+  if($('#designForm'))studioDesign($('#designForm'));
   $('#designForm')?.addEventListener('submit',saveDesign);
   const exp=$('#exportBtn');
   if(exp) exp.onclick=()=>{let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({games:adminGames,settings:model.settings},null,2)],{type:'application/json'}));a.download='krucom-catalog-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast('ส่งออกข้อมูลรายการเกมแล้ว (ไม่รวมไฟล์เกม)')};
@@ -2056,13 +2104,13 @@ $('#adminbody').onclick=async e=>{
   let b=e.target.closest('[data-admin-tab],[data-edit],[data-delete],[data-state]');
   if(!b||adminBusy)return;
   if(b.dataset.state){adminBusy=true;b.disabled=true;try{await api('/api/admin/state',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.id,action:b.dataset.state})});await refreshAdmin();toast('อัปเดตสถานะเกมแล้ว')}catch(err){toast(err.message);b.disabled=false}finally{adminBusy=false}return}
-  if(b.dataset.adminTab){adminTab=b.dataset.adminTab;editId=null;renderAdmin()}
+  if(b.dataset.adminTab){adminTab=b.dataset.adminTab;editId=null;renderAdmin();$('#adminbody .admin-nav .active')?.scrollIntoView({inline:'nearest',block:'nearest'})}
   if(b.dataset.edit){editId=b.dataset.edit;adminTab='edit';renderAdmin()}
   if(b.dataset.delete&&confirm('นำเกมนี้ออกจากคลัง? สามารถกู้คืนได้ภายหลัง')){adminBusy=true;b.disabled=true;try{await api('/api/admin/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.delete})});await refreshAdmin();toast('นำเกมออกแล้ว')}catch(e){toast(e.message);b.disabled=false}finally{adminBusy=false}}
 };
 
 async function refreshAdmin(){const d=await api('/api/admin');adminGames=d.games;model.settings=d.settings;model=await api('/api/catalog');render();applyTheme();renderAdmin()}
-async function saveDesign(e){e.preventDefault();if(adminBusy)return;adminBusy=true;let btn=e.target.querySelector('button[type=submit]'),f=new FormData(e.target);btn.disabled=true;try{await api('/api/admin/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.get('name'),theme:f.get('theme'),accent:f.get('useAccent')?f.get('accent'):'',featured:f.get('featured')})});visitorTheme=null;visitorAccent=null;setLocal('kru-theme',null);setLocal('kru-accent',null);await refreshAdmin();toast('บันทึกธีมเว็บไซต์แล้ว')}catch(e){toast(e.message);btn.disabled=false}finally{adminBusy=false}}
+async function saveDesign(e){e.preventDefault();if(adminBusy)return;adminBusy=true;let btn=e.target.querySelector('button[type=submit]'),f=new FormData(e.target);btn.disabled=true;try{await api('/api/admin/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.get('name'),theme:f.get('theme'),accent:f.get('useAccent')?f.get('accent'):'',featured:f.get('featured'),intro:f.get('intro'),banner:f.get('banner'),hero:await readHero(f)})});visitorTheme=null;visitorAccent=null;setLocal('kru-theme',null);setLocal('kru-accent',null);await refreshAdmin();toast('บันทึกธีมเว็บไซต์แล้ว')}catch(e){toast(e.message);btn.disabled=false}finally{adminBusy=false}}
 
 const validPath=p=>p&&p.length<220&&!p.startsWith('/')&&!p.includes('\\')&&!p.split('/').some(x=>x==='..'||x===''||x==='.')&&!p.includes('\0');
 async function unpackZip(file){
@@ -2102,7 +2150,7 @@ async function saveGame(e){
   try{
     if(file?.size){
       if(file.size>20*1024*1024)throw Error('ไฟล์เกมเกิน 20 MB');
-      if(file.name.toLowerCase().endsWith('.zip')){const z=await unpackZip(file);metadata.entry=z.entry;for(let x of z.files)upload.append('files',new Blob([x.data]),x.path)}
+      if(file.name.toLowerCase().endsWith('.zip')){const z=await unpackZip(file);metadata.entry=z.entry;metadata.paths=z.files.map(x=>x.path);for(let x of z.files)upload.append('files',new Blob([x.data]),x.path)}
       else if(/\.html?$/i.test(file.name)){metadata.entry='index.html';upload.append('files',file,'index.html')}
       else throw Error('รองรับไฟล์ HTML หรือ ZIP เท่านั้น');
     }
@@ -2140,23 +2188,10 @@ function setCommunityKind(kind){
 }
 $('#kindFeedback').onclick=()=>setCommunityKind('feedback');
 $('#kindComment').onclick=()=>setCommunityKind('comment');
-function readLocalComments(){try{return JSON.parse(localStorage.getItem('kru-local-comments')||'[]')}catch{return []}}
-function writeLocalComments(list){setLocal('kru-local-comments',JSON.stringify(list.slice(0,50)))}
-
 $('#communityForm').onsubmit=async e=>{
   e.preventDefault();let btn=$('#sendCommunity'),out=$('#communityResult'),kind=communityKind;
   btn.disabled=true;out.textContent='กำลังส่ง...';
-  if(usingLocalDemo){
-    const gid=$('#messageGame').value, gObj=model.games.find(x=>x.id===gid);
-    const list=readLocalComments();
-    list.unshift({game_id:gid,game_title:gObj?gObj.title:'เว็บไซต์โดยรวม',rating:Number($('#messageRating').value),message:$('#messageText').value.trim(),created_at:new Date().toISOString(),kind});
-    writeLocalComments(list);
-    $('#messageText').value='';$('#messageRating').value='0';
-    out.textContent='บันทึกความคิดเห็นบนอุปกรณ์นี้เรียบร้อยแล้ว ขอบคุณครับ!';
-    btn.disabled=false;
-    loadComments();
-    return;
-  }
+  if(usingLocalDemo||!studioToken){out.textContent='ยังไม่สามารถส่งข้อความได้';btn.disabled=false;return}
   try{
     await communityPost('/api/community',{kind,gameId:$('#messageGame').value,topic:$('#messageTopic').value,rating:Number($('#messageRating').value),message:$('#messageText').value});
     $('#messageText').value='';$('#messageRating').value='0';
@@ -2170,13 +2205,8 @@ function pagination(page,more,id){return '<button class="button ghost" data-page
 async function loadComments(){
   const nonce=++commentRequest,target=$('#commentsList');
   if(usingLocalDemo){
-    const filterG=$('#commentGame').value;
-    const all=readLocalComments().filter(m=>!filterG||m.game_id===filterG);
-    target.innerHTML=all.length
-      ? all.map(m=>'<article class="community-message"><small>'+safe(m.game_title||'เว็บไซต์')+' · '+safe(thaiDate(m.created_at))+'</small>'+(m.rating?'<div class="rating-badge">'+ico('star')+' '+m.rating+'/5</div>':'')+'<p>'+safe(m.message)+'</p></article>').join('')
-      : '<div class="community-empty"><strong>ยังไม่มีความคิดเห็นในส่วนนี้</strong><span>พิมพ์รีวิวหรือให้คะแนนเกมในช่องด้านซ้ายได้เลย!</span></div>';
-    $('#commentsPager').innerHTML=pagination(1,false,'comments');
-    return;
+    target.innerHTML='<div class="community-empty">ความคิดเห็นออนไลน์ยังไม่เปิดใช้งาน</div>';
+    $('#commentsPager').innerHTML='';return;
   }
   target.innerHTML='<div class="community-empty">กำลังโหลดความคิดเห็น...</div>';$('#commentsPager').innerHTML='';
   try{
@@ -2206,7 +2236,7 @@ function storePrivacy(key,value){try{value===null?localStorage.removeItem(key):l
 let consent=readPrivacy('kru-analytics-consent'),device=readPrivacy('kru-analytics-device'),visitSession=null,activityQueue=Promise.resolve();
 const getSession=()=>{let now=Date.now();if(!visitSession){try{visitSession=JSON.parse(readPrivacy('kru-analytics-session')||'null')}catch{}}if(!visitSession||now-visitSession.time>1800000||!visitSession.id)visitSession={id:crypto.randomUUID(),time:now};visitSession.time=now;storePrivacy('kru-analytics-session',JSON.stringify(visitSession));return visitSession.id};
 function trackActivity(type,gameId=''){if(consent!=='allow'||usingLocalDemo)return;activityQueue=activityQueue.then(async()=>{if(consent!=='allow')return;try{if(!device){device=crypto.randomUUID();storePrivacy('kru-analytics-device',device)}await communityPost('/api/activity',{consent:true,visitorId:device,sessionId:getSession(),type,gameId,eventId:crypto.randomUUID()})}catch{}});return activityQueue}
-function privacyUI(show=false){if(usingLocalDemo&&!isLocalPreview){$('#privacyPanel').hidden=true;return}$('#privacyPanel').hidden=!show&&!!consent;$('#privacyState').textContent=consent==='allow'?'สถานะ: อนุญาตให้บันทึกสถิติ':consent==='deny'?'สถานะ: ไม่อนุญาตให้บันทึกสถิติ':'สถานะ: ยังไม่ได้เลือก';$('#privacyErase').hidden=!device}
+function privacyUI(show=false){if(usingLocalDemo){$('#privacyPanel').hidden=true;return}$('#privacyPanel').hidden=!show&&!!consent;$('#privacyState').textContent=consent==='allow'?'สถานะ: อนุญาตให้บันทึกสถิติ':consent==='deny'?'สถานะ: ไม่อนุญาตให้บันทึกสถิติ':'สถานะ: ยังไม่ได้เลือก';$('#privacyErase').hidden=!device}
 $('#privacyAllow').onclick=()=>{consent='allow';storePrivacy('kru-analytics-consent',consent);trackActivity('visit');privacyUI();toast('บันทึกการตั้งค่าความเป็นส่วนตัวแล้ว')};
 $('#privacyDeny').onclick=()=>{consent='deny';storePrivacy('kru-analytics-consent',consent);privacyUI();toast('จะไม่บันทึกประวัติใหม่')};
 $('#privacySettings').onclick=()=>{privacyUI(true);$('#privacyAllow').focus({preventScroll:true})};
@@ -2219,7 +2249,7 @@ const selectOptions=(entries,value)=>entries.map(([v,l])=>'<option value="'+safe
 const statsCards=items=>'<div class="adminstats">'+items.map(([label,value])=>'<div class="stat"><small>'+safe(label)+'</small><strong>'+safe(String(value??0))+'</strong></div>').join('')+'</div>';
 function renderCommunityAdmin(){const allStates=[['','ทุกสถานะ'],...Object.entries(states)];$('#adminbody').innerHTML=adminMenu()+'<div class="admin-community-tools"><label>ประเภท<select class="field" id="adminCommunityKind">'+selectOptions([['','ทั้งหมด'],['feedback','Feedback ส่วนตัว'],['comment','Comment สาธารณะ']],communityAdmin.kind)+'</select></label><label>สถานะ<select class="field" id="adminCommunityStatus">'+selectOptions(allStates,communityAdmin.status)+'</select></label><button class="button ghost" data-admin-refresh="community">รีเฟรช</button></div><div id="adminCommunityContent" aria-live="polite">กำลังโหลด...</div>';loadCommunityAdmin()}
 async function loadCommunityAdmin(){const nonce=++adminRequest,target=$('#adminCommunityContent');if(!target)return;target.textContent='กำลังโหลด...';try{let r=await api('/api/admin/community?'+new URLSearchParams(communityAdmin));if(nonce!==adminRequest||adminTab!=='community')return;const s=r.summary;target.innerHTML=statsCards([['ข้อความทั้งหมด',s.total],['Feedback ใหม่',s.new_feedback||0],['Comment รอตรวจ',s.pending_comments||0],['คะแนน Feedback เฉลี่ย',s.rating_count?Number(s.average_rating).toFixed(1)+'/5':'–']])+(!r.items.length?'<p class="notice">ยังไม่มีข้อความตามตัวกรองนี้</p>':r.items.map(m=>{const options=m.kind==='feedback'?['new','read','archived']:['pending','published','hidden'];return '<article class="admin-community-msg"><div class="community-tools"><strong>'+safe(m.kind==='feedback'?'Feedback · '+(topics[m.topic]||'อื่น ๆ'):'Comment')+'</strong><span class="chip">'+safe(states[m.status])+'</span><small>'+safe(thaiDate(m.created_at))+'</small></div><small>'+safe(m.game_title||'เว็บไซต์โดยรวม')+(m.rating?' · '+ico('star')+' '+m.rating+'/5':'')+'</small><p>'+safe(m.message)+'</p><div class="actions" style="display:flex;gap:8px;flex-wrap:wrap">'+options.filter(v=>v!==m.status).map(v=>'<button class="button '+(v==='published'||v==='read'?'primary':'ghost')+'" data-message-id="'+safe(m.id)+'" data-message-status="'+v+'">'+safe(v==='published'?'อนุมัติและเผยแพร่':states[v])+'</button>').join('')+'</div>'+(m.kind==='comment'?'<label class="community-note" style="display:block;margin-top:10px">ตอบกลับในนามผู้ดูแล (จะแสดงเมื่อเผยแพร่)<textarea class="field" maxlength="1000" id="reply-'+safe(m.id)+'">'+safe(m.owner_reply)+'</textarea></label><button class="button ghost" data-reply-id="'+safe(m.id)+'">บันทึกคำตอบ</button>':'')+'</article>'}).join(''))+'<div class="pager">'+pagination(r.page,r.hasMore,'adminCommunity')+'</div>'}catch(e){if(nonce===adminRequest)target.textContent=e.message}}
-function renderAnalyticsAdmin(){$('#adminbody').innerHTML=adminMenu()+'<p class="community-note">ข้อมูลเฉพาะเบราว์เซอร์ที่ยินยอม ไม่ใช่จำนวนคนจริง · เวลาไทย · ย้อนหลังสูงสุด 90 วัน</p><div class="admin-community-tools"><label>ช่วงเวลา<select class="field" id="analyticsDays">'+selectOptions([[7,'7 วัน'],[30,'30 วัน'],[90,'90 วัน']],analyticsAdmin.days)+'</select></label><label>เหตุการณ์<select class="field" id="analyticsKind">'+selectOptions([['','ทั้งหมด'],['visit','เข้าชม'],['game_open','เปิดเกม']],analyticsAdmin.kind)+'</select></label><label>ค้นหารหัสเบราว์เซอร์<input class="field" id="analyticsVisitor" placeholder="V-..." maxlength="14" value="'+safe(analyticsAdmin.visitor)+'"></label><button class="button ghost" data-admin-refresh="analytics">ค้นหา / รีเฟรช</button><button class="button primary" id="analyticsExport">ส่งออก CSV</button></div><div id="analyticsContent" aria-live="polite">กำลังโหลด...</div>';loadAnalyticsAdmin()}
+function renderAnalyticsAdmin(){$('#adminbody').innerHTML=adminMenu()+'<p class="community-note">ข้อมูลเฉพาะเบราว์เซอร์ที่ยินยอม ไม่ใช่จำนวนคนจริง · เวลาไทย · ย้อนหลังสูงสุด 90 วัน</p><div class="admin-community-tools"><label>ช่วงเวลา<select class="field" id="analyticsDays">'+selectOptions([[1,'24 ชั่วโมง'],[7,'7 วัน'],[30,'30 วัน'],[90,'90 วัน']],analyticsAdmin.days)+'</select></label><label>เหตุการณ์<select class="field" id="analyticsKind">'+selectOptions([['','ทั้งหมด'],['visit','เข้าชม'],['game_open','เปิดเกม']],analyticsAdmin.kind)+'</select></label><label>ค้นหารหัสเบราว์เซอร์<input class="field" id="analyticsVisitor" placeholder="V-..." maxlength="14" value="'+safe(analyticsAdmin.visitor)+'"></label><button class="button ghost" data-admin-refresh="analytics">ค้นหา / รีเฟรช</button><button class="button primary" id="analyticsExport">ส่งออก CSV</button></div><div id="analyticsContent" aria-live="polite">กำลังโหลด...</div>';loadAnalyticsAdmin()}
 async function loadAnalyticsAdmin(){const nonce=++adminRequest,target=$('#analyticsContent');if(!target)return;target.textContent='กำลังโหลด...';try{const r=await api('/api/admin/analytics?'+new URLSearchParams(analyticsAdmin));if(nonce!==adminRequest||adminTab!=='analytics')return;let rows=r.daily.slice(-14),max=Math.max(1,...rows.map(d=>d.visits+d.opens));target.innerHTML=statsCards([['เบราว์เซอร์ที่ยินยอม',r.summary.devices],['ช่วงการเข้าชม',r.summary.sessions],['การเปิดเกม',r.summary.game_opens]])+'<div class="analytics-panels"><div class="analytics-card"><h3>กิจกรรมรายวัน (ล่าสุด 14 วันที่มีข้อมูล)</h3><div class="analytics-legend">สีธีม = เข้าชม · สีม่วง = เปิดเกม</div>'+(rows.length?rows.map(d=>'<div class="analytics-row"><span>'+safe(d.day.slice(5))+'</span><span class="analytics-bar"><i style="width:'+d.visits/max*100+'%"></i><b style="width:'+d.opens/max*100+'%"></b></span><span>'+d.visits+' / '+d.opens+'</span></div>').join(''):'<p>ยังไม่มีข้อมูลที่ยินยอม</p>')+'</div><div class="analytics-card"><h3>เกมที่ถูกเปิดมากที่สุด</h3>'+(r.top.length?r.top.map(g=>'<p>'+safe(g.game_title)+' <strong>· '+g.opens+' ครั้ง</strong></p>').join(''):'<p>ยังไม่มีข้อมูล</p>')+'</div></div><h3>ประวัติการเข้าใช้</h3><div class="analytics-table"><table><thead><tr><th>เวลา</th><th>รหัสเบราว์เซอร์</th><th>กิจกรรม</th><th>เกม</th></tr></thead><tbody>'+(r.events.length?r.events.map(e=>'<tr><td>'+safe(thaiDate(e.created_at))+'</td><td>'+safe(e.visitor)+'</td><td>'+safe(e.type==='visit'?'เข้าชม':'เปิดเกม')+'</td><td>'+safe(e.game_title||'–')+'</td></tr>').join(''):'<tr><td colspan="4">ยังไม่มีประวัติในช่วงเวลานี้</td></tr>')+'</tbody></table></div><div class="pager">'+pagination(r.page,r.hasMore,'analytics')+'</div>'}catch(e){if(nonce===adminRequest)target.textContent=e.message}}
 async function exportAnalytics(){let b=$('#analyticsExport');b.disabled=true;try{let r=await api('/api/admin/analytics?'+new URLSearchParams({...analyticsAdmin,export:1}));const csv=v=>{v=String(v??'');if(/^[=+\-@\t\r]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};const data=[['เวลาไทย','เบราว์เซอร์','กิจกรรม','เกม'],...r.events.map(e=>[thaiDate(e.created_at),e.visitor,e.type==='visit'?'เข้าชม':'เปิดเกม',e.game_title])].map(row=>row.map(csv).join(',')).join('\r\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff',data],{type:'text/csv;charset=utf-8'}));a.download='krucom-visitor-history.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000);toast(r.hasMore?'ส่งออก 1,000 รายการล่าสุดตามตัวกรอง':'ส่งออกประวัติแล้ว')}catch(e){toast(e.message)}finally{b.disabled=false}}
 $('#adminbody').addEventListener('keydown',e=>{if(e.target.id==='analyticsVisitor'&&e.key==='Enter'){e.preventDefault();analyticsAdmin.visitor=e.target.value.trim();analyticsAdmin.page=1;loadAnalyticsAdmin()}});
@@ -2539,13 +2569,15 @@ function initHeroHeadlineFx(){
 initHeroHeadlineFx();
 applyTheme();
 for(let [id,key] of [['gridBtn','grid'],['listBtn','list']]){$('#'+id).classList.toggle('active',layout===key);$('#'+id).setAttribute('aria-pressed',String(layout===key))}
-privacyUI();
+$('#privacyPanel').hidden=true;
 initScrollSpy();
 initScrollReveals();
 initMouseFx();
 requestAnimationFrame(tickScrollAndMarquee);
 requestAnimationFrame(()=>document.body.classList.add('is-ready'));
-load();
+startStudio().catch(()=>toast('เชื่อมต่อระบบบัญชีไม่สำเร็จ')).then(load).then(()=>{
+ if(location.hash==='#admin')openAdmin();
+});
 </script>
 </body>
 </html>

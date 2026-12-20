@@ -1,0 +1,4 @@
+project_id = "krucom-game-studio"
+[functions.studio]
+# The handler validates the bearer token with Auth before any private operation.
+verify_jwt = false
