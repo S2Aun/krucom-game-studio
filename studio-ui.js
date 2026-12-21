@@ -4,6 +4,89 @@ const studioConfig=window.STUDIO_CONFIG||{}
 const cloudStudio=!localStudio && /^https:\/\/[a-z0-9]+\.supabase\.co$/.test(studioConfig.url) && !!studioConfig.publishableKey
 const studioBase=cloudStudio?studioConfig.url+'/functions/v1/studio':''
 const studioDocs='https://github.com/s2aun/krucom-game-studio/blob/main/ADMIN.md'
+// Dashboard recovery uses an implicit redirect. Keep it separate from ordinary sign-in.
+const startOwnerRecovery=(()=>{
+ if(!cloudStudio)return null
+ const args=new URLSearchParams(location.hash.slice(1))
+ if(args.get('type')!=='recovery'&&!args.has('error_code')&&!args.has('error'))return null
+ const pair={access_token:args.get('access_token'),refresh_token:args.get('refresh_token')}
+ const invalid=args.has('error')||args.has('error_code')||!pair.access_token||!pair.refresh_token
+ history.replaceState(null,'',location.pathname+'#admin')
+ return async function(){
+   const dialog=$('#adminDialog'),body=$('#adminbody')
+   body.innerHTML='<section class="studio-intro">'+loginPanel()+'</section>'
+   const form=$('#studioLogin'),hint=$('#ownerHint'),title=$('#ownerTitle')
+   title.textContent='ตั้งรหัสผ่านใหม่'
+   form.hidden=true
+   form.dataset.recovery='true'
+   if(!dialog.open)dialog.showModal()
+   const done=(label,description)=>{
+     title.textContent=label;hint.textContent=description
+     const back=document.createElement('button')
+     back.type='button';back.className='button primary';back.textContent='กลับไปเข้าสู่ระบบ'
+     back.onclick=()=>location.reload()
+     form.replaceWith(back)
+   }
+   const expired=()=>done('ใช้ลิงก์นี้ไม่ได้','ลิงก์อาจหมดอายุหรือถูกใช้แล้ว กรุณาขอลิงก์กู้รหัสใหม่และเปิดเฉพาะอีเมลฉบับล่าสุด')
+   if(invalid){expired();return}
+   let client
+   const clear=()=>{pair.access_token=pair.refresh_token='';form.reset();client=null}
+   dialog.addEventListener('close',clear,{once:true})
+   hint.textContent='กำลังตรวจสอบลิงก์และสิทธิ์เจ้าของเว็บไซต์…'
+   try{
+     const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4')
+     client=createClient(studioConfig.url,studioConfig.publishableKey,{auth:{
+       storageKey:'kgs8-recovery',persistSession:false,detectSessionInUrl:false,autoRefreshToken:false
+     }})
+     const session=await client.auth.setSession(pair)
+     pair.access_token=pair.refresh_token=''
+     if(session.error||!session.data.session){clear();expired();return}
+     const response=await fetch(studioBase+'/api/admin',{cache:'no-store',redirect:'error',
+       headers:{apikey:studioConfig.publishableKey,Authorization:'Bearer '+session.data.session.access_token}})
+     if(!response.ok){
+       clear()
+       if(response.status===401||response.status===403)expired()
+       else done('ตรวจสอบสิทธิ์ไม่ได้','ระบบไม่พร้อม กรุณาลองใหม่จากลิงก์กู้รหัสฉบับใหม่')
+       return
+     }
+     if(!dialog.open||!form.isConnected||!client)return
+     hint.textContent='ตั้งรหัสใหม่สำหรับ '+session.data.session.user.email
+     const primary=form.elements.password
+     primary.autocomplete='new-password'
+     primary.placeholder='รหัสผ่านใหม่'
+     form.querySelector('label[for=ownerPassword]').textContent='รหัสผ่านใหม่'
+     const repeat=form.querySelector('.owner-field')
+     repeat.innerHTML='<label for="ownerRepeat">ยืนยันรหัสผ่านใหม่</label><input id="ownerRepeat" name="repeat" type="password" autocomplete="new-password" placeholder="กรอกรหัสผ่านอีกครั้ง" class="field" style="padding-left:16px" required>'
+     primary.closest('.owner-field').after(repeat)
+     const button=form.querySelector('[type=submit]'),status=form.querySelector('[role=status]')
+     button.querySelector('span').textContent='บันทึกรหัสผ่านใหม่'
+     form.onsubmit=async e=>{
+       e.preventDefault()
+       if(!client||button.disabled)return
+       if(primary.value!==form.elements.repeat.value){status.textContent='รหัสผ่านทั้งสองช่องไม่ตรงกัน';return}
+       button.disabled=true;status.textContent='กำลังบันทึก…'
+       setPasswordVisibility(form,false)
+       try{
+         const result=await client.auth.updateUser({password:primary.value})
+         if(result.error){
+           if([401,403].includes(result.error.status)){clear();expired();return}
+           status.textContent=result.error.code==='same_password'?'กรุณาใช้รหัสผ่านที่ต่างจากรหัสเดิม':
+             result.error.code==='weak_password'?'รหัสผ่านไม่ผ่านเกณฑ์ กรุณาตั้งรหัสให้เดายากขึ้น':'บันทึกไม่สำเร็จ กรุณาลองอีกครั้ง'
+           return
+         }
+         const used=client
+         clear()
+         try{sessionStorage.removeItem('kgs8-session')}catch{}
+         done('เปลี่ยนรหัสผ่านแล้ว','เข้าสู่ระบบอีกครั้งด้วยรหัสผ่านใหม่ของคุณ')
+         if(used)await used.auth.signOut({scope:'local'}).catch(()=>{})
+       }catch{status.textContent='เชื่อมต่อไม่ได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่'}
+       finally{button.disabled=false}
+     }
+     form.hidden=false;primary.focus()
+   }catch{clear();done('เชื่อมต่อไม่ได้','ตรวจสอบอินเทอร์เน็ตแล้วขอลิงก์กู้รหัสใหม่')}
+ }
+})()
+
 let studioClient,studioToken='',studioUid='',studioGuest=false
 async function studioAuth(){
  if(!studioClient){
@@ -83,7 +166,7 @@ document.getElementById('adminDialog').addEventListener('close',()=>{
 
 document.addEventListener('submit',async e=>{
  const form=e.target
- if(form.id!=='studioLogin')return
+ if(form.id!=='studioLogin'||form.dataset.recovery)return
  e.preventDefault()
  const btn=form.querySelector('button[type=submit]'),msg=form.querySelector('[role=status]')
  if(btn.disabled)return
