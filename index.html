@@ -1117,14 +1117,115 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 .gamegrid .gamecard .cardbottom .iconbtn{flex:0 0 44px}
 @media(max-width:960px){.gamegrid.list .gamecard .cover{aspect-ratio:16/9;height:auto}}
 @media(max-width:650px){.gamegrid .gamecard .cardbottom .primary{flex-basis:100%}.gamegrid .cardbottom .button{padding:8px}}
-.owner-entry{max-width:440px;padding:clamp(16px,3vw,32px);border:1px solid var(--line);background:var(--bg);margin:12px auto;border-radius:18px}
-.owner-entry h3{font-size:clamp(24px,4vw,34px);margin:4px 0;line-height:1.35}
-.owner-entry small{color:var(--accent);letter-spacing:2px;font-weight:700}
-.owner-entry label{display:block;margin-bottom:18px}
-.owner-entry .field{margin-top:6px;font-size:16px}
-.owner-entry button{width:100%}
-.owner-entry p[role=status]{margin-bottom:0}
-#adminDialog:has(.owner-entry){width:min(560px,96vw)}
+/* Owner sign-in only. Keep the full workspace layout for signed-in users. */
+#adminDialog:has(.owner-entry){
+  width:min(912px,calc(100vw - 48px));max-width:none;max-height:calc(100dvh - 40px);
+  background:var(--bg);border:1px solid color-mix(in srgb,var(--ink) 19%,transparent);
+  border-radius:22px;box-shadow:0 32px 110px #020415b3;overscroll-behavior:contain;
+  scrollbar-width:thin;scrollbar-color:var(--muted) var(--bg)
+}
+#adminDialog:has(.owner-entry)::backdrop{background:rgba(4,5,19,.77);backdrop-filter:blur(11px)}
+#adminDialog:has(.owner-entry) .modalhead{
+  position:absolute;inset:14px 14px auto auto;z-index:3;padding:0;background:none;border:none
+}
+#adminDialog:has(.owner-entry) .modalhead h2{
+  position:absolute;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap;overflow:hidden
+}
+#adminDialog:has(.owner-entry) .modalhead button{
+  width:42px;height:42px;border-radius:50%;background:var(--panel)
+}
+#adminDialog:has(.owner-entry) .modalbody{padding:0}
+#adminDialog .studio-intro:has(.owner-entry){max-width:none;margin:0}
+.owner-entry{
+  position:relative;isolation:isolate;display:grid;grid-template-columns:46% minmax(0,1fr);
+  background:radial-gradient(ellipse at 72% 0%,color-mix(in srgb,var(--heroA) 20%,transparent),transparent 60%),var(--bg)
+}
+.owner-art{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;justify-content:space-between;
+  padding:32px 30px 36px 34px;color:#fff;min-height:488px;background:var(--accent);
+  clip-path:polygon(0 0,100% 0,calc(100% - 38px) 100%,0 100%)
+}
+.owner-art::before{
+  content:"";position:absolute;inset:0 3px 0 0;z-index:-1;
+  clip-path:inherit;background:
+    linear-gradient(145deg,#070923df,transparent 38%),
+    linear-gradient(0deg,#090c24 0%,#0b0d29a8 23%,transparent 45%),
+    url("assets/studio-hero.webp") 83% center/cover no-repeat,#15193e
+}
+.owner-brand{display:flex;gap:12px;align-items:center;filter:drop-shadow(0 2px 6px #05082580)}
+.owner-brand .brandname small{color:#f5f6ff}
+.owner-slogan{font:900 italic clamp(43px,6vw,60px)/.9 var(--display);letter-spacing:-.018em;text-shadow:0 3px 16px #05072599}
+.owner-slogan span{color:var(--heroAccent)}
+.owner-fields{min-width:0;align-self:center;padding:54px clamp(36px,4.7vw,56px) 48px clamp(22px,3.3vw,36px)}
+.owner-kicker{display:flex;align-items:center;gap:10px;font:700 12px/1.5 var(--mono);color:var(--accent);letter-spacing:.14em}
+.owner-kicker::before{
+  content:"";width:20px;height:13px;transform:skewX(-20deg);
+  background:repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px)
+}
+.owner-fields h3{font:700 clamp(29px,3.8vw,38px)/1.32 var(--display-th);letter-spacing:-.015em;margin:10px 0 0}
+.owner-fields #ownerHint{font-size:15px;line-height:1.55;color:var(--muted);margin:4px 0 26px}
+#studioLogin{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+#studioLogin label{display:block;font:600 15px/1.5 var(--sans);margin-bottom:7px}
+.owner-input{position:relative;display:flex;align-items:center;color:var(--muted);min-width:0}
+.owner-input>.ico{position:absolute;left:16px;pointer-events:none;width:19px;height:19px;stroke-width:1.8}
+.owner-input:focus-within>.ico{color:var(--accent)}
+#studioLogin .field{
+  width:100%;display:block;height:52px;margin:0;padding:0 14px 0 46px;font:500 16px/1.4 var(--sans);
+  color:var(--ink);caret-color:var(--ink);background:var(--panel);border-radius:10px;
+  border:1px solid color-mix(in srgb,var(--ink) 20%,transparent)
+}
+#studioLogin .field::placeholder{color:var(--muted);opacity:.86}
+#studioLogin .field:-webkit-autofill{
+  -webkit-text-fill-color:var(--ink);-webkit-box-shadow:0 0 0 100px var(--panel) inset
+}
+#studioLogin .field:focus{
+  outline:3px solid color-mix(in srgb,var(--accent) 19%,transparent);outline-offset:0;border-color:var(--accent)
+}
+#studioLogin #ownerPassword{padding-right:52px}
+#ownerPassword::-ms-reveal{display:none}
+#ownerReveal{
+  position:absolute;right:4px;width:44px;height:44px;background:none;border:0;display:grid;place-items:center;border-radius:7px
+}
+#ownerReveal .ico{width:21px;height:21px;stroke-width:1.75}
+#ownerReveal:hover,#ownerReveal[aria-pressed=true]{color:var(--accent)}
+#ownerReveal[aria-pressed=false] .owner-slash{display:none}
+#studioLogin .owner-submit{
+  position:relative;width:100%;min-height:52px;margin-top:8px;border-radius:9px;font-size:17px;gap:12px
+}
+#studioLogin .owner-submit .ico{width:21px;height:21px;transition:transform .2s}
+#studioLogin .owner-submit:hover .ico{transform:translateX(4px)}
+#studioLogin .owner-submit:disabled{opacity:.8;cursor:progress}
+#studioLogin [role=status]{margin:-4px 0 0;line-height:1.5;font-size:14px;color:var(--ink);text-align:center}
+#studioLogin [role=status]:empty{display:none}
+@media(max-width:760px){
+  #adminDialog:has(.owner-entry){width:min(460px,calc(100vw - 24px));max-height:calc(100dvh - 24px);border-radius:17px}
+  #adminDialog:has(.owner-entry) .modalhead{top:10px;right:10px}
+  #adminDialog:has(.owner-entry) .modalhead button{background:#0d1129dc;color:#fff;border-color:#ffffff50}
+  .owner-entry{grid-template-columns:minmax(0,1fr)}
+  .owner-art{min-height:0;height:clamp(92px,18dvh,140px);padding:0 22px;clip-path:none;justify-content:center;background:#090e28;border-bottom:2px solid var(--accent)}
+  .owner-art::before{inset:0;background:linear-gradient(90deg,#090e28 5%,#090e28c9 32%,transparent 66%),url("assets/studio-hero.webp") right 46%/auto 162% no-repeat}
+  .owner-slogan{display:none}
+  .owner-brand{gap:9px}
+  .owner-brand .brandname{font-size:21px}
+  .owner-brand .brandname small{font-size:9px}
+  .owner-brand .brandmark{width:36px;height:36px;font-size:23px}
+  .owner-fields{padding:24px clamp(18px,6vw,30px) 28px}
+  .owner-fields h3{margin-top:6px;font-size:clamp(26px,7.5vw,32px)}
+  .owner-fields #ownerHint{font-size:14px;margin:2px 0 18px}
+  #studioLogin{gap:14px}
+  #studioLogin .owner-submit{margin-top:5px}
+}
+@media(max-height:530px){
+  .owner-art{min-height:0}
+  .owner-fields{padding-top:26px;padding-bottom:24px}
+  .owner-fields #ownerHint{margin-bottom:14px}
+  #studioLogin{gap:12px}
+}
+@media(max-height:530px) and (max-width:760px){
+  .owner-art{display:none}
+  #adminDialog:has(.owner-entry) .modalhead button{color:var(--ink);background:var(--panel);border-color:var(--line)}
+}
+
 #studioBanner{overflow-wrap:anywhere;background:var(--accent);color:var(--accentInk);padding:12px;text-align:center;font-weight:bold}
 .studio-intro{max-width:700px;margin:auto;line-height:1.75;overflow-wrap:anywhere}
 .studio-intro p,.studio-panels p,#communityAccess p{color:var(--muted);margin:8px 0 18px}
@@ -1644,7 +1745,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 <div class="toast" id="toast" role="status" hidden></div>
 
 <script src="studio-config.js?v=8.1"></script>
-<script src="studio-ui.js?v=8.1"></script>
+<script src="studio-ui.js?v=8.2"></script>
 <script>
 const ico=id=>'<svg class="ico" aria-hidden="true"><use href="#ico-'+id+'"></use></svg>';
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];

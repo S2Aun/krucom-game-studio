@@ -32,19 +32,62 @@ async function currentStudioUser(){
  studioGuest=!!session?.user?.is_anonymous
 }
 const loginPanel=()=>`<div class="owner-entry">
- <small>KRUCOM &nbsp; / &nbsp; STUDIO 08</small>
- <h3>เข้าสู่ระบบผู้ดูแล</h3>
- <p>เฉพาะบัญชีเจ้าของเว็บไซต์</p>
- <form id="studioLogin">
- <label>อีเมลผู้ดูแล<input class="field" type="email" name="email" autocomplete="username" inputmode="email" required></label>
- <label>รหัสผ่าน<input class="field" type="password" name="password" autocomplete="current-password" required></label>
- <button class="button primary" type="submit">เข้าสู่ระบบ</button>
- <p role="status"></p></form></div>`
+ <div class="owner-art" aria-hidden="true">
+   <div class="owner-brand"><span class="brandmark">K.</span><span class="brandname">KRUCOM<small>GAME STUDIO</small></span></div>
+   <div class="owner-slogan">PLAY. LEARN.<br><span>LEVEL UP.</span></div>
+ </div>
+ <section class="owner-fields">
+   <div class="owner-kicker" lang="en">STUDIO ADMIN</div>
+   <h3 id="ownerTitle">เข้าสู่ระบบผู้ดูแล</h3>
+   <p id="ownerHint">สำหรับเจ้าของเว็บไซต์เท่านั้น</p>
+   <form id="studioLogin" aria-labelledby="ownerTitle" aria-describedby="ownerHint">
+    <div class="owner-field">
+     <label for="ownerEmail">อีเมลผู้ดูแล</label>
+     <div class="owner-input">
+      <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m4 7 8 6 8-6"/></svg>
+      <input class="field" id="ownerEmail" type="email" name="email" autocomplete="username" inputmode="email" spellcheck="false" autocapitalize="none" placeholder="name@example.com" required>
+     </div>
+    </div>
+    <div class="owner-field">
+     <label for="ownerPassword">รหัสผ่าน</label>
+     <div class="owner-input">
+      <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M7.5 10V7a4.5 4.5 0 0 1 9 0v3M12 14.5v2"/></svg>
+      <input class="field" id="ownerPassword" type="password" name="password" autocomplete="current-password" placeholder="กรอกรหัสผ่าน" required>
+      <button id="ownerReveal" type="button" aria-label="แสดงรหัสผ่าน" aria-controls="ownerPassword" aria-pressed="false" title="แสดงรหัสผ่าน">
+       <svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M2 12Q6 5 12 5t10 7q-4 7-10 7T2 12Z"/><circle cx="12" cy="12" r="3"/><path class="owner-slash" d="m3 3 18 18"/></svg>
+      </button>
+     </div>
+    </div>
+    <button class="button primary owner-submit" type="submit"><span>เข้าสู่ระบบ</span><svg class="ico" aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+    <p role="status" aria-live="polite"></p>
+   </form>
+ </section>
+</div>`
+function setPasswordVisibility(form,visible){
+ const toggle=form.querySelector('#ownerReveal')
+ form.elements.password.type=visible?'text':'password'
+ toggle.setAttribute('aria-pressed',String(visible))
+ toggle.title=visible?'ซ่อนรหัสผ่าน':'แสดงรหัสผ่าน'
+}
+document.addEventListener('click',e=>{
+ const toggle=e.target.closest('#ownerReveal')
+ if(toggle)setPasswordVisibility(toggle.form,toggle.getAttribute('aria-pressed')!=='true')
+})
+document.getElementById('adminDialog').addEventListener('close',()=>{
+ const form=document.getElementById('studioLogin')
+ if(form){
+   form.elements.password.value=''
+   setPasswordVisibility(form,false)
+ }
+})
+
 document.addEventListener('submit',async e=>{
  const form=e.target
  if(form.id!=='studioLogin')return
  e.preventDefault()
- const btn=form.querySelector('button'),msg=form.querySelector('[role=status]')
+ const btn=form.querySelector('button[type=submit]'),msg=form.querySelector('[role=status]')
+ if(btn.disabled)return
+ setPasswordVisibility(form,false)
  btn.disabled=true;msg.textContent='กำลังตรวจสอบบัญชี…'
  try{
    const client=await studioAuth()
