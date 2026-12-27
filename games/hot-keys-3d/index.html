@@ -2898,7 +2898,7 @@ body[data-gui-theme="light"] .future-card{background:#fff;border-color:#cbd5e1}
 .ha #hxCheers button{font-size:13px;padding:6px}
 }
 
-#hxLaunch,#hxQuick{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#0a2945;color:#8bfff0;border:1px solid #21d9c2;border-radius:11px;font:bold 14px/1.3 system-ui;padding:9px 14px;cursor:pointer;white-space:nowrap}
+#hxLaunch{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#0a2945;color:#8bfff0;border:1px solid #21d9c2;border-radius:11px;font:bold 14px/1.3 system-ui;padding:9px 14px;cursor:pointer;white-space:nowrap}
 #hxLaunch:before,.ha .signal:before{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;background:#47ffcf;box-shadow:0 0 14px #3affda;margin-right:4px}
 @media(max-width:640px){#hxLaunch{padding:7px;font-size:12px}#startBestChip{display:none!important}}
 .ha,.ha *{box-sizing:border-box}
@@ -2993,18 +2993,18 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
  <div id="flatTitle"><div id="flatWord" aria-live="polite"></div><div id="flatHint"></div><progress id="flatTime" max="1" value="1"></progress></div>
  <div id="flatKeys"></div>
 </div>
-<dialog id="toolbox">
+<dialog id="prefSheet"><header class="toolHead"><strong id="prefTitle">ตั้งค่า</strong><button type="button" class="mini" id="closePrefs">ปิด ×</button></header><div id="prefSlot"></div></dialog><dialog id="toolbox">
  <header class="toolHead"><div><small>KRUCOM GAME STUDIO &nbsp; / &nbsp; HOT KEYS 3D</small><h2 id="toolTitle">ผลการฝึก</h2></div><button id="closeTools" class="mini">ปิด ×</button></header>
  <section id="teacherPage">
   <div class="cloud-bar">
    <div class="cloud-bar-left">
-    <span class="cloud-sync-badge" id="cloudBarBadge" data-sync="local" style="cursor:default;"><i class="cloud-sync-dot" aria-hidden="true"></i><span id="cloudBarStatus">โหมดออฟไลน์ในเครื่อง</span></span>
+    <span class="cloud-sync-badge" id="cloudBarBadge" data-sync="local" style="cursor:default;"><i class="cloud-sync-dot" aria-hidden="true"></i><span id="cloudBarStatus">บันทึกผลฝึกในเครื่องนี้</span></span>
     <label class="cloud-live-lbl" id="cloudLiveWrap" hidden><input type="checkbox" id="cloudLiveToggle" checked> ซิงก์สด (5 วิ)</label>
    </div>
    <div class="cloud-bar-right">
     <button class="mini" id="cloudPullBtn" type="button" hidden>ดึงผลสด ↻</button>
     <button class="mini" id="cloudFlushBtn" type="button" hidden>ซิงก์คิว</button>
-    <button class="mini hot" id="toggleCloudCfg" type="button">ตั้งค่า Supabase Cloud ▾</button>
+    <button class="mini hot" id="toggleCloudCfg" type="button">ตั้งค่าซิงก์ผลฝึกเดิม ▾</button>
    </div>
   </div>
   <div class="cloud-cfg" id="cloudConfigBox" hidden>
@@ -3021,8 +3021,8 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
    </div>
    <p class="cloud-msg" id="sbMsg" role="status"></p>
   </div>
-  <p>ผลที่บันทึกในเครื่องและห้องเรียนออนไลน์ (ใช้ชื่อเล่นหรือรหัสแทนชื่อจริง • เน็ตหลุดยังบันทึกและรอซิงก์ย้อนหลังได้)</p>
-  <div class="toolrow"><input id="search" placeholder="ชื่อเล่น หรือ ห้องเรียน" aria-label="ค้นหาชื่อหรือห้อง"><select id="filter"><option value="">ทุกโหมด</option><option value="exam">สอบ 60 วิ</option><option value="battle">Classroom Battle</option><option value="duel">1 vs 1 Duel</option><option value="arcade">Arcade</option><option value="blitz">Blitz</option><option value="zen">Zen</option><option value="sudden">Sudden Death</option></select><select id="fLang"><option value="">ทุกภาษา</option><option value="th">ไทย</option><option value="en">อังกฤษ</option></select><select id="fSource" aria-label="แหล่งข้อมูล"><option value="">ทุกแหล่งข้อมูล</option><option value="cloud">คลาวด์ (Supabase)</option><option value="local">ในเครื่องนี้</option><option value="imported">นำเข้า JSON</option></select></div>
+<p>ผลฝึกและสอบของเครื่องนี้ รวมผลซิงก์เดิมถ้าเปิดไว้ • ผลแข่งสดอยู่ในประวัติการแข่งขันของครู</p>
+  <div class="toolrow"><input id="search" placeholder="ชื่อเล่น หรือ ห้องเรียน" aria-label="ค้นหาชื่อหรือห้อง"><select id="filter"><option value="">ทุกโหมด</option><option value="exam">สอบ 60 วิ</option><option value="battle">ซ้อมชุดเดียวกัน</option><option value="duel">1 vs 1 Duel</option><option value="arcade">Arcade</option><option value="blitz">Blitz</option><option value="zen">Zen</option><option value="sudden">Sudden Death</option></select><select id="fLang"><option value="">ทุกภาษา</option><option value="th">ไทย</option><option value="en">อังกฤษ</option></select><select id="fSource" aria-label="แหล่งข้อมูล"><option value="">ทุกแหล่งข้อมูล</option><option value="cloud">คลาวด์ (Supabase)</option><option value="local">ในเครื่องนี้</option><option value="imported">นำเข้า JSON</option></select></div>
   <div id="metrics" class="toolrow"></div>
   <div id="historyBox"><table><thead><tr><th>ผู้เล่น / ห้อง</th><th>วัน เวลา</th><th>โหมด · ชุดคำ</th><th>คำ</th><th>WPM</th><th>แม่นยำ</th><th>ทักษะ</th><th>พลาด</th></tr></thead><tbody id="logRows"></tbody></table></div>
   <p id="logStatus" role="status"></p>
@@ -3030,7 +3030,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
   <p>ส่งออกเฉพาะรายการที่กรองไว้ • ผลนำเข้าใช้ดูรายงานเท่านั้น ไม่รวมในอันดับแข่งขัน • ข้อมูลในเครื่องนี้ผู้ใช้เครื่องเดียวกันเปิดดูได้</p>
  </section>
  <section id="guidePage">
-  <p>เกมทำงานแบบออฟไลน์ ระบบเลือก 2D อัตโนมัติเมื่อใช้จอแนวตั้งแคบ จอเตี้ย หรือเปิด WebGL ไม่ได้</p><h3>01 &nbsp; เริ่มฝึก</h3><p>เลือกภาษาให้ตรงกับแป้นของเครื่อง เลือก Zen และบทเรียนที่ 1 เพื่อเริ่มจากแป้นเหย้า วางนิ้วชี้ซ้ายที่ F ขวาที่ J มองตัวที่เน้นแล้วกดทีละปุ่ม เริ่มจับเวลาเมื่อกดอักขระแรก</p>
+  <p>ฝึกพิมพ์ในเครื่องได้ • แข่งขันออนไลน์ต้องใช้อินเทอร์เน็ต ระบบเลือก 2D อัตโนมัติเมื่อใช้จอแนวตั้งแคบ จอเตี้ย หรือเปิด WebGL ไม่ได้</p><h3>01 &nbsp; เริ่มฝึก</h3><p>เลือกภาษาให้ตรงกับแป้นของเครื่อง เลือกฝึกพิมพ์ / สอบ → Zen และบทเรียนที่ 1 เพื่อเริ่มจากแป้นเหย้า วางนิ้วชี้ซ้ายที่ F ขวาที่ J มองตัวที่เน้นแล้วกดทีละปุ่ม เริ่มจับเวลาเมื่อกดอักขระแรก</p>
   <h3>02 &nbsp; เล่นให้คล่อง</h3><p>Arcade เสียเกราะเมื่อหมดเวลา บอสทุกคำที่ 10 ในชุดรวม คำยาว และชุดตามหมวด ผ่านบอสจะได้เกราะคืน 1 ช่อง ส่วน Sudden Death ผิดหรือหมดเวลาแล้วจบเกมทันที กด Esc หรือปุ่มพักเพื่อจบและบันทึก</p>
   <h3>03 &nbsp; วัดทักษะให้เทียบกันได้</h3><p>ใช้โหมดสอบ 60 วินาที เลือกภาษาและเป้า WPM เดียวกันทุกเครื่อง ให้ใช้แป้นพิมพ์จริง ระบบกำหนดลำดับคำเหมือนกัน ไม่ใช้โบนัส เริ่มใหม่หากพักหรือสลับหน้าต่าง ต้องพิมพ์ถูกอย่างน้อย 15 ตัวและจบ 2 คำ</p>
   <p>คะแนน 100 มาจากความแม่นยำ 40 ความเร็วเทียบเป้า 30 อัตราจบคำ 20 และความสม่ำเสมอรายช่วง 10 วินาทีอีก 10 คะแนน 1 WPM คิดจาก 5 อักขระที่พิมพ์ถูกต่อนาที สระและวรรณยุกต์นับตามการกดจริง ระบบให้ S+ ที่ 95 คะแนน S ที่ 90 A ที่ 80 B ที่ 70 C ที่ 60 และ D เมื่อต่ำกว่า 60</p>
@@ -3257,7 +3257,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
             <div class="start-brand-kicker">KRUCOM GAME STUDIO &nbsp; / &nbsp; CLASSROOM HUB</div>
             <h1 class="start-brand-title">HOT KEYS <span class="start-badge-3d">3D</span></h1>
           </div>
-          <div class="start-header-right"><button type="button" id="hxLaunch">แข่งสด</button>
+<div class="start-header-right"><button type="button" class="mini" id="hubTabStudio" data-hub-tab="studio" aria-controls="hubPanelStudio">⚙ ตั้งค่า</button>
             <div class="start-best-chip" id="startBestChip">BEST 00000<br/>0 WPM</div>
             <button class="start-fs-btn" id="startFullscreenBtn" type="button" title="เล่นเต็มจอ (Fullscreen)" aria-label="Toggle Fullscreen">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 3 21 3 21 9"/><polyline points="9 21 3 21 3 15"/><line x1="21" y1="3" x2="14" y2="10"/><line x1="3" y1="21" x2="10" y2="14"/></svg>
@@ -3265,7 +3265,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
           </div>
         </div>
 
-        <div class="mobileNav"><button id="mobileGuide" class="mini" type="button">วิธีเล่น</button><button id="mobileTeacher" class="mini" type="button">ผลการฝึก / ครู ↗</button></div>
+        <div class="mobileNav"><button id="mobileGuide" class="mini" type="button">วิธีเล่น</button></div>
 
         <!-- Future-Ready Classroom Profile & Sync Strip -->
         <div class="hub-profile-bar">
@@ -3274,26 +3274,33 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
               <button class="pill-btn active" id="startLangEn" type="button">EN</button>
               <button class="pill-btn" id="startLangTh" type="button">ไทย</button>
             </div>
-            <label class="hub-room-label">ห้องเรียน <input id="classGroup" maxlength="24" placeholder="เช่น ป.3/1"></label>
+            <label class="hub-room-label">ชั้นเรียน <input id="classGroup" maxlength="24" placeholder="เช่น ป.3/1"></label>
           </div>
-          <button class="cloud-sync-badge" id="cloudSyncBadge" type="button" data-sync="local" title="คลิกเพื่อตั้งค่า Supabase Cloud Sync (ห้องเรียนออนไลน์สด)">
-            <i class="cloud-sync-dot" aria-hidden="true"></i>
-            <span id="cloudSyncText">ออฟไลน์ในเครื่อง</span>
-          </button>
-        </div>
+<button type="button" class="mini" data-hub-tab="roadmap" id="hubTabRoadmap" aria-controls="hubPanelRoadmap">ความก้าวหน้า</button>
+</div>
+<nav class="hub-tabs compactMenu" aria-label="เมนูหลัก">
+<button class="hub-tab active" id="hubTabPlay" type="button" aria-pressed="true" aria-controls="hubPanelPlay" data-hub-tab="play">เล่นเกม</button>
+<button class="hub-tab" id="hubTabLearn" type="button" aria-pressed="false" aria-controls="hubPanelPlay" data-hub-tab="learn">ฝึกพิมพ์ / สอบ</button>
+<button type="button" class="hub-tab" id="hxLaunch">แข่งขันออนไลน์</button>
+<button type="button" class="hub-tab" id="hxCenter">ศูนย์ครู</button>
+</nav>
 
-        <!-- Modular 3-Tab Navigation -->
-        <div class="hub-tabs" role="tablist" aria-label="เมนูตั้งค่าหน้าแรก">
-          <button class="hub-tab active" id="hubTabPlay" type="button" role="tab" aria-selected="true" aria-controls="hubPanelPlay" data-hub-tab="play">เล่น &amp; สอบ</button>
-          <button class="hub-tab" id="hubTabStudio" type="button" role="tab" aria-selected="false" aria-controls="hubPanelStudio" data-hub-tab="studio">ปรับแต่ง 3D</button>
-          <button class="hub-tab" id="hubTabRoadmap" type="button" role="tab" aria-selected="false" aria-controls="hubPanelRoadmap" data-hub-tab="roadmap">ห้องเรียน &amp; ความก้าวหน้า</button>
-        </div>
+
+
+
+
+
+
+
+
+
+
 
         <!-- Scrollable Modular Tab Stage -->
         <div class="hub-stage">
           <!-- TAB 1: Play & Exam -->
-          <section class="hub-panel" id="hubPanelPlay" role="tabpanel" aria-labelledby="hubTabPlay">
-            <p class="start-section-label">เลือกโหมดฝึก &amp; โหมดสอบ (GAME MODE)</p>
+          <section class="hub-panel" id="hubPanelPlay" aria-label="เลือกโหมด">
+<p class="start-section-label" id="modeSection">เลือกเกม</p>
             <div class="mode-grid" id="startModeGrid">
               <button class="mode-card-btn active" type="button" data-mode="arcade">
                 <div class="mode-card-title"><span>ARCADE</span><span class="mode-card-tag">3 SHIELDS</span></div>
@@ -3316,28 +3323,28 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
                 <div class="mode-card-desc">ชุดคำมาตรฐาน · ใช้แป้นจริง · ไม่มีโบนัส · คำนวณคะแนนทักษะ 0–100</div>
               </button>
               <button type="button" class="mode-card-btn" data-mode="battle" id="battleMode">
-                <div class="mode-card-title"><span>CLASSROOM BATTLE</span><span class="mode-card-tag">ทั้งห้อง</span></div>
-                <div class="mode-card-desc">แข่งสดพร้อมครู หรือซ้อมด้วยรหัสเดียวกัน</div>
+<div class="mode-card-title"><span>ซ้อมชุดเดียวกัน</span><span class="mode-card-tag">จับเวลา</span></div>
+<div class="mode-card-desc">ใช้รหัสชุดฝึกเดียวกัน แต่ละเครื่องเริ่มเอง</div>
               </button>
               <button type="button" class="mode-card-btn" data-mode="duel" id="duelMode">
                 <div class="mode-card-title"><span>1 VS 1 DUEL</span><span class="mode-card-tag">2 ผู้เล่น</span></div>
-                <div class="mode-card-desc">ดวลพิมพ์คำชุดเดียวกัน ผลัดกันบนเครื่องเดียวหรือดวล 2 เครื่อง</div>
+<div class="mode-card-desc">ผลัดกันพิมพ์บนเครื่องเดียว • แข่งสดใช้เมนูแข่งขันออนไลน์</div>
               </button>
             </div>
 
-            <div class="arena-box" id="battleSetupBox" hidden><button id="hxQuick" type="button">เปิดห้องสด · จอคะแนนครู ↗</button> <small>หรือซ้อมจับเวลาเองด้านล่าง</small>
+            <div class="arena-box" id="battleSetupBox" hidden>
               <div class="arena-row">
-                <label>รหัสห้องแข่ง <input id="battleCode" class="arena-code-in" maxlength="16" value="BTL-2026" placeholder="BTL-2026"></label>
-                <button class="mini" id="battleRandBtn" type="button" title="สุ่มรหัสการแข่งขันใหม่">สุ่มรหัส</button>
+                <label>รหัสชุดฝึก <input id="battleCode" class="arena-code-in" maxlength="16" value="BTL-2026" placeholder="BTL-2026"></label>
+                <button class="mini" id="battleRandBtn" type="button" title="สุ่มรหัสชุดฝึกใหม่">สุ่มรหัส</button>
                 <label>เวลา <select id="battleSecs"><option value="30">30 วิ</option><option value="60" selected>60 วิ</option><option value="90">90 วิ</option></select></label>
-                <button class="mini hot" id="battleShareBtn" type="button">คัดลอกลิงก์แข่ง</button>
+                <button class="mini hot" id="battleShareBtn" type="button">คัดลอกลิงก์ฝึก</button>
               </div>
-              <p class="arena-tip" id="battleShareMsg">ทุกเครื่องที่ใช้รหัสห้องแข่งและภาษาเดียวกันจะได้ลำดับคำเหมือนกัน 100% (ไม่มีคำทองสุ่ม)</p>
+<p class="arena-tip" id="battleShareMsg">ตั้งภาษาและหมวดคำให้ตรงกัน ใช้รหัสชุดฝึกนี้เพื่อซ้อมลำดับคำเดียวกัน</p>
             </div>
 
             <div class="arena-box" id="duelSetupBox" hidden>
               <div class="arena-row">
-                <label>รูปแบบ <select id="duelStyle"><option value="hotseat" selected>ผลัดกัน 2 คน (เครื่องเดียว)</option><option value="online">ดวล 2 เครื่อง (รหัสคู่ดวล)</option></select></label>
+                <label id="legacyDuel" hidden>รูปแบบ <select id="duelStyle"><option value="hotseat" selected>ผลัดกัน 2 คน (เครื่องเดียว)</option><option value="online">ซ้อมตามลิงก์เดิม (2 เครื่อง)</option></select></label>
                 <label>เวลา/รอบ <select id="duelSecs"><option value="30">30 วิ</option><option value="45" selected>45 วิ</option><option value="60">60 วิ</option></select></label>
               </div>
               <div class="arena-row" id="duelHotseatRow">
@@ -3395,7 +3402,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
           </section>
 
           <!-- TAB 2: 3D Studio & Performance -->
-          <section class="hub-panel" id="hubPanelStudio" role="tabpanel" aria-labelledby="hubTabStudio" hidden>
+          <section class="hub-panel" id="hubPanelStudio" aria-labelledby="hubTabStudio" hidden>
             <p class="start-section-label">ปรับแต่ง 3D คีย์บอร์ด &amp; ประสิทธิภาพ (STUDIO VISUALS)</p>
             <div class="studio-grid">
               <div class="studio-box">
@@ -3427,8 +3434,8 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
                 <span class="studio-box-sub">สลับเป็น 3D ประหยัด หรือ 2D สำหรับเครื่องสเปกต่ำ</span>
               </div>
             </div>
-            <div class="studio-future-slot">
-              <div>
+<div class="toolrow"><button class="mini" type="button" id="mixPrefs">เสียงและเพลง</button><button class="mini" type="button" id="fxPrefsBtn">เอฟเฟกต์ภาพ</button></div>                          <div class="studio-future-slot">
+<div>
                 <strong>ระบบเสียงอ่านคำศัพท์ (Web Speech TTS)</strong>
                 <span>BGM 4 แนว · SFX 4 ชุด + เสียงอ่านคำศัพท์อัตโนมัติ (กด Tab ฟังซ้ำในหน้าเล่นได้ตลอด)</span>
               </div>
@@ -3441,7 +3448,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
           </section>
 
           <!-- TAB 3: Classroom Hub, Career XP, Badges & Unlocked Modules -->
-          <section class="hub-panel" id="hubPanelRoadmap" role="tabpanel" aria-labelledby="hubTabRoadmap" hidden>
+          <section class="hub-panel" id="hubPanelRoadmap" aria-labelledby="hubTabRoadmap" hidden>
             <div class="career-bar">
               <div class="career-head">
                 <span class="career-lvl"><span class="career-lvl-pill" id="careerLvlBadge">LV.1</span><span id="careerTitleTxt">ผู้เริ่มต้น (Beginner)</span></span>
@@ -3460,50 +3467,50 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
             <p class="start-section-label">เหรียญความสำเร็จ (ACHIEVEMENTS · <span id="badgeCountTxt">0/6</span>)</p>
             <div class="badges-strip" id="careerBadgesGrid"></div>
 
-            <p class="start-section-label">โมดูลการเรียนรู้และการแข่งขัน (CLASSROOM MODULES)</p>
-            <div class="future-grid">
-              <div class="future-card">
-                <div class="future-card-top">
-                  <span class="future-card-title">Supabase Cloud Sync</span>
-                  <span class="future-pill ready" id="roadmapCloudPill">พร้อมเชื่อมต่อ</span>
-                </div>
-                <div class="future-card-desc">ซิงก์คะแนนสดทั้งห้องเรียนผ่านรหัสห้อง + คิวสำรองออฟไลน์อัตโนมัติ</div>
-                <button class="mini future-card-act" id="roadmapTeacherBtn" type="button">ตั้งค่า / เปิดแผงครู ↗</button>
-              </div>
-              <div class="future-card">
-                <div class="future-card-top">
-                  <span class="future-card-title">หลักสูตร 10 บท &amp; เกียรติบัตร</span>
-                  <span class="future-pill ready">พร้อมใช้งาน ✓</span>
-                </div>
-                <div class="future-card-desc">ครบ 10 บทเรียนพิมพ์สัมผัส พร้อมสะสม XP, เหรียญรางวัล และพิมพ์เกียรติบัตร PDF</div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button class="mini future-card-act" id="roadmapLessonBtn" type="button">เรียนบท 1–10</button>
-                  <button class="mini future-card-act" id="roadmapCertBtn" type="button">พิมพ์เกียรติบัตร</button>
-                </div>
-              </div>
-              <div class="future-card">
-                <div class="future-card-top">
-                  <span class="future-card-title">Dictation &amp; พิมพ์ประโยค</span>
-                  <span class="future-pill ready">พร้อมใช้งาน ✓</span>
-                </div>
-                <div class="future-card-desc">ฟังเสียงอ่านคำศัพท์แล้วพิมพ์ (TTS) และฝึกพิมพ์ประโยคพร้อม Spacebar</div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button class="mini future-card-act" id="roadmapDictBtn" type="button">เปิด Dictation 🔊</button>
-                  <button class="mini future-card-act" id="roadmapSentBtn" type="button">ฝึกพิมพ์ประโยค</button>
-                </div>
-              </div>
-              <div class="future-card">
-                <div class="future-card-top">
-                  <span class="future-card-title">Classroom Battle &amp; 1 vs 1</span>
-                  <span class="future-pill ready">พร้อมใช้งาน ✓</span>
-                </div>
-                <div class="future-card-desc">แข่งขันพร้อมกันทั้งห้องด้วยรหัสชุดคำเดียวกัน และโหมดดวล 1 vs 1</div>
-                <div style="display:flex;gap:5px;flex-wrap:wrap;">
-                  <button class="mini future-card-act" id="roadmapBattleBtn" type="button">เปิด Battle ⚔️</button>
-                  <button class="mini future-card-act" id="roadmapDuelBtn" type="button">เปิด 1 vs 1</button>
-                </div>
-              </div>
-            </div>
+<div class="toolrow">                  <button class="mini future-card-act" id="roadmapCertBtn" type="button">พิมพ์เกียรติบัตร</button></div>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
           </section>
         </div>
 
@@ -3527,7 +3534,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
           </div>
           <button class="lb-clear-btn" id="startLbClearBtn" type="button">ล้างสถิติ</button>
         </div>
-        <div class="toolrow quick"><button id="guideBtn" class="mini" type="button">วิธีเล่น</button><button id="teacherBtn" class="mini hot" type="button">ผลการฝึก / ครู ↗</button></div>
+        <div class="toolrow quick"><button id="guideBtn" class="mini" type="button">วิธีเล่น</button></div>
         <div class="lb-status-strip">
           <span id="statusBar" role="status">กำลังเตรียมเกม… หากค้างให้เปิดไฟล์ด้วย Chrome หรือ Edge</span>
           <span id="startLbCount" style="white-space:nowrap;">0 รายการ</span>
@@ -3585,7 +3592,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
         </div>
         <div class="battle-podium" id="battlePodiumWrap" hidden>
           <div class="battle-podium-head">
-            <span class="missed-panel-title" id="battlePodiumTitle" style="margin:0;">⚔️ อันดับห้องแข่ง</span>
+            <span class="missed-panel-title" id="battlePodiumTitle" style="margin:0;">⚔️ อันดับชุดฝึก</span>
             <button class="mini" id="battlePodiumRefresh" type="button" style="padding:2px 8px;min-height:24px;font-size:11px;">รีเฟรช ↻</button>
           </div>
           <div class="battle-podium-list" id="battlePodiumList"></div>
@@ -3642,48 +3649,95 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
   </div>
 
   <script src="../../studio-config.js?v=8.1"></script>
-<dialog id="hkArena" aria-label="สนามแข่งขันสด" class="ha">
+<style>#startCard [hidden],#teacherPage [hidden]{display:none!important}
+#startCard .compactMenu{display:grid;grid-template-columns:.85fr 1.25fr 1.4fr .9fr;gap:5px}
+#startCard .compactMenu button{padding:10px 3px;min-height:40px;white-space:normal;line-height:1.4;font-size:clamp(12px,1vw,15px);border-radius:9px;justify-content:center}
+#startCard #hxLaunch{background:#102e42;color:#83ffdf;border:1px solid #298b88}
+#startCard #hxCenter{background:#f6d493;color:#302315;border:1px solid #debc76}
+#startCard .mini.active{background:#11635e;color:white}
+#startModeGrid #examMode{grid-column:1/-1}
+#startModeGrid #battleMode,#startModeGrid #duelMode{grid-column:auto}
+#startCard .start-header-right,#startCard .hub-profile-bar{gap:6px}
+#prefSheet{border:none;border-radius:18px;width:min(420px,94vw);padding:16px;max-height:88dvh;overflow:auto;background:#fff9f1;color:#121724}
+#prefSheet::backdrop{background:#060e20aa}
+#prefSheet .toolHead{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+#prefSheet .audio-popover{display:block;position:static;inset:auto;transform:none;max-height:none;width:100%;max-width:none;box-sizing:border-box;overflow:visible;box-shadow:none}
+.ha #hxDesk,.ha #hxSetup{min-width:0}
+.ha #hxHome:not(.student) .ha-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.3fr)}
+.ha #hxHome.student .ha-grid{margin-top:4vh}
+.ha #hxHome.student #hxConnection{display:none}
+.ha #hxHistory,.ha #hxTraining{text-align:left;padding:13px 18px}
+.ha #hxHistory:before,.ha #hxTraining:before{content:'↗';margin-right:12px;color:var(--a)}
+.ha #hxTicker{font-size:18px;font-weight:700;color:#ffdb82}
+.ha #hxTicker strong{color:var(--a)}
+.ha #hxDesk p,.ha #hxSetup p{font-size:14px}
+.ha #hxDesk .authbox{margin-bottom:0}
+.ha #hxPast .history-table{font-size:15px}
+.ha #hxAlert:empty{min-height:12px}
+.ha #hxWait.fan h2{font-size:1.12em;color:var(--a)}
+@media(max-width:740px){
+.ha #hxHome:not(.student) .ha-grid{grid-template-columns:minmax(0,1fr)}
+#startCard .compactMenu{grid-template-columns:1fr 1fr}
+#startCard .compactMenu button{min-height:38px;padding:6px}
+#startCard .start-header-right .mini,#startCard .hub-profile-bar .mini{font-size:12px;padding:6px}
+}
+</style><dialog id="hkArena" aria-label="สนามแข่งขันสด" class="ha">
  <div class="shell">
  <header class="flex"><div><div class="eyebrow">KRUCOM GAME STUDIO　/　HOT KEYS 3D</div><h1>Racing <em>Arena</em></h1></div><div class="flex"><button id="hxNet" class="net">ตรวจการเชื่อมต่อ</button><button id="hxExit">กลับเกม</button></div></header>
  <div id="hxAlert" role="status"></div>
  <section id="hxHome">
   <div class="ha-grid">
-   <section class="pane">
+<section class="pane" id="hxPlayer">
     <div class="eyebrow">01　/　PLAYER</div><h2>เข้าห้องแข่งขัน</h2>
     <label>รหัสห้อง 6 หลัก<input id="hxCode" maxlength="6" inputmode="numeric" placeholder="000000" autocomplete="off"></label>
     <label>ชื่อเล่นหรือเลขที่<input id="hxName" maxlength="20" placeholder="เช่น ดาว 08" autocomplete="off"></label>
     <button class="accent wide" id="hxJoin">เข้าห้อง →</button>
-    <p>เข้าห้องแล้วกด “ฉันพร้อมแล้ว” จากนั้นรอครูสั่งเริ่ม ใช้ชื่อเล่นหรือเลขที่ ไม่ต้องกรอกชื่อจริง ผู้ร่วมกิจกรรมจะเห็นชื่อและคะแนนบนจอ ครู และดูผลย้อนหลังได้ 30 วัน</p>
-    <div class="note">ถูก +10　จบคำ +50　ผิด −5<br>เวลาเดินพร้อมกันทุกเครื่อง แม้ยังไม่ได้เริ่มพิมพ์</div>
+    <p>เข้าห้องแล้วกด “ฉันพร้อมแล้ว” จากนั้นรอครูสั่งเริ่ม ใช้ชื่อเล่นหรือเลขที่ ไม่ต้องกรอกชื่อจริง ผู้ร่วมกิจกรรมจะเห็นชื่อและคะแนนบนจอ ครูดูผลย้อนหลังได้ 30 วัน</p>
+    <div class="note">ถูก +10　จบคำ +50　ผิด −5<br>เวลาเดินพร้อมกันทุกเครื่อง แม้ยังไม่ได้เริ่มพิมพ์</div><button type="button" id="hxTeacherLink" class="wide">ครูจัดการแข่งขัน →</button>
    </section>
-   <section class="pane" id="hxSetup">
-    <div class="eyebrow">02　/　TEACHER</div><h2>จัดการแข่งขัน</h2>
-    <div class="pit"><div class="eyebrow">01 — RACE CONTROL</div>
+<section class="pane" id="hxDesk">
+<div class="eyebrow">TEACHER　/　REPORTS</div><h2>ศูนย์ข้อมูลครู</h2>
+<button id="hxTraining" class="wide">ผลการฝึกและการสอบ</button>
+<button id="hxHistory" class="wide">ประวัติการแข่งขัน</button>
+<p>เลือกผลที่ต้องการเพื่อดูอันดับ พิมพ์ หรือส่งออกไฟล์</p>
+<section id="hxLogin" class="authbox">
+ <form id="hxSign">
+ <div class="eyebrow">บัญชีครู KRUCOM</div>
+ <label>อีเมลครู<input type="email" id="hxEmail" autocomplete="username" placeholder="อีเมลที่ใช้เข้า KRUCOM" required></label>
+ <label>รหัสผ่าน<input type="password" id="hxPassword" autocomplete="current-password" required></label>
+ <button type="submit" id="hxAccess" class="accent wide">เข้าสู่ระบบครู</button>
+ </form>
+ </section>
+ <div id="hxSigned" hidden><div class="flex"><b>✓ เข้าสู่ระบบครูแล้ว</b><button id="hxLogout">ออกจากระบบ</button></div></div>
+ <p id="hxStatus" role="status"></p><p id="hxSignHint">เข้าสู่ระบบเพื่อสร้างห้องและดูประวัติแข่งออนไลน์</p>
+</section>   <section class="pane" id="hxSetup">
+<div class="eyebrow">TEACHER　/　LIVE</div><h2>จัดการแข่งขัน</h2>
+<div class="pit">
 <label>รูปแบบการแข่งขัน<select id="hxFormat">
 <option value="cup">🏆 ทัวร์นาเมนต์อัตโนมัติ</option>
-<option value="quick">🏁 แข่งรอบเดียว</option>
+<option value="all">🏁 แข่งทั้งห้อง • รอบเดียว</option>
 <option value="team">⚑ แบ่งทีมสี</option>
 <option value="duel">⚔ ดวล 1 ต่อ 1</option>
 <option value="king">♛ ผู้ชนะอยู่ต่อ</option>
-<option value="all">◎ แข่งพร้อมกันทั้งห้อง</option></select></label>
+</select></label>
 <label id="hxSizeBox">นักแข่งต่อกลุ่ม (สูงสุด)<select id="hxSize"><option>4</option><option>6</option><option selected>8</option><option>10</option></select></label>
-<div id="hxRules" role="status"></div></div>
+<label id="hxViewBox" hidden>การแสดงอันดับ<select id="hxView"><option value="all">หมุนเวียนทั้งห้อง</option><option value="lead">เน้น 10 อันดับแรก</option></select></label><div id="hxRules" role="status"></div></div>
 
     <label>ชื่อห้องเรียน<input id="hxLabel" placeholder="เช่น ป.6/1" maxlength="32"></label>
     <div class="pair"><label>ภาษา<select id="hxLang"><option value="en">English</option><option value="th">ไทย</option></select></label>
     <label>เวลา (วินาที)<select id="hxSec"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>180</option></select></label></div>
     <label>ชุดคำ<select id="hxPack"></select></label>
     <textarea id="hxWords" hidden rows="3" placeholder="แยกคำด้วยช่องว่าง เช่น CAT DOG SUN"></textarea>
-<section id="hxLogin" class="authbox">
- <form id="hxSign">
- <div class="eyebrow">KRUCOM · ครูเจ้าของเว็บ</div>
- <label>อีเมลครู<input type="email" id="hxEmail" autocomplete="username" placeholder="อีเมลที่ใช้เข้า KRUCOM" required></label>
- <label>รหัสผ่าน<input type="password" id="hxPassword" autocomplete="current-password" required></label>
- <button type="submit" id="hxAccess" class="accent wide">เข้าสู่ระบบครู</button>
- </form>
- </section>
- <div id="hxSigned" hidden><div class="flex"><b>✓ เข้าสู่ระบบครูแล้ว</b><button id="hxLogout">ออกจากระบบ</button></div><button id="hxHistory" class="wide">ประวัติการแข่งขันและอันดับย้อนหลัง ↗</button></div>
- <p id="hxStatus" role="status"></p>
+
+
+
+
+
+
+
+
+
+
 
     <button class="accent wide" id="hxCreate">สร้างห้องแข่งขัน</button>
    </section>
@@ -3691,21 +3745,21 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
   <div id="hxConnection" class="note"></div>
  </section>
 <section id="hxPast" hidden class="pane">
- <div class="flex"><h2>ประวัติการแข่งขัน</h2><button id="hxPastClose">กลับไปจัดแข่ง</button></div>
+ <div class="flex"><h2>ประวัติการแข่งขัน</h2><button id="hxPastClose">กลับศูนย์ครู</button></div>
  <p>100 รอบล่าสุดใน 30 วัน · ระบุตัวผู้เล่นด้วยชื่อเล่นและห้องเท่านั้น</p>
  <div class="pair"><label>ห้องเรียน<select id="hxGroup"></select></label><label>การแสดงผล<select id="hxRound"></select></label></div>
  <div id="hxHistoryRows" class="history-table"></div>
- <button id="hxPastDownload" class="accent">ดาวน์โหลด Excel</button>
+<button id="hxPastPrint">พิมพ์ / PDF</button>  <button id="hxPastDownload" class="accent">ดาวน์โหลด Excel</button>
  </section>
 
  <section id="hxHost" hidden>
   <div class="flex controls">
    <button id="hxProject" class="accent">เปิดจอคะแนน ↗</button><button id="hxLink">คัดลอกลิงก์</button>
    <select id="hxIP" aria-label="ที่อยู่เครือข่าย" hidden></select>
-   <button id="hxPage">แสดงทั้งห้อง</button><button id="hxGo" class="gold">เริ่มพร้อมกัน</button>
+<button id="hxPreview" hidden>แสดงสนามบนเครื่องครู</button>   <button id="hxPage">แสดงทั้งห้อง</button><button id="hxGo" class="gold">เริ่มพร้อมกัน</button>
    <button hidden id="hxHold">พักระบบอัตโนมัติ</button><button hidden id="hxReplay">แข่งรอบนี้ใหม่</button><button id="hxStop">จบรอบ</button><button id="hxXls">Excel</button><button id="hxPrint">พิมพ์ / PDF</button>
   </div>
-  <div id="hxSaved" role="status"></div><div id="hxBoard"></div>
+  <div id="hxSaved" role="status"></div><div id="hxTicker" class="note" hidden></div><div id="hxBoard"></div>
   <div class="pane"><div class="flex"><h2>รายชื่อและสถานะ</h2><span id="hxReadyCount"></span></div><div id="hxRoster"></div></div>
   <p>เปิดหน้านี้ไว้จนรวมคะแนนเสร็จ · Excel และ PDF รวมทุกรอบที่จบในหน้านี้</p>
  </section>
@@ -5426,7 +5480,7 @@ try{this.ctx=new AC()}catch{return}
     // --- Best-effort Per-Mode Personal Best ---
     const MODE_LABELS = {
       exam: 'EXAM 60s',
-      battle: 'BATTLE',
+      battle: 'ซ้อมชุดเดียวกัน',
       duel: '1 VS 1',
       arcade: 'ARCADE',
       blitz: '60s BLITZ',
@@ -5679,7 +5733,7 @@ function runBattleCountdown(label){
  });
  battleCdTimers.push(setTimeout(()=>{wrap.hidden=true},seq.length*420+260));
 }
-const cards={arcade:'Arcade',zen:'Zen',blitz:'Blitz',sudden:'Sudden Death',exam:'สอบ 60 วิ',battle:'Classroom Battle',duel:'1 vs 1 Duel'};
+const cards={arcade:'Arcade',zen:'Zen',blitz:'Blitz',sudden:'Sudden Death',exam:'สอบ 60 วิ',battle:'ซ้อมชุดเดียวกัน',duel:'1 vs 1 Duel'};
 const packs={all:'รวม',short:'คำสั้น',long:'คำยาว',tech:'เทคโนโลยี',animals:'สัตว์',science:'วิทยาศาสตร์',nature:'ธรรมชาติ',custom:'คำของฉัน',lesson:'บทเรียน',sentences:'ประโยค',dictation:'ฟังแล้วพิมพ์',review:'ทบทวน',standard:'มาตรฐาน'};
 const labels={en:'EN',th:'ไทย'};
 const lessons={
@@ -5764,7 +5818,7 @@ const BADGE_DEFS=[
  {id:'improved',icon:'📈',name:'พัฒนาการยอดเยี่ยม',desc:'ทำ WPM หรือความแม่นยำดีกว่ารอบก่อน'},
  {id:'scholar',icon:'🎓',name:'นักเรียนดีเด่น',desc:'ผ่านบทเรียนอย่างน้อย 3 บท'},
  {id:'exam_ace',icon:'🏆',name:'ผ่านเกณฑ์สอบ A',desc:'สอบวัดทักษะได้ 80 คะแนนขึ้นไป'},
- {id:'warrior',icon:'⚔️',name:'นักรบห้องเรียน',desc:'เข้าร่วม Classroom Battle หรือ 1 vs 1'}
+ {id:'warrior',icon:'⚔️',name:'นักรบห้องเรียน',desc:'ซ้อมชุดเดียวกันหรือดวล 1 ต่อ 1'}
 ];
 let career={xp:0,passedLessons:[],badges:[]};
 try{
@@ -8422,6 +8476,7 @@ state.toReview.add(aw.word);
 
     // --- Game Controls & Pre-Game Menu GUI ---
     function syncStartMenuUI() {
+      if(!el("hubPanelPlay").hidden)paintMenu(localSection());
       const rec = getModeBest();
       const label = MODE_LABELS[state.gameType] || 'ARCADE';
       startBestChip.innerHTML = `BEST · ${label}<br/>${String(rec.score).padStart(5, '0')} · ${rec.wpm} WPM`;
@@ -8444,18 +8499,56 @@ el('startLbClearBtn').title='ลบเฉพาะผลในชุดและ
       syncHubSummary();
     }
 
-    function setHubTab(tabName) {
-      const tabs = { play: el('hubTabPlay'), studio: el('hubTabStudio'), roadmap: el('hubTabRoadmap') };
-      const panels = { play: el('hubPanelPlay'), studio: el('hubPanelStudio'), roadmap: el('hubPanelRoadmap') };
-      Object.keys(tabs).forEach((k) => {
-        const active = k === tabName;
-        if (tabs[k]) {
-          tabs[k].classList.toggle('active', active);
-          tabs[k].setAttribute('aria-selected', String(active));
-        }
-        if (panels[k]) panels[k].hidden = !active;
-      });
-    }
+function localSection(){return ['zen','exam','battle'].includes(state.gameType)?'learn':'play'}
+function paintMenu(key){
+ const practice=key==='learn',local=practice||key==='play'
+ el('hubPanelPlay').hidden=!local
+ el('hubPanelStudio').hidden=key!=='studio'
+ el('hubPanelRoadmap').hidden=key!=='roadmap'
+ for(const [id,section] of [['Play','play'],['Learn','learn'],['Studio','studio'],['Roadmap','roadmap']]){
+  const tab=el('hubTab'+id)
+  tab.classList.toggle('active',key===section);tab.setAttribute('aria-pressed',String(key===section))
+ }
+ if(!local)return
+ el('modeSection').textContent=practice?'ฝึกพิมพ์และวัดทักษะ':'เลือกเกม'
+ for(const card of startModeGrid.querySelectorAll('.mode-card-btn')){
+  card.hidden=practice!==['zen','battle','exam'].includes(card.dataset.mode)
+ }
+}
+function setHubTab(key){
+ if(['studio','roadmap'].includes(key)&&!el(key==='studio'?'hubPanelStudio':'hubPanelRoadmap').hidden)key=localSection()
+ if((key==='learn'||key==='play')&&localSection()!==key){
+  state.gameType=key==='learn'?'zen':'arcade'
+  if(state.wordPack==='standard')state.wordPack='all'
+ }
+ paintMenu(key)
+ syncStartMenuUI();updateHud()
+ const stage=document.querySelector('.hub-stage');if(stage)stage.scrollTop=0
+}
+function showPrefs(id,title){
+ const box=el('prefSheet'),contents=el(id)
+ if(box.open)return
+ el('prefTitle').textContent=title
+ const wrap=contents.parentNode
+ el('prefSlot').append(contents);contents.classList.remove('hidden')
+ box.addEventListener('close',()=>{contents.classList.add('hidden');wrap.append(contents)},{once:true})
+ box.showModal()
+}
+el('mixPrefs').addEventListener('click',()=>showPrefs('audioPopover','เสียงและเพลง'))
+el('fxPrefsBtn').addEventListener('click',()=>showPrefs('settingsPopover','เอฟเฟกต์ภาพ'))
+el('closePrefs').addEventListener('click',()=>el('prefSheet').close())
+
+
+
+
+
+
+
+
+
+
+
+
 
     function syncHubSummary() {
       const sumEl = el('launchSummary');
@@ -8464,7 +8557,7 @@ el('startLbClearBtn').title='ลบเฉพาะผลในชุดและ
       const langLbl = state.lang === 'th' ? 'ไทย' : 'EN';
       if (sumEl) {
         if (tested()) sumEl.textContent = `${modeLbl} · ${langLbl} · เป้า ${targetWpm()} WPM`;
-        else if (isBattle()) sumEl.textContent = `BATTLE · ${activeMatchCode()} · ${modeDurationSec()}s · ${langLbl}`;
+        else if (isBattle()) sumEl.textContent = `ชุดฝึก · ${activeMatchCode()} · ${modeDurationSec()}s · ${langLbl}`;
         else if (isDuel()) sumEl.textContent = isHotseatDuel()
           ? `1 VS 1 · ${el('duelP1')?.value.trim()||'P1'} vs ${el('duelP2')?.value.trim()||'P2'} · ${modeDurationSec()}s`
           : `1 VS 1 · ${activeMatchCode()} · ${modeDurationSec()}s · ${langLbl}`;
@@ -8489,46 +8582,46 @@ el('startLbClearBtn').title='ลบเฉพาะผลในชุดและ
       renderCareerUI();
     }
 
-    ['hubTabPlay', 'hubTabStudio', 'hubTabRoadmap'].forEach((id) => {
+    ['hubTabPlay','hubTabLearn','hubTabStudio','hubTabRoadmap'].forEach((id) => {
       const btn = el(id);
       if (btn) btn.addEventListener('click', () => setHubTab(btn.dataset.hubTab));
     });
     if (el('classGroup')) el('classGroup').addEventListener('input', syncHubSummary);
-    if (el('roadmapTeacherBtn')) el('roadmapTeacherBtn').addEventListener('click', () => openPanel(true, true));
-    if (el('cloudSyncBadge')) el('cloudSyncBadge').addEventListener('click', () => openPanel(true, true));
-    if (el('roadmapLessonBtn')) el('roadmapLessonBtn').addEventListener('click', () => {
-      state.gameType = 'zen';
-      state.wordPack = 'lesson';
-      setHubTab('play');
-      syncStartMenuUI();
-      updateHud();
-    });
-    if (el('roadmapBattleBtn')) el('roadmapBattleBtn').addEventListener('click', () => {
-      state.gameType = 'battle';
-      setHubTab('play');
-      syncStartMenuUI();
-      updateHud();
-    });
-    if (el('roadmapDuelBtn')) el('roadmapDuelBtn').addEventListener('click', () => {
-      state.gameType = 'duel';
-      setHubTab('play');
-      syncStartMenuUI();
-      updateHud();
-    });
-    if (el('roadmapDictBtn')) el('roadmapDictBtn').addEventListener('click', () => {
-      state.gameType = 'zen';
-      state.wordPack = 'dictation';
-      setHubTab('play');
-      syncStartMenuUI();
-      updateHud();
-    });
-    if (el('roadmapSentBtn')) el('roadmapSentBtn').addEventListener('click', () => {
-      state.gameType = 'zen';
-      state.wordPack = 'sentences';
-      setHubTab('play');
-      syncStartMenuUI();
-      updateHud();
-    });
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     if (el('roadmapCertBtn')) el('roadmapCertBtn').addEventListener('click', () => {
       const bestRec = [...leaderboard].sort((a, b) => (b.skill ?? -1) - (a.skill ?? -1) || b.wpm - a.wpm)[0];
       printCertificate(bestRec || {
@@ -8603,10 +8696,10 @@ el('startLbClearBtn').title='ลบเฉพาะผลในชุดและ
       try {
         if (navigator.clipboard?.writeText) {
           await navigator.clipboard.writeText(url);
-          if (el('battleShareMsg')) el('battleShareMsg').textContent = `คัดลอกลิงก์ห้องแข่ง ${code} แล้ว • ส่งให้นักเรียนเปิดเพื่อเริ่มชุดคำเดียวกันทันที`;
+          if (el('battleShareMsg')) el('battleShareMsg').textContent = `คัดลอกลิงก์ชุดฝึก ${code} แล้ว • ส่งให้นักเรียนเปิดเพื่อเริ่มชุดคำเดียวกันทันที`;
         } else throw Error();
       } catch (_) {
-        if (el('battleShareMsg')) el('battleShareMsg').textContent = `ใช้รหัสห้องแข่ง ${code} พร้อมภาษาและหมวดคำเดียวกันบนทุกเครื่อง`;
+        if (el('battleShareMsg')) el('battleShareMsg').textContent = `ใช้รหัสชุดฝึก ${code} พร้อมภาษาและหมวดคำเดียวกันบนทุกเครื่อง`;
       }
     });
     if (el('duelShareBtn')) el('duelShareBtn').addEventListener('click', async () => {
@@ -8624,6 +8717,7 @@ el('startLbClearBtn').title='ลบเฉพาะผลในชุดและ
     });
 
     function openStartMenu() {
+      paintMenu(localSection());
       hideLayoutToast();
       stopBattleCountdown();
       stopBattlePodiumPoll();
@@ -8839,7 +8933,7 @@ el.textContent=dotKey(ch);
       wrap.hidden = !show;
       if (!show) return;
       const code = activeMatchCode();
-      if (title) title.textContent = (isBattle() ? '⚔️ อันดับห้องแข่ง ' : '⚔️ ผลดวล 1v1 ') + code;
+      if (title) title.textContent = (isBattle() ? '⚔️ อันดับชุดฝึก ' : '⚔️ ผลดวล 1v1 ') + code;
       const all = typeof mergedRecords === 'function' ? mergedRecords() : leaderboard;
       const matched = all.filter((r) => r.mode === state.gameType && (String(r.group || '').toUpperCase().includes(code) || String(r.pack || '').toUpperCase().includes(code)))
         .sort((a, b) => b.score - a.score || b.wpm - a.wpm || b.acc - a.acc)
@@ -8848,7 +8942,7 @@ el.textContent=dotKey(ch);
       if (!matched.length) {
         const empty = document.createElement('div');
         empty.className = 'lb-empty';
-        empty.textContent = 'บันทึกชื่อด้านซ้ายเพื่อขึ้นอันดับห้องแข่ง ' + code + (typeof cloudEnabled === 'function' && cloudEnabled() ? ' (ซิงก์สดอัตโนมัติ)' : '');
+        empty.textContent = 'บันทึกชื่อด้านซ้ายเพื่อขึ้นอันดับชุดฝึก ' + code + (typeof cloudEnabled === 'function' && cloudEnabled() ? ' (ซิงก์สดอัตโนมัติ)' : '');
         list.appendChild(empty);
         return;
       }
@@ -9167,7 +9261,7 @@ span.textContent=state.timeoutCount?'หมดเวลา '+state.timeoutCount+
     });
 
     document.addEventListener('pointerdown', (e) => {
-      if (!audioPopover.classList.contains('hidden') && !audioWrap.contains(e.target)) {
+      if (!el('prefSheet').open && !audioPopover.classList.contains('hidden') && !audioWrap.contains(e.target)) {
         audioPopover.classList.add('hidden');
       }
     });
@@ -9496,7 +9590,7 @@ syncStartMenuUI();
     // Pre-Game Studio GUI Controls
     startModeGrid.querySelectorAll('.mode-card-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.gameType = btn.dataset.mode;document.activeElement?.blur();
+        state.gameType = btn.dataset.mode;if(state.gameType==='duel')el('duelStyle').value='hotseat';document.activeElement?.blur();
         syncStartMenuUI();
         updateHud();
       });
@@ -9545,7 +9639,7 @@ if(state.mode==='playing')pauseGame();else openStartMenu();
     if (langThBtn) langThBtn.addEventListener('click', () => switchLang('th',true));
 
     window.addEventListener('keydown', (e) => {
-if(el('toolbox').open||e.repeat)return;
+if(el('toolbox').open||el('prefSheet').open||e.repeat)return;
  if(el('hkArena').open)return;
 
 if(e.target?.matches?.('input,textarea,select,[contenteditable=true]')){
@@ -10206,7 +10300,7 @@ if(state.mode==='playing'||state.mode==='ready'||renderBudget-- > 0)renderer.ren
         settingsPopover.classList.toggle('hidden');
       });
       document.addEventListener('pointerdown', (e) => {
-        if (!settingsPopover.classList.contains('hidden') && settingsWrap && !settingsWrap.contains(e.target)) {
+        if (!el('prefSheet').open && !settingsPopover.classList.contains('hidden') && settingsWrap && !settingsWrap.contains(e.target)) {
           settingsPopover.classList.add('hidden');
         }
       });
@@ -10262,12 +10356,13 @@ function syncClassroom(){
  if(el('battleSetupBox'))el('battleSetupBox').hidden=!battle;
  if(el('duelSetupBox'))el('duelSetupBox').hidden=!duel;
  if(el('duelHotseatRow'))el('duelHotseatRow').hidden=!isHotseatDuel();
+ el('legacyDuel').hidden=!duel||isHotseatDuel();
  if(el('duelOnlineRow'))el('duelOnlineRow').hidden=isHotseatDuel();
  el('wordTools').hidden=state.wordPack!=='custom';el('lessonLevel').hidden=state.wordPack!=='lesson';
  el('revPack').hidden=!reviewWords.length;
  el('deckWarning').textContent=bad;startGameBtn.disabled=!!bad;
- startGameBtn.textContent=exam?'เริ่มสอบ 60 วินาที  ↗':battle?'เริ่ม CLASSROOM BATTLE  ⚔️':duel?(isHotseatDuel()?'เริ่มดวล 1 VS 1 (รอบผู้เล่น 1)  ⚔️':'เริ่มดวล 1 VS 1 (2 เครื่อง)  ⚔️'):'เริ่มเกม   •   ENTER';
- el('storageInfo').textContent=(hasGL?'':'เครื่องนี้ใช้ภาพ 2D • ')+(typeof cloudEnabled==='function'&&cloudEnabled()?'ซิงก์ Supabase Cloud เปิดอยู่ • สำรองออฟไลน์อัตโนมัติ':(exam?'จัดอันดับเฉพาะรอบสอบที่มีคะแนนทักษะ':'คะแนนในเครื่องนี้ • แยกตามภาษาและชุดคำ'));
+ startGameBtn.textContent=exam?'เริ่มสอบ 60 วินาที  ↗':battle?'เริ่มซ้อมจับเวลา':duel?(isHotseatDuel()?'เริ่มดวล 1 VS 1 (รอบผู้เล่น 1)  ⚔️':'เริ่มซ้อมตามลิงก์เดิม'):'เริ่มเกม   •   ENTER';
+ el('storageInfo').textContent=(hasGL?'':'เครื่องนี้ใช้ภาพ 2D • ')+(typeof cloudEnabled==='function'&&cloudEnabled()?'ซิงก์ผลฝึกเดิม • สำรองในเครื่อง':(exam?'จัดอันดับเฉพาะรอบสอบที่มีคะแนนทักษะ':'คะแนนในเครื่องนี้ • แยกตามภาษาและชุดคำ'));
 }
 function updateQuality(){
  const mode=el('quality').value,was=flat;
@@ -10345,7 +10440,7 @@ function openPanel(teacher, openCloudCfg = false){
  el('toolTitle').textContent=teacher?'ผลการฝึกและการสอบ':'วิธีเล่นและเกณฑ์คะแนน';
  el('teacherPage').hidden=!teacher;el('guidePage').hidden=teacher;
  if(teacher){
-  if(el('cloudConfigBox'))el('cloudConfigBox').hidden=!openCloudCfg;
+  el('toggleCloudCfg').hidden=!openCloudCfg;el('cloudConfigBox').hidden=true;
   if(typeof syncCloudUI==='function')syncCloudUI();
   refreshLog();
   if(typeof cloudEnabled==='function'&&cloudEnabled()){
@@ -10356,7 +10451,7 @@ function openPanel(teacher, openCloudCfg = false){
  }
  el('toolbox').showModal();el('toolbox').scrollTop=0
 }
-for(const id of ['teacherBtn','mobileTeacher'])el(id).addEventListener('click',()=>openPanel(true,false));
+
 for(const id of ['guideBtn','mobileGuide'])el(id).addEventListener('click',()=>openPanel(false,false));
 el('closeTools').addEventListener('click',()=>el('toolbox').close());
 el('toolbox').addEventListener('close',()=>{if(typeof stopCloudLivePoll==='function')stopCloudLivePoll()});
@@ -10540,24 +10635,24 @@ function syncCloudUI(){
  const qLen=cloudQueue.length;
  const syncAttr=!active?'local':(cloudState==='error'?'error':(qLen>0?'pending':'live'));
  const roomTag=(el('classGroup')?.value||cloudCfg.room||'').trim();
- const badge=el('cloudSyncBadge');
- const badgeText=el('cloudSyncText');
- if(badge)badge.dataset.sync=syncAttr;
- if(badgeText){
-  if(!active)badgeText.textContent='ออฟไลน์ในเครื่อง';
-  else if(syncAttr==='error')badgeText.textContent=qLen?`คลาวด์ออฟไลน์ (รอ ${qLen})`:'คลาวด์ออฟไลน์';
-  else if(qLen>0)badgeText.textContent=`รอซิงก์ (${qLen})`;
-  else badgeText.textContent=roomTag?`สด · ${roomTag}`:'ห้องเรียนสด';
- }
+
+
+
+
+
+
+
+
+
  const barBadge=el('cloudBarBadge');
  const barStatus=el('cloudBarStatus');
  if(barBadge)barBadge.dataset.sync=syncAttr;
  if(barStatus){
-  if(!active)barStatus.textContent='โหมดออฟไลน์ในเครื่อง (ยังไม่ได้เชื่อม Supabase)';
+  if(!active)barStatus.textContent='บันทึกผลฝึกในเครื่องนี้';
   else if(syncAttr==='error')barStatus.textContent=`เชื่อมต่อคลาวด์ไม่ได้ • รอซิงก์ ${qLen} รายการ`;
   else{
    const tStr=cloudLastPullAt?(' • อัปเดต '+new Date(cloudLastPullAt).toLocaleTimeString('th-TH',{hour:'2-digit',minute:'2-digit',second:'2-digit'})):'';
-   barStatus.textContent=`เชื่อมต่อ Supabase แล้ว • คลาวด์ ${cloudRows.length} รายการ${qLen?' • รอซิงก์ '+qLen:''}${tStr}`;
+   barStatus.textContent=`ซิงก์ผลฝึกเดิม • ${cloudRows.length} รายการ${qLen?' • รอซิงก์ '+qLen:''}${tStr}`;
   }
  }
  if(el('cloudPullBtn'))el('cloudPullBtn').hidden=!active;
@@ -10566,14 +10661,14 @@ function syncCloudUI(){
   el('cloudFlushBtn').hidden=!(active&&qLen>0);
   el('cloudFlushBtn').textContent=`ซิงก์คิว (${qLen})`;
  }
- const pill=el('roadmapCloudPill');
- if(pill)pill.textContent=active?'เชื่อมต่อแล้ว ✓':'พร้อมเชื่อมต่อ';
+
+
  if(el('sbUrl')&&!el('sbUrl').value&&cloudCfg.url)el('sbUrl').value=cloudCfg.url;
  if(el('sbKey')&&!el('sbKey').value&&cloudCfg.key)el('sbKey').value=cloudCfg.key;
  if(el('sbRoom')&&!el('sbRoom').value&&cloudCfg.room)el('sbRoom').value=cloudCfg.room;
  const storageInfoEl=el('storageInfo');
  if(storageInfoEl){
-  if(active)storageInfoEl.textContent=(hasGL?'':'เครื่องนี้ใช้ภาพ 2D • ')+(tested()?'จัดอันดับรอบสอบ • ซิงก์ห้องเรียนสดเปิดอยู่':'ซิงก์ Supabase Cloud เปิดอยู่ • สำรองออฟไลน์อัตโนมัติ');
+  if(active)storageInfoEl.textContent=(hasGL?'':'เครื่องนี้ใช้ภาพ 2D • ')+(tested()?'จัดอันดับรอบสอบ • ซิงก์ห้องเรียนสดเปิดอยู่':'ซิงก์ผลฝึกเดิม • สำรองในเครื่อง');
   else storageInfoEl.textContent=(hasGL?'':'เครื่องนี้ใช้ภาพ 2D • ')+(tested()?'จัดอันดับเฉพาะรอบสอบที่มีคะแนนทักษะ':'คะแนนในเครื่องนี้ • แยกตามภาษาและชุดคำ');
  }
 }
@@ -10894,7 +10989,8 @@ function bootHealth(){
  const full=WORDS_EN.easy.length>0&&WORDS_TH.easy.length>0&&allKeys.length>0;
  el('statusBar').textContent=full?(hasGL?'พร้อมเล่น · 3D / 2D':'พร้อมเล่น · 2D'):'ตรวจสอบคลังคำศัพท์';
 }
-    if(!/^#(teacher|room=|join)/.test(location.hash))loadCloudStorage();
+    let practiceStorageReady=!/^#(teacher|room=|join)/.test(location.hash)
+    if(practiceStorageReady)loadCloudStorage();
     applyPalette();
     renderPaletteDots();
     renderKbThemeDots();
@@ -10980,7 +11076,8 @@ function hkSafe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function hkMs(r,t){return Math.min(r.cfg.sec*1000,r.used+(r.phase==='run'?Math.max(0,t-r.at):0))}
 function hkRank(r,t){
  const ms=hkMs(r,t)
- return r.rows.filter(x=>!r.cfg.active||r.cfg.active.includes(x.name)).map(x=>({...x,wpm:Math.round(x.hits*12000/Math.max(ms,3000)),acc:x.tries?Math.round(x.hits*100/x.tries):0}))
+ const active=r.cfg.active?new Set(r.cfg.active):null
+ return r.rows.filter(x=>!active||active.has(x.name)).map(x=>({...x,wpm:Math.round(x.hits*12000/Math.max(ms,3000)),acc:x.tries?Math.round(x.hits*100/x.tries):0}))
  .sort((a,b)=>b.score-a.score||b.hits-a.hits||b.acc-a.acc||b.combo-a.combo||(a.name<b.name?-1:a.name>b.name?1:0))
 }
 function hkPrizes(rows){
@@ -11097,7 +11194,7 @@ function hkCircuit(n){
 
 const hkIcons=['👏 ปรบมือ','🔥 สู้ ๆ','💛 ส่งใจ','🚀 เร่งเลย','🎉 สุดยอด']
 function hkFormat(c){
- return ({cup:'สุ่มกลุ่มละไม่เกิน '+(c.size||8)+' คน · 2 อันดับแรกที่พิมพ์ถูกเข้าชิง · พัก 12 วิ',team:'สุ่ม 2 หรือ 4 ทีม · ตัดสินด้วยคะแนนเฉลี่ยต่อคน',king:'สุ่มคิว · ผู้ชนะอยู่ต่อจนถึงคนสุดท้าย · พัก 12 วิ',duel:'ดวล 1 ต่อ 1 · รับ 2 คน',quick:'แข่งรอบเดียว · โฟกัสกลุ่มผู้นำ',all:'แข่งพร้อมกัน · หมุนเวียนแสดงทั้งห้อง'})[c.race]||'แข่งขันพร้อมกัน'
+ return ({cup:'สุ่มกลุ่มละไม่เกิน '+(c.size||8)+' คน · 2 อันดับแรกที่พิมพ์ถูกเข้าชิง · พัก 12 วิ',team:'สุ่ม 2 หรือ 4 ทีม · ตัดสินด้วยคะแนนเฉลี่ยต่อคน',king:'สุ่มคิว · ผู้ชนะอยู่ต่อจนถึงคนสุดท้าย · พัก 12 วิ',duel:'ดวล 1 ต่อ 1 · รับ 2 คน',quick:'แข่งรอบเดียว · โฟกัสกลุ่มผู้นำ',all:'ทุกคนลงแข่งพร้อมกัน · ปรับมุมมองอันดับได้ระหว่างแข่ง'})[c.race]||'แข่งขันพร้อมกัน'
 }
 function hkStage(r){
  const c=r.cfg
@@ -11135,7 +11232,7 @@ function hkSummary(r,rows,t){
 }
 function hkWait(r,name,t){
  const c=r.cfg,idx=c.lineup.indexOf(name),group=hkGroup(r,name)
- if(r.phase==='done')return group+' · '+hkSummary(r,hkRank(r,t),t)
+ if(r.phase==='done')return group+' · ดูผลและรอบถัดไปที่สนาม'
  if(c.qualified.includes(name))return group+' · ผ่านเข้าชิงแล้ว รอรอบชิง'
  const away=c.race==='cup'?idx%c.heats+1-c.heat:idx-c.heat
  if(away<=0)return group+' · จบรอบของคุณแล้ว เชียร์เพื่อนต่อได้เลย'
@@ -11144,7 +11241,7 @@ function hkWait(r,name,t){
  return group+' · '+(away===1?'รอบต่อไปเป็นของคุณ':'อีก '+away+' รอบ')+' · ถึงคิวในประมาณ '+hkClock(secs)
 }
 function hkStadium(root,r,t,opts){
- const rows=hkRank(r,t),c=r.cfg,remaining=Math.ceil(c.sec-hkMs(r,t)/1000),count=r.phase==='run'&&t<r.at
+ const rows=opts.rows||hkRank(r,t),c=r.cfg,remaining=Math.ceil(c.sec-hkMs(r,t)/1000),count=r.phase==='run'&&t<r.at
  const rolling=opts.all,length=rows.length
  const pages=Math.max(1,Math.ceil((length-2)/8)),page=rolling?Math.floor(hkMs(r,t)/7200)%pages:0
  const visible=length>10?[...rows.slice(0,2),...rows.slice(2+8*page,10+8*page)]:rows
@@ -11254,7 +11351,7 @@ function hkDraw(root,r,t,opts){
  if(field){hkStadium(root,r,t,opts);return}
  if(root.sceneRace){root.sceneRace=null;root.hk=null}
 
- const rows=hkRank(r,t),esc=hkSafe,ms=hkMs(r,t),s=Math.ceil(r.cfg.sec-ms/1000),wait=r.phase==='lobby',done=r.phase==='done',count=r.phase==='run'&&r.at>t
+ const rows=opts.rows||hkRank(r,t),esc=hkSafe,ms=hkMs(r,t),s=Math.ceil(r.cfg.sec-ms/1000),wait=r.phase==='lobby',done=r.phase==='done',count=r.phase==='run'&&r.at>t
  const ready=rows.filter(x=>x.ready&&t-x.seen<7000).length
  const title=wait?'รอผู้เล่น':count?'กำลังจะเริ่ม':done?(t<r.at+2500?'รวมคะแนน':'จบการแข่งขัน'):r.phase==='pause'?'พักการแข่งขัน':'กำลังแข่งขัน'
  const pages=Math.max(1,Math.ceil(rows.length/10)),page=opts.all?Math.floor(t/6500)%pages:0
@@ -11316,6 +11413,25 @@ function setupArena(){
  let a=null,win=null,inFlight=false,urgent=false,offset=0,last=0,serial=0
  let all=false,rank=new Map(),notice='',until=0,qr='',link='',records=new Map(),syncAt=0,renderAt=0
  let socket=null,heartbeat=0
+ let mirror=false,historyAfterLogin=false,chosenRole='student',beforeRoom=null
+ function role(key){
+  chosenRole=key
+  const student=key==='student'
+  $('Home').classList.toggle('student',student)
+  $('Player').hidden=!student;$('Desk').hidden=student;$('Setup').hidden=student
+  $('TeacherLink').hidden=!!lan&&!lan.teacher
+  $('Connection').hidden=student
+  D.scrollTop=0
+ }
+ function showTraining(){
+  if(a)return
+  if(!practiceStorageReady){loadCloudStorage();practiceStorageReady=true}
+  openPanel(true,!!grant)
+ }
+ click('Training',showTraining)
+ click('TeacherLink',()=>{role('teacher');alertText('')})
+ click('Center',()=>home('teacher'))
+
  const now=()=>performance.now()+offset
  const alertText=t=>{$('Alert').textContent=t}
  const panel=key=>{for(const k of ['Home','Host','Wait','Past'])$(k).hidden=k!==key;if(!D.open)D.showModal()}
@@ -11323,15 +11439,19 @@ function setupArena(){
  let teacher=null,grant='',archive=[],archiveSheet=[],pastId=0,networkCheck=false
  function settings(){
   $('Login').hidden=!!lan||!!grant;$('Signed').hidden=!grant
-  $('Connection').textContent=lan?'เครือข่ายห้องเรียน':'นักเรียนใช้ชื่อเล่นหรือเลขที่เท่านั้น • ห้องละไม่เกิน 50 คน • ครูให้เปิดหน้าควบคุมไว้จนบันทึกผลเสร็จ'
+  $('Connection').textContent=lan?'เครือข่ายห้องเรียน':'ให้ครูเปิดหน้าควบคุมไว้จนครบทุกกลุ่มและบันทึกผลเสร็จ'
+  $('SignHint').hidden=!!grant||!!lan
+  $('History').hidden=!!lan
+  $('History').textContent=grant?'ประวัติการแข่งขัน':'ประวัติการแข่งขัน · เข้าสู่ระบบ'
+
   $('Status').textContent=grant?'เก็บผลย้อนหลังได้ 30 วัน · ออกจากระบบเมื่อใช้เครื่องร่วมกัน':''
   $('Create').hidden=!lan&&!grant
  }
  async function checkNetwork(){
   if(lan||networkCheck)return
   networkCheck=true
-  try{const info=await rpc({op:'ping'});if(info.online){$('Net').textContent='● ออนไลน์ · 50 ที่นั่ง';$('Net').className='ok'}}
-  catch{$('Net').textContent='ตรวจการเชื่อมต่ออีกครั้ง';$('Net').className='warn'}
+  try{const info=await rpc({op:'ping'});if(info.online){$('Net').textContent='● แข่งออนไลน์พร้อมใช้งาน';$('Net').className='ok'}}
+  catch{$('Net').textContent='เชื่อมต่อไม่ได้ · ลองใหม่';$('Net').className='warn'}
   finally{networkCheck=false}
  }
  function erase(){
@@ -11351,6 +11471,7 @@ function setupArena(){
    const ok=await rpc({op:'teacher'},data.session.access_token)
    if(!ok.teacher||!D.open||a)throw Error('กรุณาเข้าสู่ระบบครูอีกครั้ง')
    grant=data.session.access_token;settings();alertText('')
+   if(historyAfterLogin){historyAfterLogin=false;$('History').click()}
   }catch(e){
    grant='';if(teacher)await teacher.auth.signOut({scope:'local'}).catch(()=>{})
    $('Status').textContent=e.name==='TypeError'?'เชื่อมต่อระบบเข้าสู่ระบบไม่ได้ กรุณาตรวจเครือข่าย':e.message
@@ -11368,10 +11489,10 @@ function setupArena(){
   const id=$('Round').value,selected=id==='best'?null:list[Number(id)]
   const data=[]
   if(selected){
-   const rows=hkRank(selected,selected.at)
-   const prizes=hkPrizes(rows)
-   data.push(['อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล','ทีม / กลุ่ม'])
-   rows.forEach((x,i)=>data.push([i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(z=>z[1]===x.name).map(z=>z[0]).join(' / '),hkGroup(selected,x.name)]))
+   data.push(roundHead,...roundRows(selected))
+
+
+
   }else{
    const by=new Map()
    for(const r of list)for(const x of hkRank(r,r.at)){
@@ -11391,7 +11512,12 @@ function setupArena(){
  }
  $('Group').addEventListener('change',chooseGroup);$('Round').addEventListener('change',historyView)
  click('History',async()=>{
-  if(!grant||a)return
+  if(a)return
+  if(!grant){
+   historyAfterLogin=true
+   $('Status').textContent='เข้าสู่ระบบเพื่อดูประวัติการแข่งขัน 30 วัน'
+   $('Email').focus();return
+  }
   const turn=++pastId
   try{
    $('History').disabled=true
@@ -11403,18 +11529,19 @@ function setupArena(){
    chooseGroup();panel('Past');alertText('');D.scrollTop=0
   }catch(e){alertText(e.message)}finally{$('History').disabled=false}
  })
- click('PastClose',()=>{panel('Home');alertText('')})
- click('PastDownload',()=>{
-   const b=document.createElement('a')
-   b.href=URL.createObjectURL(new Blob([sheetBytes(archiveSheet)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))
-   b.download='Arena-results.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)
- })
+ click('PastClose',()=>{panel('Home');D.scrollTop=0;alertText('')})
+ click('PastDownload',()=>downloadSheet(archiveSheet,'Arena-results'))
+ click('PastPrint',()=>printSheet(archiveSheet.slice(1),archiveSheet[0].join(' · ')))
+
+
+
+
  click('Net',checkNetwork)
 
 
 let cheerUntil=0,fanAt=0
  const rules=()=>{
-  $('SizeBox').hidden=$('Format').value!=='cup'
+  $('SizeBox').hidden=$('Format').value!=='cup';$('ViewBox').hidden=$('Format').value!=='all'
   $('Rules').textContent=hkFormat({race:$('Format').value,size:$('Size').value})+' · นับถอยหลัง 10 วิ'
  }
  $('Format').addEventListener('change',rules);$('Size').addEventListener('change',rules);rules()
@@ -11439,8 +11566,10 @@ let cheerUntil=0,fanAt=0
   hkDraw($('Watch'),r,t,{off:a.lost,all:true,ranks:new Map(),notice:''})
  }
 
- function home(){
-  settings();panel('Home');alertText('');$('Setup').hidden=!!lan&&!lan.teacher;$('Home').classList.remove('student');checkNetwork()
+ function home(key='student'){
+  if(a)return
+  if(!beforeRoom)beforeRoom={mode:state.gameType,pack:state.wordPack,lang:state.lang,battle:el('battleCode').value}
+  settings();role(key);panel('Home');alertText('');checkNetwork()
   $('Label').value=el('classGroup').value.trim();$('Lang').value=state.lang
   $('Words').value=customWordsInput.value;$('Pack').value=state.wordPack==='lesson'?'lesson'+el('lessonLevel').value:['review','standard','dictation'].includes(state.wordPack)?'animals':state.wordPack
   $('Words').hidden=$('Pack').value!=='custom'
@@ -11464,12 +11593,19 @@ let cheerUntil=0,fanAt=0
  const persist=()=>{if(a)try{sessionStorage.setItem('hk.live.session',JSON.stringify({host:a.host,token:a.token,code:a.code,endpoint:lan?'lan':cloud.url,game:a.game}))}catch{}}
  function teardown(){
   serial++;inFlight=false;a=null;liveMatch=null;rank.clear();records.clear();notice='';until=0;all=false
+  mirror=false;$('Board').hidden=false;$('Ticker').hidden=true;$('Preview').hidden=true
   clearInterval(heartbeat);socket?.close();socket=null
   try{sessionStorage.removeItem('hk.live.session')}catch{}
   if(win&&!win.closed)win.close();win=null
   $('Board').sceneRace=null;$('Watch').sceneRace=null;$('Board').hk=null;$('Watch').hk=null;$('Board').replaceChildren();$('Watch').replaceChildren();$('Roster').last=null;cheerUntil=0
   $('Live').hidden=true;document.body.classList.remove('hkPlaying');$('Exit').textContent='กลับเกม';D.close();alertText('')
-  state.gameType='battle';state.wordPack='animals';resetGame(true)
+  const prev=beforeRoom
+  beforeRoom=null
+  if(prev){
+   state.gameType=prev.mode;state.wordPack=prev.pack;el('battleCode').value=prev.battle
+   if(state.lang!==prev.lang){state.lang=prev.lang;build3DKeyboard()}
+  }
+  resetGame(true)
  }
  function subscribe(){
   if(lan||a.host||!window.WebSocket||!a.r.channel||socket)return
@@ -11536,7 +11672,7 @@ let cheerUntil=0,fanAt=0
     if(a.host){makeLink();panel('Host')}else panel('Wait');D.scrollTop=0
     try{subscribe()}catch{}
    }
-   if(a.host&&first)all=r.cfg.race==='all'||r.cfg.race==='team'
+   if(a.host&&first)all=r.cfg.race==='team'||(r.cfg.race==='all'&&$('View').value!=='lead')
    if(a.host&&r.phase==='done')records.set(r.round,r)
    if(a.host)$('Saved').textContent=(r.archived?'✓ บันทึกผลรอบนี้ในประวัติครูแล้ว':r.phase==='done'?'กำลังบันทึกผล · โปรดเปิดหน้าต่างไว้':'เปิดหน้าควบคุมไว้ตลอดการแข่งขัน')+'　·　'+hkFormat(r.cfg)
    alertText('');persist();renderAt=0;draw()
@@ -11546,7 +11682,7 @@ let cheerUntil=0,fanAt=0
    if(!a.r){a=null;panel('Home');D.scrollTop=0}
    else if(op==='sync'){
     a.lost=true
-    if(/ไม่พบห้อง|ไม่มีสิทธิ์/.test(msg)){teardown();home()}
+    if(/ไม่พบห้อง|ไม่มีสิทธิ์/.test(msg)){teardown();home(chosenRole)}
    }
    alertText(msg)
   }finally{if(id===serial){inFlight=false;if(urgent){urgent=false;setTimeout(sync,50)}}}
@@ -11557,9 +11693,27 @@ let cheerUntil=0,fanAt=0
   const ready=r.rows.filter(x=>x.ready&&t-x.seen<7000).length
   const prev=[...rank.keys()][0]
   if(prev&&rows[0]?.name!==prev&&r.phase==='run'&&rows[0]?.score){notice='▲ '+rows[0].name+' ขึ้นนำแล้ว';until=t+3300}
-  const opts={qr,url:link.split('&')[0],all,notice:t<until?notice:'',off:a.lost||performance.now()-last>5000,ranks:rank}
-  hkDraw($('Board'),r,t,opts)
-  if(win&&!win.closed){try{hkDraw(win.document.getElementById('stage'),r,t,opts)}catch{win=null}}
+  const opts={rows,qr,url:link.split('&')[0],all,notice:t<until?notice:'',off:a.lost||performance.now()-last>5000,ranks:rank}
+  let projecting=false
+  if(win&&!win.closed){
+   try{
+    const stage=win.document.getElementById('stage')
+    if(stage){hkDraw(stage,r,t,opts);projecting=true}
+   }catch{win=null}
+  }
+  const compact=projecting&&!mirror
+  $('Preview').hidden=!projecting
+  $('Preview').textContent=mirror?'ประหยัดทรัพยากร':'แสดงสนามบนเครื่องครู'
+  $('Project').textContent=projecting?'ไปที่จอคะแนน ↗':'เปิดจอคะแนน ↗'
+  $('Board').hidden=compact;$('Ticker').hidden=!compact
+  if(compact){
+   const board=$('Board')
+   if(board.sceneRace||board.hk){board.sceneRace=null;board.hk=null;board.replaceChildren()}
+   const clock=r.phase==='lobby'?ready+' / '+rows.length+' พร้อม':r.phase==='pause'?'พักการแข่งขัน':done?hkSummary(r,rows,t):t<r.at?'เริ่มใน '+Math.ceil((r.at-t)/1000)+' วิ':hkClock(Math.ceil(r.cfg.sec-hkMs(r,t)/1000))
+   $('Ticker').textContent=(opts.off?'รอเชื่อมต่อ · ':'')+'ห้อง '+r.code+'　/　'+hkStage(r)+'　/　'+clock+(rows[0]?.score&&!done?'　·　นำโดย '+rows[0].name+' '+rows[0].score+' คะแนน':'')
+  }else hkDraw($('Board'),r,t,opts)
+
+
   rank=new Map(rows.map((x,i)=>[x.name,i]))
   $('ReadyCount').textContent=r.phase==='lobby'?ready+' / '+rows.length+' พร้อม':rows.length+' นักแข่ง　·　'+(r.rows.length-rows.length)+' ผู้ชม'
   const roster=r.rows.slice().sort((x,y)=>(r.cfg.lineup||[]).indexOf(x.name)-(r.cfg.lineup||[]).indexOf(y.name)).map(x=>'<div class="flex"><span>'+hkSafe(x.name)+'<br><small>'+(t-x.seen>7000?'ขาดการเชื่อมต่อ':r.phase==='lobby'?(x.ready?'✓ พร้อม':'รอยืนยัน'):hkGroup(r,x.name)+(r.cfg.active&&!r.cfg.active.includes(x.name)?' · เชียร์': ' · '+x.score+' คะแนน'))+'</small></span>'+(r.phase==='lobby'?'<button data-out="'+hkSafe(x.name)+'" aria-label="นำออก">×</button>':'')+'</div>').join('')
@@ -11573,7 +11727,7 @@ let cheerUntil=0,fanAt=0
   if(done&&r.cfg.more)$('Go').textContent='ข้ามช่วงพัก → รอบต่อไป'
   if(done&&!r.cfg.more)$('Go').textContent='กลับห้องรอ'
   if(r.phase==='lobby'&&r.cfg.race==='cup')$('Go').textContent='เริ่มทัวร์นาเมนต์'
-  $('Page').textContent=all?'แสดง 10 อันดับแรก':'หมุนเวียนทั้งห้อง'
+  $('Page').hidden=rows.length<=10||r.phase==='lobby';  $('Page').textContent=all?'แสดง 10 อันดับแรก':'หมุนเวียนทั้งห้อง'
   $('Stop').hidden=!['run','pause'].includes(r.phase)
   $('Xls').disabled=$('Print').disabled=!records.size||done&&!settled
  }
@@ -11596,17 +11750,18 @@ let cheerUntil=0,fanAt=0
   if(liveMatch)state.mode='paused'
   $('Live').hidden=true;document.body.classList.remove('hkPlaying');panel('Wait')
   renderFans(r,x,t,offline)
+  $('Counter').hidden=!!r.watch&&!offline
   $('Identity').textContent=r.cfg.label+'　•　'+r.code+'　/　'+x.name+'　/　รอบ '+r.round
   $('Ready').hidden=x.ready||r.phase!=='lobby'
   if(r.watch&&!offline){
    $('Message').textContent='กองเชียร์ · '+hkStage(r)
-   $('Counter').textContent=r.phase==='pause'?'พักการแข่งขัน':r.phase==='done'?'จบรอบ':t<r.at?'เริ่มใน '+Math.ceil((r.at-t)/1000)+' วิ':hkClock(Math.ceil(r.cfg.sec-ms/1000))
+   $('Counter').textContent=''
    $('Detail').textContent=hkWait(r,x.name,t)
    return
   }
   $('Message').textContent=offline?'กำลังเชื่อมต่อใหม่':r.phase==='lobby'?(x.ready?'พร้อมแล้ว รอครูเริ่ม':'เข้าห้องสำเร็จ'):r.phase==='pause'?'ครูพักการแข่งขัน':r.phase==='done'?'จบการแข่งขัน':t<r.at?'เตรียมพิมพ์':'กำลังรวมคะแนน'
   $('Counter').textContent=r.phase==='done'?x.score.toLocaleString('en-US'):r.phase==='run'&&r.at>t?Math.ceil((r.at-t)/1000):hkClock(Math.ceil(r.cfg.sec-ms/1000))
-  $('Detail').textContent=r.phase==='done'?x.words+' คำ · '+Math.round(x.hits*12000/Math.max(3000,ms))+' WPM · แม่นยำ '+(x.tries?Math.round(100*x.hits/x.tries):0)+'% · '+(r.rows?hkSummary(r,hkRank(r,t),t):'รอครูเปิดรอบใหม่'):hkStage(r)+' · '+hkGroup(r,x.name)+' · '+r.cfg.pack+' · '+r.cfg.lang.toUpperCase()+' · พิมพ์ถูก +10 จบคำ +50 ผิด −5'
+  $('Detail').textContent=r.phase==='done'?x.words+' คำ · '+Math.round(x.hits*12000/Math.max(3000,ms))+' WPM · แม่นยำ '+(x.tries?Math.round(100*x.hits/x.tries):0)+'% · '+(r.rows?'ผลรวมด้านล่าง':'รอครูเปิดรอบใหม่'):hkStage(r)+' · '+hkGroup(r,x.name)+' · '+r.cfg.pack+' · '+r.cfg.lang.toUpperCase()+' · พิมพ์ถูก +10 จบคำ +50 ผิด −5'
  }
  function launch(r){
   const x=r.me
@@ -11629,6 +11784,7 @@ let cheerUntil=0,fanAt=0
 
  function project(){
   if(win&&!win.closed){win.focus();return}
+  mirror=false;
   win=window.open('','_blank','popup,width=1366,height=820')
   if(!win){alertText('เบราว์เซอร์บล็อกหน้าต่างใหม่ กรุณาอนุญาตป๊อปอัปให้เกมนี้');return}
   const d=win.document
@@ -11639,28 +11795,47 @@ let cheerUntil=0,fanAt=0
   win.opener=null
   drawHost(a.r,now())
  }
+ const roundHead=['อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล','ทีม / กลุ่ม']
+ function roundRows(r){
+  const rows=hkRank(r,r.at),prizes=hkPrizes(rows)
+  return rows.map((x,i)=>[i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(z=>z[1]===x.name).map(z=>z[0]).join(' / '),hkGroup(r,x.name)])
+ }
  function reports(){
-  const list=[['ห้อง','รหัส','รอบ','ภาษา','ชุดคำ','วินาที','อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล','การแข่งขัน','ทีม / กลุ่ม']]
-  for(const r of records.values()){
-   const rows=hkRank(r,r.now),prizes=hkPrizes(rows)
-   rows.forEach((x,i)=>list.push([r.cfg.label,r.code,r.round,r.cfg.lang,r.cfg.pack,r.used/1000,i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(([_,n])=>n===x.name).map(z=>z[0]).join(' / '),hkStage(r),hkGroup(r,x.name)]))
+  const list=[['ห้อง','รหัส','รอบ','ภาษา','ชุดคำ','วินาที',...roundHead.slice(0,-1),'การแข่งขัน',roundHead.at(-1)]]
+  for(const r of records.values())for(const row of roundRows(r)){
+   list.push([r.cfg.label,r.code,r.round,r.cfg.lang,r.cfg.pack,r.used/1000,...row.slice(0,-1),hkStage(r),row.at(-1)])
   }
   return list
  }
- click('Print',()=>{
+ function printSheet(list,title){
+
+
+
+
+
+
+
+
   const p=window.open('','_blank')
   if(!p){alertText('โปรดอนุญาตหน้าต่างใหม่');return}
-  p.opener=null;p.document.title='HOT KEYS 3D • '+a.code
-  const list=reports()
-  p.document.body.innerHTML='<style>@page{size:A4 landscape;margin:12mm}body{font:12px Tahoma,sans-serif;color:#102442}table{border-collapse:collapse;width:100%}td{padding:5px;border:1px solid #bbc9db}thead{font-weight:bold}tr{break-inside:avoid}tr:nth-child(even){background:#edf4ff}</style><h2>HOT KEYS 3D　/　ผลการแข่งขัน '+'</h2><p>KRUCOM GAME STUDIO　·　'+new Date().toLocaleDateString('th-TH')+'</p><table><thead>'+list.map((row,i)=>(i===1?'</thead><tbody>':'')+'<tr>'+row.map(x=>'<td>'+hkSafe(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+  p.opener=null;p.document.title='HOT KEYS 3D • '+title
+
+  p.document.body.innerHTML='<style>@page{size:A4 landscape;margin:12mm}body{font:12px Tahoma,sans-serif;color:#102442}table{border-collapse:collapse;width:100%}td{padding:5px;border:1px solid #bbc9db}thead{font-weight:bold}tr{break-inside:avoid}tr:nth-child(even){background:#edf4ff}</style><h2>HOT KEYS 3D　/　ผลการแข่งขัน '+hkSafe(title)+'</h2><p>KRUCOM GAME STUDIO　·　'+new Date().toLocaleDateString('th-TH')+'</p><table><thead>'+list.map((row,i)=>(i===1?'</thead><tbody>':'')+'<tr>'+row.map(x=>'<td>'+hkSafe(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
   p.focus();p.print()
- })
- click('Xls',()=>{
-  const b=document.createElement('a'),blob=new Blob([sheetBytes(reports())],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
-  b.href=URL.createObjectURL(blob);b.download='Arena-'+a.code+'.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)
- })
+ }
+ function downloadSheet(rows,filename){
+  const b=document.createElement('a'),blob=new Blob([sheetBytes(rows)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
+  b.href=URL.createObjectURL(blob);b.download=filename+'.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)
+ }
+ click('Print',()=>printSheet(reports(),a.code))
+ click('Xls',()=>downloadSheet(reports(),'Arena-'+a.code))
+
+
+
+
  click('Create',()=>begin(true));click('Join',()=>begin(false))
  click('Project',project);click('Page',()=>{all=!all;renderAt=0})
+ click('Preview',()=>{mirror=!mirror;renderAt=0})
  $('Roster').addEventListener('click',e=>{if(e.target.dataset.out)request('kick',{name:e.target.dataset.out})})
  $('IP').addEventListener('change',makeLink)
  click('Link',async()=>{try{await navigator.clipboard.writeText(link);alertText('คัดลอกลิงก์แล้ว')}catch{window.prompt('คัดลอกลิงก์เข้าห้อง',link)}})
@@ -11677,11 +11852,11 @@ let cheerUntil=0,fanAt=0
   if(!a.r){teardown();return}
   try{await rpc({op:a.host?'close':'leave',token:a.token,code:a.code,round:a.r.round})}
   catch(e){if(a.host&&!confirm('ติดต่อห้องไม่ได้ ห้องอาจยังเปิดอยู่ ออกจากหน้านี้หรือไม่'))return}
-  const admin=a.host&&!!grant;teardown();if(admin)home()
+  const admin=a.host&&!!grant;teardown();if(admin)home('teacher')
  })
  D.addEventListener('cancel',e=>{if(a)e.preventDefault()})
- D.addEventListener('close',()=>{$('Password').value=''})
- click('Launch',home);click('Quick',home)
+ D.addEventListener('close',()=>{$('Password').value='';historyAfterLogin=false;if(!a)beforeRoom=null})
+ click('Launch',()=>home('student'))
  setInterval(()=>{
   if(!a?.r)return
   draw()
@@ -11695,12 +11870,16 @@ let cheerUntil=0,fanAt=0
  const hash=new URLSearchParams(location.hash.slice(1)),code=/^\d{6}$/.test(hash.get('room'))?hash.get('room'):null
  let save
  try{save=JSON.parse(sessionStorage.getItem('hk.live.session'))}catch{}
- if(save&&save.endpoint===(lan?'lan':cloud.url)&&(!code||save.code===code)&&(!code||!save.host)){home();begin(save.host,save)}
- else if(code||location.hash==='#teacher'||location.hash==='#join'){home();if(code||location.hash==='#join'){$('Code').value=code||'';$('Setup').hidden=true;$('Home').classList.add('student');$(code?'Name':'Code').focus()}}
+ if(save&&save.endpoint===(lan?'lan':cloud.url)&&(!code||save.code===code)&&(!code||!save.host)){home(save.host?'teacher':'student');begin(save.host,save)}
+ else if(code||location.hash==='#teacher'||location.hash==='#join'){
+  if(!code&&location.hash==='#teacher')home('teacher')
+  else{home('student');$('Code').value=code||'';$(code?'Name':'Code').focus()}
+ }
 }
 
 
-  </script>
+  
+</script>
 </body>
 <!--
 Three.js r160
