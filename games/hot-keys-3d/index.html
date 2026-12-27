@@ -3,9 +3,9 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>HOT KEYS — True WebGL 3D Studio Arcade</title>
+<title>HOT KEYS 3D • Classroom Edition | KRUCOM GAME STUDIO</title>
   <style>
-    @import url('https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700;800;900&display=swap');
+
 
     :root {
       --bg-center: #f5dfd0;
@@ -2333,26 +2333,176 @@
     }
   </style>
 
-  <!-- Google Font Kanit (loopless modern Thai) for True 3D Extruded Beveled Thai Meshes -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@700;800;900&display=swap" rel="stylesheet" />
+<style>[hidden]{display:none!important}
+:root{--font-sans:"Kanit","Leelawadee UI","Noto Sans Thai",Tahoma,system-ui,sans-serif}
+button,select{touch-action:manipulation}
+input,textarea{user-select:text;-webkit-user-select:text}
+button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #ff6f35;outline-offset:2px}
+button:disabled{opacity:.58;cursor:default}
+.mobileNav,#flatBoard,#paper{display:none}
+.overlay{padding:clamp(9px,2vw,24px);background:rgba(42,28,19,.55)}
+.modal-duo{max-width:990px;gap:14px}
+.modal-duo,.modal-duo .modal-card{max-height:94dvh;min-width:0}
+.start-card{max-width:588px;padding:20px 22px}
+.start-brand-title{font-size:clamp(26px,3.6vw,38px);letter-spacing:-.045em}
+.start-badge-3d{background:#e34b22;color:white;transform:rotate(-6deg);font-size:14px}
+.mode-card-btn{border-radius:12px;min-width:0;padding:10px 12px}
+.mode-card-title{font-size:14px;flex-wrap:wrap;line-height:1.3;gap:4px}
+.mode-card-desc,.start-footer-hint{font-size:12px;line-height:1.55}
+#examMode{grid-column:1/-1;border-left:5px solid #e84a22}
+#examMode.active{border-left-color:#ff6d44}
+#startGameBtn{font-size:17px;letter-spacing:.02em;padding:12px}
+.toolrow,.mini,.mobileNav,.note,.runDetails,#deckWarning,#examTip,#keyPairs,#toolbox{font:600 13px/1.55 var(--font-sans)}
+.toolrow{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin:9px 0}
+.setup{justify-content:space-between}
+.toolrow input,.toolrow select,#lessonLevel,.mini{border:1px solid #88746566;background:#fffaf5;color:#281e18;border-radius:8px;padding:7px 10px;font:inherit;min-width:0}
+#lessonLevel{font:600 14px var(--font-sans);width:100%;padding:8px}
+.toolrow input{max-width:100%}
+#classGroup{width:96px}
+.mini{cursor:pointer;min-height:34px}
+.mini:hover{box-shadow:0 0 0 2px #ed7046}
+.mini.hot{background:#24201d;color:#fff}
+.quick,.endTools{display:grid;grid-template-columns:1fr 1.4fr}
+.endTools .mini:last-child{grid-column:auto/-1}
+.note{margin:2px 0 14px;font-size:12px;opacity:.85}
+#deckWarning,#examTip,#keyPairs{color:#ad3812;font-size:12px;margin:6px 0;overflow-wrap:anywhere}
+#deckWarning:empty,#keyPairs:empty{display:none}
+:is([data-gui-theme=dark],[data-gui-theme=cyber]) :is(#deckWarning,#examTip,#keyPairs){color:#ffbd93}
+.runDetails{background:#9380731a;line-height:1.7;padding:8px;border-radius:8px;margin:9px 0}
+#skillInfo{font-size:12px;font-weight:500}
+.rank-tier-name{font-size:clamp(17px,2vw,23px);line-height:1.45;letter-spacing:-.015em}
+.rank-tier-sub,.rank-kicker,.rank-best-note,.rank-meta{overflow-wrap:anywhere;white-space:normal;line-height:1.5}
+.rank-emblem.grade-d{background:#614941;color:white}
+.heatmap-row{gap:3px;display:flex;justify-content:center}
+.hm-key{flex:0 1 23px;min-width:0;font:700 13px/1.2 var(--font-sans);height:26px}
+.heatmap-legend{flex-wrap:wrap;gap:4px}
+#toolbox{border:1px solid #9f8776;border-radius:20px;background:#fffaf4;color:#281e16;width:min(960px,96vw);max-height:92dvh;padding:clamp(14px,3vw,28px);box-shadow:0 24px 120px #180d0866;overscroll-behavior:contain}
+#toolbox::backdrop{background:#150e0ad1}
+#toolbox h2{font-size:25px;margin:0;line-height:1.55}
+#toolbox small{font:700 11px var(--font-mono);letter-spacing:.1em;color:#ac4024}
+#toolbox h3{margin:14px 0 4px;font-size:17px}
+#toolbox p{font-weight:500;font-size:14px;margin:6px 0 13px}
+.toolHead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #dfcfc0;padding-bottom:10px;margin-bottom:12px}
+#historyBox{overflow:auto;max-height:44dvh;border-radius:10px;border:1px solid #d8c4b5}
+#metrics strong{background:#f5e6d8;padding:7px 12px;border-radius:8px}
+#toolbox table,#paper table{border-collapse:collapse;width:100%;text-align:left}
+#toolbox th,#toolbox td,#paper th,#paper td{padding:9px 8px;vertical-align:top;border-bottom:1px solid #eee0d6}
+#toolbox th{position:sticky;top:0;background:#211c18;color:white;white-space:nowrap}
+#toolbox td{min-width:64px;max-width:170px;overflow-wrap:anywhere}
+#toolbox tbody tr:nth-child(even){background:#f8efe6}
+.liteMode #webglHost,.liteMode .zoom-group,.liteMode #startHint,.liteMode #spaceKeyPill,.liteMode .corner-mute,.liteMode .hud-sep{display:none}
+.liteMode.inPlay #flatBoard{display:grid;position:fixed;z-index:3;inset:clamp(128px,24dvh,210px) 0 0;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:8px max(6px,env(safe-area-inset-left)) max(18px,env(safe-area-inset-bottom));align-content:center;justify-items:center}
+#flatTitle{text-align:center;align-self:center;width:min(98%,880px)}
+#flatWord{line-height:1.55;overflow-wrap:anywhere;font-weight:900;letter-spacing:.01em}
+#flatWord span:first-child{opacity:.45}
+#flatHint{font-weight:700;font-size:16px}
+#flatHint.bad{color:#bb2e13;background:#fff1d9;border-radius:20px}
+#flatTime{height:7px;accent-color:#d34b25;width:min(65%,350px)}
+#flatKeys{width:min(100%,880px);display:grid;gap:5px}
+#flatKeys>div{display:flex;gap:clamp(2px,.5vw,6px);justify-content:center}
+#flatKeys button{flex:1;min-width:0;max-width:10%;height:clamp(38px,8dvh,60px);border-radius:7px;padding:0;border:0;border-bottom:4px solid #110e0d;background:#302e2c;color:#fff;cursor:pointer;font:700 clamp(13px,3.6vw,22px) var(--font-sans);opacity:1}
+#flatKeys button.lit{background:#c54018;color:#fff;border-bottom-color:#77210c;box-shadow:0 0 0 1px #fff6}
+#flatKeys button:active{transform:translateY(2px)}
+@media(max-width:840px){
+ .modal-duo{justify-content:flex-start;align-items:center;max-height:96dvh;overflow:auto}
+ .modal-duo .modal-card{flex-shrink:0;max-height:none;overflow:visible;width:100%!important;max-width:565px;padding:15px}
+ .mobileNav{display:flex;gap:7px;margin-bottom:9px}
+ .mobileNav .mini{flex:1}
+ .quick{display:none}
+ .start-brand-kicker{font-size:9px}
+ .start-header-right{flex-shrink:0}
+ .mode-card-btn{padding:8px}
+ .mode-card-tag{font-size:9px;padding:2px 4px}
+ .mode-card-title{font-size:12px}
+ .mode-card-desc{font-size:11px}
+ .pack-btn,.theme-btn,.pill-btn{min-height:32px}
+ .rank-emblem{width:68px;height:72px;font-size:34px}
+ .lb-list{max-height:250px;overflow:auto}
+ .hud-right,.hud-left,.hud-center{min-width:0}
+ .hud-controls{flex-wrap:wrap;justify-content:flex-end;gap:4px}
+ .next-word-row,.word-meaning-pill{max-width:96vw}
+ .word-meaning-pill{flex-wrap:nowrap;white-space:normal}
+ .liteMode .hud :is(.zone-kicker,.zone-main,.zone-divider,.level-row,.next-pill,.best-line,.boss-hp-wrap){display:none}
+ .liteMode .hud-center{gap:2px}
+ .liteMode .hud-left{gap:1px}
+ .liteMode .hud-controls .icon-btn{height:29px;width:29px}
+ .liteMode .audio-popover,.liteMode .fx-popover{position:fixed;top:94px;right:10px;max-height:68dvh;overflow:auto}
+}
+@media(max-width:520px){.start-best-chip{display:none}.start-brand-title{font-size:26px}.btn-dark,.btn-ghost{white-space:normal}.heatmap-panel{padding:6px}.hud #settingsWrap,.liteMode #fullscreenBtn{display:none}.mode-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.hm-key{font-size:11px}.hm-dots{flex-wrap:wrap}}
+@media(max-height:540px) and (orientation:landscape){
+ .liteMode.inPlay #flatBoard{inset:66px 0 0;padding:4px 8px;gap:3px}
+ #flatWord{font-size:26px!important;line-height:1.3}
+ #flatKeys button{height:clamp(26px,9dvh,46px);font-size:16px}
+ #flatKeys{gap:3px}
+ #flatHint{font-size:12px}
+ #flatTime{display:none}
+ .liteMode .hud{display:flex;justify-content:space-between;align-items:flex-start;padding:4px 9px}
+ .liteMode .hud-center{width:auto}
+ .liteMode .hud :is(.zone-main,.zone-divider,.zone-kicker,.next-pill,.best-line,.level-row,.word-meaning-pill,.golden-tag,.boss-tag,.boss-hp-wrap){display:none}
+ .liteMode .hud-controls{gap:2px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+@media print{
+ html,body{background:white!important;color:black!important;overflow:visible!important;height:auto!important}
+ body>*:not(#paper){display:none!important}
+ #paper{display:block!important;font-size:10pt}
+ #paper tr{break-inside:avoid}#paper th,#paper td{padding:6px;overflow-wrap:anywhere}
+ @page{size:A4 landscape;margin:14mm}
+}
+#marks,#delta{font-size:12px;font-weight:700;line-height:1.7;margin:4px 0}#marks:not(:empty){background:#ffedb3;color:#693901;border-radius:7px;padding:5px}
+#skillInfo,#keyPairs{line-height:1.8}
+.liteMode .hud .audio-popover{max-width:95vw}
+.liteMode .hud .zoom-group,.liteMode #settingsWrap{display:none}
+#flatTitle{min-width:0}
+#flatWord{letter-spacing:normal}
+#flatKeys button{white-space:nowrap}
+#startGameBtn{position:relative}
+@media(max-width:440px){#startCard{padding:12px}.mode-card-title .mode-card-tag{font-size:8px}.start-section-label{letter-spacing:0}.heatmap-row{gap:2px}}
+@media(max-width:360px){.toolrow{gap:4px}.hm-key{font-size:10px}.start-brand-title{font-size:23px}.lb-row{gap:4px;font-size:10px}.start-brand-kicker{letter-spacing:.03em}}
+</style></head>
 
-  <!-- Three.js ES Module Import Map -->
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "../../assets/vendor/three-r160.module.js"
-      }
-    }
-  </script>
-<style data-link-removed-style>a[data-link-removed],a[href*="zPythonSafez"]:not([onclick]){pointer-events:none!important;cursor:default!important;opacity:.6}</style></head>
+
+
+
+
+
+
+
+
+
+
+
+
 <body>
-  <!-- Hidden DOM trigger so browser immediately downloads Kanit Thai unicode-range subset -->
-  <span style="font-family:'Kanit',sans-serif;font-weight:800;position:fixed;opacity:0;pointer-events:none;z-index:-1;" aria-hidden="true">กขคไฟลมม้าทอง</span>
+
+
 
   <!-- True WebGL 3D Viewport -->
   <div id="webglHost"></div>
+<div id="flatBoard">
+ <div id="flatTitle"><div id="flatWord" aria-live="polite"></div><div id="flatHint"></div><progress id="flatTime" max="1" value="1"></progress></div>
+ <div id="flatKeys"></div>
+</div>
+<dialog id="toolbox">
+ <header class="toolHead"><div><small>KRUCOM GAME STUDIO &nbsp; / &nbsp; HOT KEYS 3D</small><h2 id="toolTitle">ผลการฝึก</h2></div><button id="closeTools" class="mini">ปิด ×</button></header>
+ <section id="teacherPage">
+  <p>ผลที่บันทึกในเบราว์เซอร์นี้ ใช้ชื่อเล่นหรือรหัสแทนชื่อจริง เครื่องอื่นส่งไฟล์ผลมาให้ครูนำเข้ารวมได้</p>
+  <div class="toolrow"><input id="search" placeholder="ชื่อเล่น หรือ ห้องเรียน" aria-label="ค้นหาชื่อหรือห้อง"><select id="filter"><option value="">ทุกโหมด</option><option value="exam">สอบ 60 วิ</option><option value="arcade">Arcade</option><option value="blitz">Blitz</option><option value="zen">Zen</option><option value="sudden">Sudden Death</option></select><select id="fLang"><option value="">ทุกภาษา</option><option value="th">ไทย</option><option value="en">อังกฤษ</option></select></div>
+  <div id="metrics" class="toolrow"></div>
+  <div id="historyBox"><table><thead><tr><th>ผู้เล่น / ห้อง</th><th>วัน เวลา</th><th>โหมด · ชุดคำ</th><th>คำ</th><th>WPM</th><th>แม่นยำ</th><th>ทักษะ</th><th>พลาด</th></tr></thead><tbody id="logRows"></tbody></table></div>
+  <p id="logStatus" role="status"></p>
+  <div class="toolrow"><button class="mini hot" id="csv">ส่งออก CSV</button><button class="mini" id="printAll">พิมพ์ / PDF</button><button class="mini" id="backup">ส่งออกผล JSON</button><button class="mini" id="restore">รวมไฟล์ผล</button><input hidden id="importScores" type="file" multiple accept=".json"></div>
+  <p>ส่งออกเฉพาะรายการที่กรองไว้ • ผลนำเข้าใช้ดูรายงานเท่านั้น ไม่รวมในอันดับแข่งขัน • ข้อมูลในเครื่องนี้ผู้ใช้เครื่องเดียวกันเปิดดูได้</p>
+ </section>
+ <section id="guidePage">
+  <p>เกมทำงานแบบออฟไลน์ ระบบเลือก 2D อัตโนมัติเมื่อใช้จอแนวตั้งแคบ จอเตี้ย หรือเปิด WebGL ไม่ได้</p><h3>01 &nbsp; เริ่มฝึก</h3><p>เลือกภาษาให้ตรงกับแป้นของเครื่อง เลือก Zen และบทเรียนที่ 1 เพื่อเริ่มจากแป้นเหย้า วางนิ้วชี้ซ้ายที่ F ขวาที่ J มองตัวที่เน้นแล้วกดทีละปุ่ม เริ่มจับเวลาเมื่อกดอักขระแรก</p>
+  <h3>02 &nbsp; เล่นให้คล่อง</h3><p>Arcade เสียเกราะเมื่อหมดเวลา บอสทุกคำที่ 10 ในชุดรวม คำยาว และชุดตามหมวด ผ่านบอสจะได้เกราะคืน 1 ช่อง ส่วน Sudden Death ผิดหรือหมดเวลาแล้วจบเกมทันที กด Esc หรือปุ่มพักเพื่อจบและบันทึก</p>
+  <h3>03 &nbsp; วัดทักษะให้เทียบกันได้</h3><p>ใช้โหมดสอบ 60 วินาที เลือกภาษาและเป้า WPM เดียวกันทุกเครื่อง ให้ใช้แป้นพิมพ์จริง ระบบกำหนดลำดับคำเหมือนกัน ไม่ใช้โบนัส เริ่มใหม่หากพักหรือสลับหน้าต่าง ต้องพิมพ์ถูกอย่างน้อย 15 ตัวและจบ 2 คำ</p>
+  <p>คะแนน 100 มาจากความแม่นยำ 40 ความเร็วเทียบเป้า 30 อัตราจบคำ 20 และความสม่ำเสมอรายช่วง 10 วินาทีอีก 10 คะแนน 1 WPM คิดจาก 5 อักขระที่พิมพ์ถูกต่อนาที สระและวรรณยุกต์นับตามการกดจริง ระบบให้ S+ ที่ 95 คะแนน S ที่ 90 A ที่ 80 B ที่ 70 C ที่ 60 และ D เมื่อต่ำกว่า 60</p>
+  <h3>04 &nbsp; ทบทวน</h3><p>ฝึกครบ 5 คำที่ความแม่นยำ 85% ขึ้นไปเพื่อไปบทถัดไป ดูปุ่มที่ควรกด → ปุ่มที่กดจริง แล้วเลือกฝึกคำที่พลาด หรือเลือกฝึกคำใหม่ที่มีปุ่มเหล่านั้น เมื่อบันทึกแล้ว ดูประวัติจากเมนูผลการฝึก หากใช้หลายเครื่องให้ส่งออก JSON แล้วนำเข้าในเครื่องครู</p>
+ </section>
+</dialog><div id="paper"></div>
+
 
   <!-- Projected 2D Comic Popups Layer -->
   <div id="fxLayer"></div>
@@ -2557,7 +2707,7 @@
       <div class="modal-card start-card" id="startCard">
         <div class="start-header">
           <div>
-            <div class="start-brand-kicker">WEBGL 3D TYPING ARCADE</div>
+<div class="start-brand-kicker">KRUCOM GAME STUDIO &nbsp; / &nbsp; CLASSROOM</div>
             <h1 class="start-brand-title">HOT KEYS <span class="start-badge-3d">3D</span></h1>
           </div>
           <div class="start-header-right">
@@ -2568,11 +2718,12 @@
           </div>
         </div>
 
+<div class="mobileNav"><button id="mobileGuide" class="mini">วิธีเล่น</button><button id="mobileTeacher" class="mini">ผลการฝึก / ครู ↗</button></div>
         <p class="start-section-label">เลือกโหมดเกม (GAME MODE)</p>
         <div class="mode-grid" id="startModeGrid">
           <button class="mode-card-btn active" type="button" data-mode="arcade">
             <div class="mode-card-title"><span>ARCADE</span><span class="mode-card-tag">3 SHIELDS</span></div>
-            <div class="mode-card-desc">ไต่ด่าน 5 โซน + Boss คำยาวทุกคำที่ 10</div>
+<div class="mode-card-desc">5 โซน · บอสทุก 10 คำในชุดหลัก</div>
           </button>
           <button class="mode-card-btn" type="button" data-mode="blitz">
             <div class="mode-card-title"><span>60s BLITZ</span><span class="mode-card-tag">TIME ATTACK</span></div>
@@ -2586,6 +2737,7 @@
             <div class="mode-card-title"><span>ZEN</span><span class="mode-card-tag">NO LIMIT</span></div>
             <div class="mode-card-desc">โหมดฝึกพิมพ์สบาย ๆ ไม่จับเวลา ไม่เสียเกราะ</div>
           </button>
+<button type="button" class="mode-card-btn" data-mode="exam" id="examMode"><div class="mode-card-title"><span>สอบวัดทักษะ • 60 วินาที</span><span class="mode-card-tag">100 PTS</span></div><div class="mode-card-desc">ชุดคำมาตรฐาน · ใช้แป้นจริง · ไม่มีโบนัส</div></button>
         </div>
 
         <div class="start-row">
@@ -2618,6 +2770,7 @@
           </div>
         </div>
 
+<div id="deckBlock">
         <p class="start-section-label">หมวดคำศัพท์ & ระบบสุ่ม (WORD DECK · <span id="packCountHint">180 คำ</span>)</p>
         <div class="pack-pills" id="startPackPills">
           <button class="pack-btn active" type="button" data-pack="all">สุ่มทั้งหมด (ALL)</button>
@@ -2628,14 +2781,22 @@
           <button class="pack-btn" type="button" data-pack="tech">ไอที & โค้ด</button>
           <button class="pack-btn" type="button" data-pack="nature">ธรรมชาติ & อาหาร</button>
           <button class="pack-btn" type="button" data-pack="custom">กำหนดคำเอง</button>
+<button class="pack-btn" data-pack="lesson">บทเรียน 1–6</button><button class="pack-btn" id="revPack" data-pack="review" hidden>ทบทวนคำพลาด</button>
         </div>
 
         <div class="custom-words-wrap" id="customWordsWrap">
           <textarea class="custom-words-input" id="customWordsInput" placeholder="พิมพ์คำศัพท์ที่ต้องการสุ่ม คั่นด้วยเว้นวรรคหรือขึ้นบรรทัดใหม่ เช่น: CAT DOG APPLE หรือ แมว หมา ภูเขา"></textarea>
         </div>
+<div class="toolrow" id="wordTools" hidden><button id="loadWords" class="mini">นำเข้า TXT / CSV</button><input id="wordFile" type="file" accept=".txt,.csv" hidden><small>คั่นคำด้วยช่องว่างหรือจุลภาค</small></div>
+<select hidden id="lessonLevel" aria-label="เลือกบทเรียน"><option value="0">01 · แป้นเหย้า</option><option value="1">02 · แถวบน</option><option value="2">03 · แถวล่าง</option><option value="3">04 · คำพื้นฐาน</option><option value="4">05 · คำท้าทาย</option><option value="5">06 · คำยาว</option></select>
+<div id="deckWarning" role="alert"></div></div>
+<div class="toolrow setup"><label>ห้องเรียน <input id="classGroup" maxlength="24" placeholder="เช่น ป.3/1"></label>
+<label id="targetBox" hidden>เป้าหมาย <select id="goal"><option>5</option><option>10</option><option>15</option><option selected>20</option><option>25</option><option>30</option><option>35</option><option>40</option><option>50</option><option>60</option></select> WPM</label>
+<label>ภาพ <select id="quality"><option value="auto">อัตโนมัติ</option><option value="high">3D ละเอียด</option><option value="eco">3D ประหยัด</option><option value="flat">2D เบาเครื่อง</option></select></label></div>
+<div id="examTip" hidden>ใช้แป้นจริง พิมพ์อย่างน้อย 15 ตัวถูกและจบ 2 คำ • พักระหว่างสอบจะไม่ตัดเกรด</div>
 
         <button class="btn-dark" id="startGameBtn" type="button">เริ่มเกม (START · ENTER)</button>
-        <p class="start-footer-hint">สุ่มคำศัพท์แบบไม่ซ้ำ (Fisher-Yates Shuffle) · กด Esc ระหว่างเล่นเพื่อพักเกม / จบและบันทึกคะแนน</p>
+<p class="start-footer-hint">Esc พักหรือจบเกม · เริ่มนับเวลาที่ตัวอักษรแรก</p>
         <p class="start-footer-hint" style="margin-top:4px;font-weight:800;letter-spacing:0.04em;opacity:0.85;">Developed by Apirat Saowapakrattanachat</p>
       </div>
 
@@ -2648,6 +2809,7 @@
           </div>
           <button class="lb-clear-btn" id="startLbClearBtn" type="button">ล้างสถิติ</button>
         </div>
+<div class="toolrow quick"><button id="guideBtn" class="mini">วิธีเล่น</button><button id="teacherBtn" class="mini hot">ผลการฝึก / ครู ↗</button></div><p id="storageInfo" class="note">คะแนนในเครื่องนี้ • แยกตามภาษาและชุดคำ</p><span id="statusBar" style="display:block;font-size:11px;opacity:.85" role="status">กำลังเตรียมเกม… หากค้างให้เปิดไฟล์ที่ดาวน์โหลดด้วย Chrome หรือ Edge</span>
         <div class="missed-panel-title" style="display:flex;justify-content:space-between;margin-bottom:8px;">
           <span>อันดับคะแนนสูงสุด (TOP SCORES)</span>
           <span id="startLbCount">0 รายการ</span>
@@ -2669,20 +2831,24 @@
           </div>
         </div>
         <div class="stats-grid">
-          <div class="stat-box"><span>Score</span><strong id="resScore">00000</strong></div>
+          <div class="stat-box"><span>เกม</span><strong id="resScore">00000</strong></div>
           <div class="stat-box"><span>Speed (WPM)</span><strong id="resWpm">0</strong></div>
           <div class="stat-box"><span>Accuracy</span><strong id="resAcc">100%</strong></div>
           <div class="stat-box"><span>Peak Combo</span><strong id="resMult">x1</strong></div>
         </div>
+<div class="runDetails"><div id="runDetail"></div><div id="skillInfo"></div></div>
+<div id="marks"></div><div id="delta"></div>
         <div class="save-score-panel" id="saveScorePanel">
           <div class="missed-panel-title" style="margin-bottom:6px;">บันทึกชื่อและคะแนนของคุณ (SAVE SCORE)</div>
           <div class="save-score-row" id="saveScoreRow">
-            <input class="player-name-input" id="playerNameInput" type="text" maxlength="24" autocomplete="off" placeholder="ใส่ชื่อผู้เล่น (เช่น น้องภูมิ / Alex)" />
+            <input class="player-name-input" id="playerNameInput" type="text" maxlength="24" autocomplete="off" placeholder="ชื่อเล่น / รหัสผู้เล่น" />
             <button class="save-score-btn" id="saveScoreBtn" type="button">บันทึก (SAVE)</button>
           </div>
           <div class="save-score-err" id="saveScoreErr">กรุณาใส่ชื่อผู้เล่นก่อนบันทึกคะแนน</div>
           <div class="save-score-done" id="saveScoreDone"></div>
         </div>
+<button id="smartReview" class="mini" hidden>ฝึกคำใหม่จากปุ่มที่พลาด</button> <button id="nextLesson" class="mini hot" hidden>ไปบทถัดไป →</button>
+<div class="toolrow endTools"><button class="mini" id="practiceAgain" hidden>ฝึกคำที่พลาด</button><button class="mini" id="printOne">พิมพ์ผล / PDF</button></div>
         <button class="btn-dark" id="restartBtn" type="button">เล่นใหม่ทันที (Enter)</button>
         <button class="btn-ghost" id="overMenuBtn" type="button">กลับเมนูหลัก / เปลี่ยนโหมด</button>
       </div>
@@ -2710,6 +2876,7 @@
         <div class="missed-panel" style="margin-bottom:0;">
           <div class="missed-panel-title">คำ / ปุ่มที่พิมพ์ผิดบ่อย (Top Missed)</div>
           <div class="missed-chips" id="missedChips"></div>
+<div id="keyPairs"></div>
         </div>
       </div>
     </div>
@@ -2717,7 +2884,7 @@
     <div class="modal-card" id="pauseCard" style="display:none;">
       <span class="modal-kicker">PAUSED</span>
       <h2 class="modal-title">พักเกมชั่วคราว</h2>
-      <p class="modal-desc">กดเล่นต่อ กดจบเกมเพื่อใส่ชื่อบันทึกคะแนน หรือกลับเมนูหลัก</p>
+<p class="modal-desc" id="pauseNote"></p>
       <button class="btn-dark" id="resumeBtn" type="button">เล่นต่อ (RESUME)</button>
       <button class="btn-ghost" id="finishAndSaveBtn" type="button">จบเกม &amp; บันทึกคะแนน (FINISH &amp; SAVE)</button>
       <button class="btn-ghost" id="pauseMenuBtn" type="button">กลับเมนูหลัก / เปลี่ยนโหมด</button>
@@ -2725,19 +2892,7 @@
   </div>
 
   <script type="module">
-    async function loadThreeResilient() {
-      const sources = [
-        '../../assets/vendor/three-r160.module.js',
-        'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js',
-        'https://unpkg.com/three@0.160.0/build/three.module.js'
-      ];
-      let lastErr;
-      for (const src of sources) {
-        try { return await import(src); } catch (err) { lastErr = err; }
-      }
-      throw lastErr || new Error('Unable to load Three.js');
-    }
-    const THREE = await loadThreeResilient();
+import * as THREE from '../../assets/vendor/three-r160.module.js';
 
     // ============================================================
     // 100% INLINE PROCEDURAL 3D VECTOR FONT (A-Z)
@@ -3280,7 +3435,7 @@
         if (!this.ctx) {
           const AC = window.AudioContext || window.webkitAudioContext;
           if (!AC) return;
-          this.ctx = new AC();
+try{this.ctx=new AC()}catch{return}
 
           // Master Dynamics Compressor keeps BGM + fast 100+ WPM SFX punchy and clip-free
           this.master = this.ctx.createDynamicsCompressor();
@@ -4442,50 +4597,55 @@
 
     // --- Best-effort Per-Mode Personal Best ---
     const MODE_LABELS = {
+      exam: 'EXAM 60s',
       arcade: 'ARCADE',
       blitz: '60s BLITZ',
       sudden: 'SUDDEN 2X',
       zen: 'ZEN'
     };
 
-    const bestByMode = {
-      arcade: { score: 0, wpm: 0 },
-      blitz: { score: 0, wpm: 0 },
-      sudden: { score: 0, wpm: 0 },
-      zen: { score: 0, wpm: 0 }
-    };
-    try {
-      const rawV2 = localStorage.getItem('hk3d_bests_v2');
-      if (rawV2) {
-        const parsed = JSON.parse(rawV2);
-        Object.keys(bestByMode).forEach((k) => {
-          if (parsed && parsed[k]) {
-            bestByMode[k].score = Number(parsed[k].score || 0);
-            bestByMode[k].wpm = Number(parsed[k].wpm || 0);
-          }
-        });
-      } else {
-        // Migrate legacy v1 best into Arcade cleanly
-        bestByMode.arcade.score = Number(localStorage.getItem('hk3d_best_score') || 0);
-        bestByMode.arcade.wpm = Number(localStorage.getItem('hk3d_best_wpm') || 0);
-      }
-    } catch (_) {}
-
-    function getModeBest(mode = state.gameType) {
-      return bestByMode[mode] || bestByMode.arcade;
+    const bestLanes={};
+    function getModeBest(){return bestLanes[lane()]||{score:0,wpm:0}}
+    function saveBests(score,wpm){
+      const rec=getModeBest();bestLanes[lane()]={score:Math.max(score,rec.score),wpm:Math.max(wpm,rec.wpm)}
     }
 
-    function saveBests(score, wpm) {
-      const rec = getModeBest();
-      if (score > rec.score) rec.score = score;
-      if (wpm > rec.wpm) rec.wpm = wpm;
-      try {
-        localStorage.setItem('hk3d_bests_v2', JSON.stringify(bestByMode));
-      } catch (_) {}
-      const label = MODE_LABELS[state.gameType] || 'ARCADE';
-      bestLine.textContent = `BEST (${label}): ${String(rec.score).padStart(5, '0')} · ${rec.wpm} WPM`;
-      startBestChip.innerHTML = `BEST · ${label}<br/>${String(rec.score).padStart(5, '0')} · ${rec.wpm} WPM`;
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     // --- Player Scoreboard / Leaderboard (in-memory + best-effort localStorage, starts empty) ---
     let leaderboard = [];
@@ -4494,25 +4654,42 @@
     let lastSavedEntryId = null;
 
     try {
-      const rawLb = localStorage.getItem('hk3d_leaderboard_v1');
+      const rawLb = localStorage.getItem('hk3d_classroom_v3');
       if (rawLb) {
         const parsed = JSON.parse(rawLb);
-        if (Array.isArray(parsed)) leaderboard = parsed;
+if(Array.isArray(parsed))leaderboard=parsed.filter(e=>e&&typeof e.name==='string'&&typeof e.lane==='string'&&Number.isFinite(e.score));
       }
-      lastPlayerName = localStorage.getItem('hk3d_last_player') || '';
+
     } catch (_) {}
 
-    function persistLeaderboard() {
-      try {
-        localStorage.setItem('hk3d_leaderboard_v1', JSON.stringify(leaderboard));
-      } catch (_) {}
-    }
 
-    function getModeLeaderboard(mode) {
-      return leaderboard
-        .filter((item) => item && item.mode === mode)
-        .sort((a, b) => (b.score - a.score) || (b.wpm - a.wpm) || (b.ts - a.ts));
-    }
+function persistLeaderboard(){
+ try{localStorage.setItem('hk3d_classroom_v3',JSON.stringify(leaderboard));return true}catch{return false}
+}
+function refreshBests(){
+ for(const k of Object.keys(bestLanes))delete bestLanes[k];
+ for(const r of leaderboard){
+   if(r.mode==='exam'&&r.skill==null)continue;
+   let b=bestLanes[r.lane]??={score:0,wpm:0};
+   b.score=Math.max(b.score,r.score);b.wpm=Math.max(b.wpm,r.wpm);
+ }
+}
+function getModeLeaderboard(mode){
+ return leaderboard.filter(r=>r.lane===lane()&&r.mode===mode&&(!tested()||r.skill!=null))
+ .sort((a,b)=>(tested()?b.skill-a.skill:b.score-a.score)||b.wpm-a.wpm||b.acc-a.acc||b.ts-a.ts);
+}
+refreshBests();
+
+
+
+
+
+
+
+
+
+
+
 
     function renderLeaderboardInto(listEl, mode, highlightId = null, maxRows = 10) {
       if (!listEl) return;
@@ -4547,7 +4724,7 @@
 
         const sc = document.createElement('span');
         sc.className = 'lb-score';
-        sc.textContent = String(entry.score).padStart(5, '0');
+sc.textContent=tested()?entry.skill+'/100':String(entry.score).padStart(5,'0');
 
         row.appendChild(pos);
         row.appendChild(nameWrap);
@@ -4565,12 +4742,12 @@
       const countEl = document.getElementById('startLbCount');
       const listEl = document.getElementById('startLbList');
       const clearBtn = document.getElementById('startLbClearBtn');
-      if (tagEl) tagEl.textContent = modeLabel;
+if(tagEl)tagEl.textContent=modeLabel+' · '+labels[state.lang]+' · '+packName()
       if (countEl) countEl.textContent = `${rows.length} รายการ`;
       if (clearBtn) {
         clearBtn.style.display = rows.length > 0 ? 'inline-block' : 'none';
         clearBtn.classList.remove('confirming');
-        clearBtn.textContent = 'ล้างสถิติ';
+clearBtn.textContent='ล้างชุดนี้';
       }
       renderLeaderboardInto(listEl, mode, lastSavedEntryId, 10);
     }
@@ -4612,6 +4789,107 @@
       hitStop: 0,
       shake: 0
     };
+const el=id=>document.getElementById(id);
+const timed=()=>['blitz','exam'].includes(state.gameType);
+const tested=()=>state.gameType==='exam';
+const cards={arcade:'Arcade',zen:'Zen',blitz:'Blitz',sudden:'Sudden Death',exam:'สอบ 60 วิ'};
+const packs={all:'รวม',short:'คำสั้น',long:'คำยาว',tech:'เทคโนโลยี',animals:'สัตว์',science:'วิทยาศาสตร์',nature:'ธรรมชาติ',custom:'คำของฉัน',lesson:'บทเรียน',review:'ทบทวน',standard:'มาตรฐาน'};
+const labels={en:'EN',th:'ไทย'};
+const lessons={
+ en:['ASDF JKL SAD FAD LAD ASK FALL SALAD','QWER TYUI OP TOP ROW TYPE WRITE TREE','ZXCV BNM VAN CAB ZOO BOX MIX','CAT DOG FOX BUTTERFLY ELEPHANT KITTEN','MOUSE CODE DATA FILE INPUT OUTPUT SCREEN ROBOT','GRAVITY SCIENCE KEYBOARD COMPUTER LANGUAGE EDUCATION'],
+ th:['ฟหกด เาสวง กาง กอด หาด สาว ดอก','ไพะร นยบล ใบ ยาย ลาย เรียน','ผปแอ ทมใฝ แม่ ผม ปาก ฝน','น้ำ กุ้ง ผึ้ง ต้นไม้ กล้วย ท้องฟ้า','โคม ธง ศาลา ฤดู โลก ผู้หญิง','แป้นพิมพ์ เทคโนโลยี คอมพิวเตอร์ วิทยาศาสตร์ โรงเรียน']
+};
+const exams={en:'CAT SUN DOG BOX HAT RED BAT LEG PEN SKY MAP CAR ANT FOX BED CUP BUS SEA EGG KEY',th:'ตา ยา ฟ้า กบ ปลา ลม นา หู แมว ดิน ใบ ไฟ งู ไก่ นก ขา ดาว แกะ มือ น้ำ'};
+let reviewWords=[],lastResult=null;
+function packID(){
+ if(tested())return 'standard';
+ if(['custom','review'].includes(state.wordPack))return state.wordPack+'-'+signature(specialPool());return state.wordPack==='lesson'?'lesson'+el('lessonLevel').value:state.wordPack;
+}
+function targetWpm(){return Number(el('goal').value)||20}
+function lane(){return [state.gameType,state.lang,packID(),tested()?targetWpm():0].join('/')}
+function invalidDeck(){
+ if(tested()||state.wordPack!=='custom')return '';
+ const raw=customWordsInput.value.trim();
+ if(!raw)return 'กรุณาใส่อย่างน้อย 1 คำ';
+ const list=raw.split(/[\s,;|]+/u).filter(Boolean);
+ if(!list.length||list.length>500)return 'ใส่คำศัพท์ 1–500 คำต่อชุด';
+ const layout=state.lang==='th'?KB_TH:KB_EN;
+ const valid=new Set(layout.flatMap(r=>r.keys.flatMap(k=>[k.key,k.shift])).filter(Boolean));
+ for(const word of list){
+   if(word.length>24)return 'คำยาวเกิน 24 ตัวอักษร • '+word.slice(0,24)+'…';
+   if(state.lang==='en'?!/^[A-Za-z]+$/.test(word):(!/^[ก-ฮเ-ไ][ก-๎]*$/u.test(word)||[...word].some(k=>!valid.has(k))))
+     return 'ตรวจภาษาและอักขระในคำ “'+word+'” แล้วลองอีกครั้ง';
+ }
+ return '';
+}
+function specialPool(){
+ if(tested())return exams[state.lang].split(' ');
+ if(state.wordPack==='lesson')return lessons[state.lang][Number(el('lessonLevel').value)].split(' ');
+ if(state.wordPack==='review')return reviewWords.slice();
+ if(state.wordPack==='custom')return invalidDeck()?[]:Array.from(new Set(customWordsInput.value.trim().split(/[\s,;|]+/u).filter(Boolean).map(w=>state.lang==='en'?w.toUpperCase():w)));
+ return null;
+}
+function elapsed(now=performance.now()){
+ if(state.finalMs!=null)return state.finalMs;
+ if(state.startTime==null)return 0;
+ return Math.max(0,(state.mode==='paused'?state.pauseStartedAt:now)-state.startTime-state.pausedTime);
+}
+function syncClock(now=performance.now()){
+ if(state.mode!=='playing')return true;
+ const ms=elapsed(now);
+ if(timed()){
+  state.blitzRemaining=Math.max(0,60-ms/1000);
+  const sec=Math.ceil(state.blitzRemaining);
+  gravityNum.textContent=String(sec).padStart(2,'0');
+  gravityNum.classList.toggle('blitz-urgent',sec<=10);
+  if(ms>=60000){triggerGameOver('BLITZ');return false}
+ }else if(state.gameType!=='zen'){
+  state.wordTimer=(ms-state.wordBegan)/1000;
+  if(state.activeWord && state.wordTimer>=state.wordTimeLimit){
+   state.timeoutCount++;state.shields=Math.max(0,state.shields-1);state.streak=0;state.multiplier=1;
+   state.toReview.add(state.activeWord.word);state.shake=.32;sound.playGravityHit();
+   if(!state.shields){triggerGameOver(state.gameType==='sudden'?'SUDDEN':'GRAVITY')}
+   else {spawnWord(true);updateHud()}
+   return false;
+  }
+ }
+ return true;
+}
+function skillResult(reason){
+ const duration=elapsed()/1000;
+ const accuracy=state.correctKeys/Math.max(1,state.totalKeys);
+ const rate=state.correctKeys*12/Math.max(3,duration);
+ const complete=state.wordsCleared/Math.max(1,state.wordsCleared+state.timeoutCount+((state.activeWord?.unitIdx>0||state.activeWord?.hasMiss)&&state.shields>0?1:0));
+ const chunks=state.bins,avg=chunks.reduce((a,b)=>a+b,0)/6;
+ const steady=avg?Math.max(0,1-Math.sqrt(chunks.reduce((a,b)=>a+(b-avg)**2,0)/6)/avg):0;
+ const parts=[accuracy*40,Math.min(1,rate/state.goal)*30,complete*20,steady*10];
+ const enough=state.correctKeys>=15&&state.wordsCleared>=2;
+ const graded=tested()&&reason==='BLITZ'&&enough&&!state.interrupted;
+ const skill=graded?Math.min(100,Math.round(parts.reduce((x,y)=>x+y,0))):null;
+ const label=!graded?'–':skill>=95?'S+':skill>=90?'S':skill>=80?'A':skill>=70?'B':skill>=60?'C':'D';
+ const title=graded?'ทักษะ '+skill+' / 100':!enough?'ข้อมูลยังไม่พอ':tested()?'สอบไม่ครบเงื่อนไข':'สรุปการฝึก';
+ const sub=graded?'เป้าหมาย '+state.goal+' WPM':!enough?'พิมพ์ถูกอย่างน้อย 15 ตัวและจบ 2 คำ':tested()?'สอบให้ครบ 60 วินาทีโดยไม่พัก':'รอบฝึกไม่ตัดเกรด';
+ return {label,cls:'grade-'+(label==='S+'?'sp':label==='–'?'b':label.toLowerCase()),title,sub,skill,parts,complete,steady}
+}
+function makeSession(){
+ Object.assign(state,{startTime:null,finalMs:null,wordBegan:0,timeoutCount:0,goal:targetWpm(),interrupted:false,toReview:new Set(),bins:[0,0,0,0,0,0],inputKind:'',mistakes:new Map(),runLane:lane()});
+}
+function renderResults(grade){
+ el('runDetail').textContent='สำเร็จ '+state.wordsCleared+' คำ  ·  หมดเวลา '+state.timeoutCount+' คำ  ·  ถูก '+state.correctKeys+'/'+state.totalKeys+' ครั้ง  ·  '+(elapsed()/1000).toFixed(1)+' วินาที';
+ el('skillInfo').textContent=grade.skill==null?grade.sub:'แม่นยำ '+grade.parts[0].toFixed(1)+'/40  ·  ความเร็ว '+grade.parts[1].toFixed(1)+'/30  ·  จบคำ '+grade.parts[2].toFixed(1)+'/20  ·  สม่ำเสมอ '+grade.parts[3].toFixed(1)+'/10';
+ el('practiceAgain').hidden=!state.toReview.size;
+ el('keyPairs').textContent=Array.from(state.mistakes).sort((a,b)=>b[1]-a[1]).slice(0,4).map(([k,n])=>k+' ×'+n).join('  •  ');
+el('marks').textContent=marks();el('delta').textContent='';
+ el('nextLesson').hidden=tested()||state.wordPack!=='lesson'||Number(el('lessonLevel').value)>=5||state.wordsCleared<5||computeAcc()<85;
+ el('smartReview').hidden=!focusedWords().length;el('printOne').hidden=false;
+}
+function dotKey(ch){return /[\u0e31\u0e34-\u0e3a\u0e47-\u0e4e]/.test(ch)?'◌'+ch:ch.toUpperCase()}
+function rowsForMap(){
+ const rows=(state.lang==='en'?KB_EN:KB_TH).map(r=>r.keys.filter(k=>k.key&&k.key.trim()&&(state.lang==='th'||/[a-z]/i.test(k.key))).map(k=>k.key)).filter(r=>r.length);
+ if(state.lang==='th')rows.push(...KB_TH.map(r=>r.keys.filter(k=>k.shift&&/[ก-๎]/u.test(k.shift)).map(k=>k.shift)).filter(r=>r.length));
+ return rows;
+}
+
 
     // --- Visual & Keyboard FX User Preferences (persisted best-effort) ---
     const fxPrefs = {
@@ -4650,7 +4928,12 @@
     const baseCamPos = new THREE.Vector3(0, 5.6, 12.6);
     const baseCamLook = new THREE.Vector3(0, 0.55, 1.35);
 
-    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
+let hasGL=true;
+let renderer;
+try{ renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:'default'}) }
+catch{hasGL=false;renderer={shadowMap:{},domElement:document.createElement('canvas'),setSize(){},setPixelRatio(){},render(){}}}
+let flat=false,eco=false;
+
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(window.innerWidth, window.innerHeight);
     renderer.shadowMap.enabled = true;
@@ -4660,6 +4943,7 @@
     renderer.localClippingEnabled = true;
     webglHost.appendChild(renderer.domElement);
 
+let renderBudget=3;
     // Dynamic 3D Camera Parallax (follows mouse hover & pressed keycap X-position!)
     const camParallax = {
       mouseX: 0,
@@ -4693,15 +4977,18 @@
 
     // Responsive 3D Camera so ALL EN & TH keyboard keys fit cleanly on any screen!
     function updateCameraForViewport() {
+updateQuality();
       const aspect = window.innerWidth / Math.max(1, window.innerHeight);
       camera.aspect = aspect;
-      const neededScale = aspect < 1.65 ? Math.min(2.0, 1.65 / Math.max(0.65, aspect)) : 1.0;
+const neededScale=Math.max(1,1.78/Math.max(.1,aspect));
       baseCamPos.set(0, 5.8 + (neededScale - 1) * 3.8, 13.4 * neededScale);
       baseCamLook.set(0, 0.55, 1.35);
       camera.position.copy(baseCamPos);
       camera.lookAt(baseCamLook);
       camera.updateProjectionMatrix();
       renderer.setSize(window.innerWidth, window.innerHeight);
+renderBudget=3;
+if(flat)requestAnimationFrame(resizePanel);
     }
 
     // 3-Point Studio Softbox Lighting
@@ -4853,6 +5140,7 @@
     };
 
     function spawnKbRipple(x, z, isWordClear = false) {
+if(flat||eco)return;
       if (!fxPrefs.ripple) return;
       if (kbRipples.length > 8) kbRipples.shift();
       kbRippleHue = (kbRippleHue + (isWordClear ? 0.27 : 0.13)) % 1;
@@ -4869,6 +5157,7 @@
     }
 
     function spawnKbSmoke(x, y, z) {
+if(flat||eco)return;
       if (!fxPrefs.heat) return;
       if (kbSmoke3D.length > 42) return;
       const mat = new THREE.MeshBasicMaterial({
@@ -4892,6 +5181,7 @@
     }
 
     function triggerKbTilt(kx, kz, heavy = false) {
+if(flat||eco)return;
       if (!fxPrefs.tilt) return;
       const mul = heavy ? 1.65 : 1.0;
       kbTilt.vz += THREE.MathUtils.clamp(-kx * 0.042 * mul, -0.26, 0.26);
@@ -4900,6 +5190,7 @@
     }
 
     function spawnKbFlame(x, y, z, isOverdrive = false, isKeySpark = false) {
+if(flat||eco)return;
       if (!fxPrefs.fire) return;
       if (kbFlames3D.length > 75) return;
       const palette = isOverdrive
@@ -5204,6 +5495,7 @@
     function setShiftState(active) {
       if (shiftHeld === active) return;
       shiftHeld = active;
+if(flat)drawFlat();
       allKeys.forEach((k) => {
         if (k.labelMat && k.shiftTex && k.normalTex) {
           k.labelMat.map = shiftHeld ? k.shiftTex : k.normalTex;
@@ -5217,6 +5509,8 @@
     }
 
     function build3DKeyboard() {
+allKeys.forEach(k=>{k.mat?.dispose();k.labelMat?.dispose();k.normalTex?.dispose();if(k.shiftTex!==k.normalTex)k.shiftTex?.dispose()});
+kbDynamicGroup.traverse(o=>{if(o.geometry && !Array.from(keycapGeoCache.values()).includes(o.geometry))o.geometry.dispose()});
       while (kbDynamicGroup.children.length > 0) kbDynamicGroup.remove(kbDynamicGroup.children[0]);
       keyMeshesByChar.clear();
       keyMeshesByCode.clear();
@@ -5350,6 +5644,7 @@
     const raycaster = new THREE.Raycaster();
     const pointer = new THREE.Vector2();
     renderer.domElement.addEventListener('pointerdown', (e) => {
+if(flat||tested()||state.mode==='menu'||state.mode==='paused'||state.mode==='gameover')return;
       const rect = renderer.domElement.getBoundingClientRect();
       pointer.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
       pointer.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
@@ -5361,12 +5656,12 @@
           setShiftState(!shiftHeld);
           return;
         }
-        const expected = getExpectedChar();
-        if (shift && (shiftHeld || expected === shift)) {
-          handleInput(shift, code);
+
+        if (shift && shiftHeld) {
+          handleInput(shift, code,'screen');
           if (shiftHeld) setShiftState(false);
         } else if (key && key.trim() !== '') {
-          handleInput(key, code);
+          handleInput(key, code,'screen');
         }
       }
     });
@@ -5458,11 +5753,16 @@
     const rings3D = [];
     const enGeoCache = new Map();
     const thaiGeoCache = new Map();
+function trimThaiCache(){
+  if(thaiGeoCache.size<320)return;
+  const id=thaiGeoCache.keys().next().value, g=thaiGeoCache.get(id);
+  if(g?.geos)g.geos.forEach(x=>x?.dispose());else g?.dispose();thaiGeoCache.delete(id);
+}
     let thaiFont = null;
 
-    // Preload Google Font Kanit (loopless Thai) and trace TRUE 3D Beveled THREE.ExtrudeGeometry directly from Kanit!
+
     function refreshThaiKanitVisuals() {
-      thaiGeoCache.clear();
+for(const g of thaiGeoCache.values()){if(g.geos)g.geos.forEach(x=>x?.dispose());else g.dispose()}thaiGeoCache.clear();
       if (state.lang === 'th') {
         build3DKeyboard();
         rebuildActiveWordVisuals();
@@ -5774,7 +6074,7 @@
         });
 
         const result = { geos: rawGeos, width };
-        thaiGeoCache.set(cacheKey, result);
+trimThaiCache();        thaiGeoCache.set(cacheKey, result);
         return result;
       } catch (_) {
         return null;
@@ -5808,7 +6108,7 @@
         const bb = geo.boundingBox;
         geo.translate(-(bb.min.x + bb.max.x) / 2, -bb.min.y, -(bb.min.z + bb.max.z) / 2);
         geo.computeBoundingBox();
-        thaiGeoCache.set(cacheKey, geo);
+trimThaiCache();        thaiGeoCache.set(cacheKey, geo);
         return geo;
       } catch (_) {
         return null;
@@ -6007,6 +6307,7 @@
 
     function renderGhostWord(word) {
       clearGroup(ghostGroup);
+if(flat)return;
       if (!word) return;
       const isTh = state.lang === 'th';
       const units = isTh ? segmentThaiClusters(word) : Array.from(word);
@@ -6043,23 +6344,25 @@
         obj.position.x = cx + w / 2;
         cx += w + gap;
         ghostGroup.add(obj);
+
       });
+ghostGroup.scale.setScalar(Math.min(1,8/Math.max(totalW,1)));
     }
 
     // --- Fisher-Yates No-Repeat Random Word Shuffle Deck ---
     function getActiveWordPool() {
       const pool = state.lang === 'en' ? WORDS_EN : WORDS_TH;
-      if (state.wordPack === 'custom') {
-        const raw = (customWordsInput ? customWordsInput.value : '').trim();
-        if (raw) {
-          const parsed = raw
-            .split(/[\s,;|\n]+/)
-            .map((w) => (state.lang === 'en' ? w.replace(/[^a-zA-Z]/g, '').toUpperCase() : w.replace(/[^\u0E00-\u0E7F]/g, '')))
-            .filter((w) => w.length >= 1);
-          const unique = Array.from(new Set(parsed));
-          if (unique.length > 0) return unique;
-        }
-      }
+const chosen=specialPool();if(chosen!==null)return chosen;
+
+
+
+
+
+
+
+
+
+
       if (WORD_CATEGORIES[state.wordPack]) {
         return [...WORD_CATEGORIES[state.wordPack][state.lang]];
       }
@@ -6072,6 +6375,7 @@
 
     function refillWordBag() {
       const list = getActiveWordPool();
+if(tested()){state.wordBag=list.reverse();return}
       // True Fisher-Yates shuffle
       for (let i = list.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
@@ -6092,28 +6396,42 @@
     }
 
     function pickRandomWord() {
-      const pool = state.lang === 'en' ? WORDS_EN : WORDS_TH;
-      state.wordIndex++;
-      // Every 10th word in Arcade mode (when not using custom/short pack) is a BOSS WORD!
-      if (
-        state.gameType === 'arcade' &&
-        state.wordPack !== 'custom' &&
-        state.wordPack !== 'short' &&
-        state.wordsCleared > 0 &&
-        (state.wordsCleared + 1) % 10 === 0
-      ) {
-        const w = pool.boss[Math.floor(Math.random() * pool.boss.length)];
-        state.lastPickedWord = w;
-        return { word: w, isBoss: true, isGolden: false };
-      }
-      const word = drawFromWordBag();
-      const isGolden = state.wordIndex > 1 && Math.random() < 0.24; // ~24% random chance for Golden Bonus Word!
-      return { word, isBoss: false, isGolden };
-    }
+
+ const pos=++state.wordIndex;
+ const isBoss=state.gameType==='arcade'&&pos%10===0&&!['short','custom','review','lesson'].includes(state.wordPack);
+ if(!state.wordBag?.length)refillWordBag();
+ if(isBoss){
+   const bag=state.wordBag;
+   let best=bag.length-1;
+   for(let i=0;i<bag.length;i++)if(bag[i].length>bag[best].length&&bag[i]!==state.lastPickedWord)best=i;
+   [bag[best],bag[bag.length-1]]=[bag[bag.length-1],bag[best]];
+ }
+ return {word:drawFromWordBag(),isBoss,isGolden:!tested()&&!isBoss&&pos>1&&Math.random()<.24};
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function rebuildActiveWordVisuals() {
       if (!state.activeWord) return;
       clearGroup(wordGroup);
+if(flat){state.activeWord.units.forEach(u=>u.mesh=new THREE.Object3D());return}
+ wordGroup.scale.setScalar(1);state.wordFit=1;
       const aw = state.activeWord;
       const isTh = state.lang === 'th';
       const activeMat = aw.isGolden ? goldLetterMat : letterMat;
@@ -6158,6 +6476,7 @@
           u.mesh = obj;
           u.size = letterSize;
         });
+state.wordFit=Math.min(1,10/Math.max(totalW,1));
         return;
       }
 
@@ -6190,6 +6509,7 @@
         u.size = letterSize;
         cursorX += w + gap;
       });
+state.wordFit=Math.min(1,10/Math.max(totalW,1));
     }
 
     const GUI_THEME_LIGHTING = {
@@ -6291,6 +6611,7 @@
       }
 
       state.wordTimer = 0;
+state.wordBegan=elapsed();
       state.wordTimeLimit = isBoss ? zoneCfg.timeBase + 3.0 : zoneCfg.timeBase;
 
       state.activeWord = {
@@ -6322,6 +6643,7 @@
     }
 
     function updateNextKeyHighlight() {
+if(flat)drawFlat();
       if (state.mode === 'gameover') {
         activeKeyLight.intensity = 0;
         return;
@@ -6373,7 +6695,7 @@
         spaceKeyPill.textContent = needsShift ? `⇧ ${expected}` : expected.toUpperCase();
         startHint.textContent = needsShift
           ? `กด Shift ค้าง + ${expected} เพื่อเริ่มทันที`
-          : `พิมพ์หรือคลิกปุ่ม 3D เพื่อเริ่มทันที · Press ${expected.toUpperCase()} to smash`;
+          : `กดปุ่มแรกเพื่อเริ่ม · Press ${expected.toUpperCase()} to smash`;
       }
     }
 
@@ -6389,6 +6711,7 @@
     const activePopupBoxes = [];
 
     function spawnPopup(worldPos, text, kind, scatter = 0.75) {
+if(flat||tested())return;
       const now = performance.now();
       for (let i = activePopupBoxes.length - 1; i >= 0; i--) {
         if (activePopupBoxes[i].expiresAt <= now) activePopupBoxes.splice(i, 1);
@@ -6522,6 +6845,7 @@
     }
 
     function spawn3DShatter(worldCenter, letterSize, isWordEnd, keyWorldOrigin, isGoldenWord = false, sourceMesh = null, worldBasePos = null) {
+if(flat||tested()||eco)return;
       const isBlazing = state.multiplier >= 25 || isGoldenWord;
       const isOverdrive = state.multiplier >= 50 || isGoldenWord;
 
@@ -6637,11 +6961,12 @@
     }
 
     function computeWpm() {
-      if (!state.startTime || state.mode === 'ready') return 0;
-      const now = state.mode === 'paused' ? state.pauseStartedAt : performance.now();
-      const min = Math.max(0.05, (now - state.startTime - state.pausedTime) / 60000);
-      return Math.round((state.correctKeys / 5) / min);
-    }
+return Math.round(state.correctKeys*12000/Math.max(3000,elapsed()));
+}
+
+
+
+
 
     function computeAcc() {
       if (state.totalKeys === 0) return 100;
@@ -6662,7 +6987,7 @@
       bestLine.textContent = `BEST (${modeLabel}): ${String(modeBest.score).padStart(5, '0')} · ${modeBest.wpm} WPM`;
       currentModeText.textContent = modeLabel;
 
-      const isBlitz = state.gameType === 'blitz';
+      const isBlitz = timed();
       const isZen = state.gameType === 'zen';
       const isSudden = state.gameType === 'sudden';
 
@@ -6701,8 +7026,10 @@
     }
 
     // --- Input Handler ---
-    function handleInput(rawChar, code) {
+    function handleInput(rawChar, code,inputType='keyboard') {
+if(tested() && inputType!=='keyboard')return;
       if (state.mode === 'menu' || state.mode === 'paused' || state.mode === 'gameover') return;
+if(!syncClock())return;
       if (!state.activeWord) return;
 
       const char = state.lang === 'en' ? rawChar.toLowerCase() : rawChar;
@@ -6712,11 +7039,13 @@
         sound.init();
         state.mode = 'playing';
         state.startTime = performance.now();
+state.wordBegan=0;
         state.pausedTime = 0;
         startHint.classList.add('hidden');
       }
 
       state.totalKeys++;
+state.inputKind=!state.inputKind||state.inputKind===inputType?inputType:'mixed';
       spaceKeyPill.textContent = rawChar.toUpperCase();
       spaceKeyPill.classList.remove('pop');
       void spaceKeyPill.offsetWidth;
@@ -6744,7 +7073,9 @@
       if (char === expectedNorm) {
         statRec.hits++;
         state.keyStats.set(expectedNorm, statRec);
+
         state.correctKeys++;
+state.bins[Math.min(5,Math.floor(elapsed()/10000))]++;
         state.streak++;
         const prevMult = state.multiplier;
         state.multiplier = Math.min(50, 1 + state.streak);
@@ -6777,20 +7108,20 @@
 
         // Milestone Combo Bonuses (short punchy golden text scattered near the letter!)
         let milestoneFired = false;
-        if (prevMult < 10 && state.multiplier >= 10) {
-          state.score += 500;
+        if (!tested() && prevMult < 10 && state.multiplier >= 10) {
+          if(!tested())state.score += (state.gameType==="sudden"?2:1)*500;
           sound.playHarmonicChime(1);
-          spawnPopup(worldCenter, 'x10 +500', 'golden', 1.0);
+          spawnPopup(worldCenter, state.gameType==='sudden'?'x10 +1K':'x10 +500', 'golden', 1.0);
           milestoneFired = true;
-        } else if (prevMult < 25 && state.multiplier >= 25) {
-          state.score += 1500;
+        } else if (!tested() && prevMult < 25 && state.multiplier >= 25) {
+          if(!tested())state.score += (state.gameType==="sudden"?2:1)*1500;
           sound.playHarmonicChime(2);
-          spawnPopup(worldCenter, 'x25 +1.5K', 'golden', 1.0);
+          spawnPopup(worldCenter, state.gameType==='sudden'?'x25 +3K':'x25 +1.5K', 'golden', 1.0);
           milestoneFired = true;
-        } else if (prevMult < 50 && state.multiplier >= 50) {
-          state.score += 5000;
+        } else if (!tested() && prevMult < 50 && state.multiplier >= 50) {
+          if(!tested())state.score += (state.gameType==="sudden"?2:1)*5000;
           sound.playHarmonicChime(3);
-          spawnPopup(worldCenter, '50x +5K', 'golden', 1.0);
+          spawnPopup(worldCenter, state.gameType==='sudden'?'50x +10K':'50x +5K', 'golden', 1.0);
           milestoneFired = true;
         }
 
@@ -6814,7 +7145,7 @@
           const basePts = isFinished ? (aw.isBoss ? 250 : 100) : 10;
           const modeMult = state.gameType === 'sudden' ? 2 : 1;
           const points = basePts * Math.max(1, Math.floor(state.multiplier / 2)) * modeMult;
-          state.score += points;
+          state.score += tested()?10:points;
 
           spawn3DShatter(worldCenter, u.size, isFinished, keyWorldOrigin, aw.isGolden, u.mesh, worldBasePos);
 
@@ -6836,12 +7167,12 @@
             let randBonus = 0;
             if (aw.isGolden) {
               randBonus = (3 + Math.floor(Math.random() * 8)) * 100;
-              state.score += randBonus;
+              randBonus*=modeMult;state.score += randBonus;
               bonusText = `GOLD +${randBonus}`;
             }
 
-            if (!aw.hasMiss && state.multiplier >= 5) {
-              const perfectBonus = 200 * Math.max(1, Math.floor(state.multiplier / 5));
+            if (!tested() && !aw.hasMiss && state.multiplier >= 5) {
+              const perfectBonus = modeMult * 200 * Math.max(1, Math.floor(state.multiplier / 5));
               state.score += perfectBonus;
               if (!aw.isGolden) sound.playHarmonicChime(1);
               bonusText = aw.isGolden ? `GOLD +${randBonus + perfectBonus}` : `★ +${perfectBonus}`;
@@ -6865,14 +7196,14 @@
             state.shake = aw.isGolden || state.multiplier >= 50 ? 0.42 : 0.34;
             state.wordsCleared++;
             state.gravityLevel = 1 + Math.floor(state.wordsCleared / 10);
-            state.activeWord = null;
-            saveBests(state.score, computeWpm());
-            setTimeout(() => {
-              if (state.mode === 'playing') {
-                spawnWord(false);
-                updateHud();
-              }
-            }, 320);
+spawnWord(true);
+
+
+
+
+
+
+
           } else {
             sound.playCrack(state.multiplier, aw.isGolden);
             state.shake = 0.14;
@@ -6897,7 +7228,11 @@
         statRec.misses++;
         state.keyStats.set(expectedNorm, statRec);
         aw.hasMiss = true;
-        const missKey = `${expected.toUpperCase()} (${aw.word})`;
+if(flat){el('flatHint').textContent='ลองอีกครั้ง • '+dotKey(expected);el('flatHint').classList.add('bad')}
+state.toReview.add(aw.word);
+ const pair=dotKey(expected)+' → '+(char===' '?'เว้นวรรค':dotKey(char));
+ state.mistakes.set(pair,(state.mistakes.get(pair)||0)+1);
+ const missKey=dotKey(expected)+' ('+aw.word+')';
         state.missedMap.set(missKey, (state.missedMap.get(missKey) || 0) + 1);
 
         state.streak = 0;
@@ -6936,11 +7271,15 @@
       customWordsWrap.classList.toggle('show', state.wordPack === 'custom');
       const countHint = document.getElementById('packCountHint');
       if (countHint) countHint.textContent = `${getActiveWordPool().length} คำ`;
+syncClassroom();
       syncStartLeaderboard();
+el('startLbClearBtn').title='ลบเฉพาะผลในชุดและโหมดนี้ รวมถึงประวัติที่บันทึกไว้';if(tested())el('startBestChip').textContent='เป้าหมาย '+targetWpm()+' WPM';
     }
 
     function openStartMenu() {
       state.mode = 'menu';
+document.body.classList.remove('inPlay');overlay.inert=false;
+renderBudget=2;sound.syncCustomBgmPlayback(false);
       syncStartMenuUI();
       gameOverLayout.style.display = 'none';
       pauseCard.style.display = 'none';
@@ -6951,6 +7290,10 @@
     }
 
     function resetGame(stayInMenu = false) {
+if(!stayInMenu && !getActiveWordPool().length){openStartMenu();el('deckWarning').textContent=invalidDeck()||'เลือกชุดคำศัพท์ก่อนเริ่ม';return}
+ makeSession();pendingRunRecord=null;
+ document.body.classList.toggle('inPlay',!stayInMenu);overlay.inert=!stayInMenu;
+ if(!stayInMenu)document.activeElement?.blur();
       state.mode = stayInMenu ? 'menu' : 'ready';
       state.score = 0;
       state.streak = 0;
@@ -6967,7 +7310,8 @@
       state.nextWordObj = null;
       state.correctKeys = 0;
       state.totalKeys = 0;
-      state.startTime = 0;
+state.startTime=null;
+state.wordFit=1;setShiftState(false);
       state.pausedTime = 0;
       state.missedMap.clear();
       state.keyStats.clear();
@@ -6975,6 +7319,7 @@
       state.hitStop = 0;
       state.shake = 0;
 
+for(const {mesh} of [...beams3D,...rings3D]){mesh.geometry.dispose();mesh.material.dispose()}
       shards3D.forEach((s) => fxGroup.remove(s.mesh));
       shards3D.length = 0;
       clippedChunks3D.forEach((c) => {
@@ -7002,8 +7347,8 @@
         }
       });
 
-      refillWordBag();
-      spawnWord(true);
+if(getActiveWordPool().length){refillWordBag();spawnWord(true)}else state.activeWord=null;
+
       updateHud();
 
       if (stayInMenu) {
@@ -7019,7 +7364,9 @@
 
     function pauseGame() {
       if (state.mode !== 'playing') return;
-      state.mode = 'paused';
+if(!syncClock())return;if(tested())state.interrupted=true;overlay.inert=false; el('pauseNote').textContent=tested()?'พักระหว่างสอบ รอบนี้จะบันทึกเป็นการฝึกและไม่ตัดเกรด':'กด Esc เพื่อเล่นต่อ หรือจบเกมเพื่อบันทึกผล';
+setShiftState(false);
+      state.mode = 'paused';sound.syncCustomBgmPlayback(false);
       state.pauseStartedAt = performance.now();
       startLayout.style.display = 'none';
       gameOverLayout.style.display = 'none';
@@ -7031,39 +7378,40 @@
       if (state.mode !== 'paused') return;
       state.pausedTime += performance.now() - state.pauseStartedAt;
       state.mode = 'playing';
+overlay.inert=true;document.activeElement?.blur();renderBudget=2;
       overlay.classList.add('hidden');
       pauseCard.style.display = 'none';
     }
 
-    function computeRunGrade(wpm, acc, score) {
-      if (acc >= 97 && (wpm >= 65 || score >= 25000)) {
-        return { label: 'S+', cls: 'grade-sp', title: 'GRANDMASTER', sub: 'LEGENDARY OVERDRIVE' };
-      }
-      if (acc >= 94 && (wpm >= 48 || score >= 14000)) {
-        return { label: 'S', cls: 'grade-s', title: 'APEX STRIKER', sub: 'ELITE PRECISION' };
-      }
-      if (acc >= 88 && (wpm >= 32 || score >= 6000)) {
-        return { label: 'A', cls: 'grade-a', title: 'MASTER TYPIST', sub: 'SHARP & STEADY' };
-      }
-      if (acc >= 75 || score >= 2000) {
-        return { label: 'B', cls: 'grade-b', title: 'TACTICAL PRO', sub: 'SOLID RHYTHM' };
-      }
-      return { label: 'C', cls: 'grade-c', title: 'ROOKIE RUNNER', sub: 'KEEP TRAINING' };
-    }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     function renderKeyboardHeatmap() {
       heatmapRows.innerHTML = '';
-      const rows = state.lang === 'en'
-        ? [
-            ['q','w','e','r','t','y','u','i','o','p'],
-            ['a','s','d','f','g','h','j','k','l'],
-            ['z','x','c','v','b','n','m']
-          ]
-        : [
-            ['ๆ','ไ','ำ','พ','ะ','ั','ี','ร','น','ย','บ','ล'],
-            ['ฟ','ห','ก','ด','เ','้','่','า','ส','ว','ง'],
-            ['ผ','ป','แ','อ','ิ','ื','ท','ม','ใ','ฝ']
-          ];
+const rows=rowsForMap();
+
+
+
+
+
+
+
+
+
+
 
       rows.forEach((rowChars) => {
         const rowEl = document.createElement('div');
@@ -7072,7 +7420,7 @@
           const stat = state.keyStats.get(ch);
           const el = document.createElement('span');
           el.className = 'hm-key';
-          el.textContent = state.lang === 'en' ? ch.toUpperCase() : ch;
+el.textContent=dotKey(ch);
           if (stat && (stat.hits + stat.misses) > 0) {
             const total = stat.hits + stat.misses;
             const accPct = Math.round((stat.hits / total) * 100);
@@ -7088,23 +7436,26 @@
     }
 
     function triggerGameOver(reason = 'GRAVITY') {
+if(state.mode==='gameover')return;
+ state.finalMs=reason==='BLITZ'?60000:elapsed();overlay.inert=false;document.body.classList.remove('inPlay');
       state.mode = 'gameover';
+renderBudget=2;
       sound.playGameOver();
       const wpm = computeWpm();
       const acc = computeAcc();
-      saveBests(state.score, wpm);
+const grade=skillResult(reason);if(!tested()||grade.skill!=null)saveBests(state.score,wpm);renderResults(grade);
       const rec = getModeBest();
       const modeLabel = MODE_LABELS[state.gameType] || 'ARCADE';
 
-      const grade = computeRunGrade(wpm, acc, state.score);
+
       const endLabel = reason === 'BLITZ'
         ? 'TIME UP'
-        : (reason === 'SUDDEN' ? 'ELIMINATED' : (reason === 'FINISH' ? 'SESSION SAVED' : 'GAME OVER'));
+        : (reason === 'SUDDEN' ? 'ELIMINATED' : (reason === 'FINISH' ? 'FINISHED' : 'GAME OVER'));
 
-      overKicker.textContent = `RANK ${grade.label} · ${modeLabel}`;
+overKicker.textContent=(grade.skill==null?'PRACTICE':'RANK '+grade.label)+' · '+modeLabel;
       overTitle.textContent = grade.title;
       const rankSubEl = document.getElementById('rankSub');
-      if (rankSubEl) rankSubEl.textContent = `${grade.sub} · ${endLabel}`;
+if(rankSubEl)rankSubEl.textContent=labels[state.lang]+' • '+packName()+' • '+endLabel;
       overDesc.textContent = `BEST (${modeLabel}): ${String(rec.score).padStart(5, '0')} · ${rec.wpm} WPM`;
 
       gradeBadge.textContent = grade.label;
@@ -7124,8 +7475,9 @@
         acc,
         rank: grade.label,
         mode: state.gameType,
-        lang: state.lang
+lang:state.lang,skill:grade.skill,pack:packName(),lane:state.runLane,target:state.goal,seconds:Math.round(elapsed()/100)/10,words:state.wordsCleared,correct:state.correctKeys,attempts:state.totalKeys,timeouts:state.timeoutCount,missed:el('keyPairs').textContent,group:el('classGroup').value.trim().slice(0,24),input:state.inputKind||'keyboard',reason
       };
+lastResult={...pendingRunRecord};
       lastSavedEntryId = null;
 
       const saveRowEl = document.getElementById('saveScoreRow');
@@ -7142,9 +7494,9 @@
         saveDoneEl.textContent = '';
       }
       if (nameInputEl) {
-        nameInputEl.value = lastPlayerName || '';
+        nameInputEl.value = '';
       }
-      if (overLbTagEl) overLbTagEl.textContent = modeLabel;
+if(overLbTagEl)overLbTagEl.textContent=modeLabel+' · '+labels[state.lang]+' · '+packName();
       renderLeaderboardInto(overLbListEl, state.gameType, null, 8);
 
       renderKeyboardHeatmap();
@@ -7155,9 +7507,9 @@
       if (sorted.length === 0) {
         const span = document.createElement('span');
         span.style.fontSize = '12px';
-        span.style.color = '#059669';
+span.style.color='inherit';
         span.style.fontWeight = '700';
-        span.textContent = 'ยอดเยี่ยม! พิมพ์ไม่ผิดเลยสักตัว (100% Clean Run)';
+span.textContent=state.timeoutCount?'หมดเวลา '+state.timeoutCount+' คำ • ลองทบทวนอีกครั้ง':state.wordsCleared?'แม่นยำทุกปุ่มที่กด':'ยังพิมพ์ไม่จบคำ';
         missedChips.appendChild(span);
       } else {
         sorted.forEach(([label, count]) => {
@@ -7446,7 +7798,7 @@
     if (finishAndSaveBtn) {
       finishAndSaveBtn.addEventListener('click', () => {
         if (state.mode === 'paused') {
-          state.pausedTime += performance.now() - state.pauseStartedAt;
+
           triggerGameOver('FINISH');
         }
       });
@@ -7462,7 +7814,7 @@
 
     function handleSaveScore() {
       if (!pendingRunRecord || !playerNameInput) return;
-      const cleanName = playerNameInput.value.trim().slice(0, 24);
+      const cleanName = playerNameInput.value.replace(/[\r\n\t]/g,' ').trim().slice(0,24);
       if (!cleanName) {
         if (saveScoreErr) saveScoreErr.classList.add('show');
         playerNameInput.focus();
@@ -7470,7 +7822,9 @@
       }
       if (saveScoreErr) saveScoreErr.classList.remove('show');
 
+
       const entry = {
+...pendingRunRecord,
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
         name: cleanName,
         score: pendingRunRecord.score,
@@ -7482,20 +7836,20 @@
         ts: Date.now()
       };
       leaderboard.push(entry);
-      // Keep up to 100 top records overall
-      leaderboard.sort((a, b) => (b.score - a.score) || (b.wpm - a.wpm) || (b.ts - a.ts));
-      if (leaderboard.length > 100) leaderboard.length = 100;
-      persistLeaderboard();
+const stored=persistLeaderboard();lastResult=entry;
+
+
+
 
       lastPlayerName = cleanName;
       lastSavedEntryId = entry.id;
       pendingRunRecord = null;
-      try { localStorage.setItem('hk3d_last_player', cleanName); } catch (_) {}
+
 
       if (saveScoreRow) saveScoreRow.style.display = 'none';
       if (saveScoreDone) {
-        saveScoreDone.textContent = `✓ บันทึกคะแนนของ "${cleanName}" เรียบร้อยแล้ว!`;
-        saveScoreDone.classList.add('show');
+saveScoreDone.textContent=stored?'บันทึกผลของ '+cleanName+' ในเครื่องนี้แล้ว':'พื้นที่จัดเก็บไม่พร้อม • พิมพ์รายงานก่อนปิดหน้านี้';
+        saveScoreDone.classList.add('show');el('delta').textContent=stored?progressFor(entry):'';
       }
       renderLeaderboardInto(overLbList, entry.mode, entry.id, 8);
       syncStartLeaderboard();
@@ -7536,16 +7890,16 @@
           startLbClearBtn.textContent = 'คลิกอีกครั้งเพื่อยืนยัน';
           return;
         }
-        leaderboard = leaderboard.filter((item) => item && item.mode !== state.gameType);
-        persistLeaderboard();
-        syncStartLeaderboard();
+leaderboard=leaderboard.filter(r=>r.lane!==lane());refreshBests();
+if(!persistLeaderboard()){el('storageInfo').textContent='บันทึกการลบไม่ได้ • พื้นที่เก็บข้อมูลไม่พร้อม';return}
+syncStartMenuUI();
       });
     }
 
     // Pre-Game Studio GUI Controls
     startModeGrid.querySelectorAll('.mode-card-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.gameType = btn.dataset.mode;
+        state.gameType = btn.dataset.mode;document.activeElement?.blur();
         syncStartMenuUI();
         updateHud();
       });
@@ -7553,10 +7907,10 @@
 
     startPackPills.querySelectorAll('.pack-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        state.wordPack = btn.dataset.pack;
+        state.wordPack = btn.dataset.pack;document.activeElement?.blur();
         syncStartMenuUI();
         if (state.wordPack === 'custom') {
-          setTimeout(() => customWordsInput.focus(), 40);
+setTimeout(()=>{if(state.mode==='menu'&&!tested()&&state.wordPack==='custom')customWordsInput.focus()},40);
         }
       });
     });
@@ -7564,6 +7918,7 @@
     function switchLang(lang, keepMenu = false) {
       if (state.lang === lang) return;
       state.lang = lang;
+if(state.wordPack==='review')state.wordPack='all';reviewWords=[];
       build3DKeyboard();
       resetGame(keepMenu);
       syncStartMenuUI();
@@ -7581,14 +7936,22 @@
     });
 
     currentModeBtn.addEventListener('click', () => {
-      openStartMenu();
+if(state.mode==='playing')pauseGame();else openStartMenu();
     });
 
-    if (langEnBtn) langEnBtn.addEventListener('click', () => switchLang('en', state.mode === 'menu'));
-    if (langThBtn) langThBtn.addEventListener('click', () => switchLang('th', state.mode === 'menu'));
+    if (langEnBtn) langEnBtn.addEventListener('click', () => switchLang('en',true));
+    if (langThBtn) langThBtn.addEventListener('click', () => switchLang('th',true));
 
     window.addEventListener('keydown', (e) => {
-      // Allow typing freely inside the Custom Word Pack textarea or Player Name input!
+if(el('toolbox').open||e.repeat)return;
+if(e.target?.matches?.('input,textarea,select,[contenteditable=true]')){
+ if(e.key==='Escape' && state.mode==='playing'){e.target.blur();pauseGame();return}
+ if(e.key==='Escape')e.target.blur();
+ if(e.key==='Enter'&&e.target===el('classGroup')){e.preventDefault();el('classGroup').blur();startGameBtn.click()}
+ return
+}
+ if(e.key==='Enter' && e.target?.matches?.('button') && !overlay.inert)return;
+if(e.code==='Space'&&state.mode==='menu'&&e.target?.tagName==='BUTTON')return;
       if (document.activeElement === customWordsInput || document.activeElement === playerNameInput) {
         if (e.key === 'Escape') document.activeElement.blur();
         return;
@@ -7633,7 +7996,7 @@
     window.addEventListener('keyup', (e) => {
       if (e.key === 'Shift') setShiftState(false);
     });
-    window.addEventListener('blur', () => setShiftState(false));
+window.addEventListener('blur',()=>{setShiftState(false);if(state.mode==='playing')pauseGame()});document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseGame()});
     window.addEventListener('resize', updateCameraForViewport);
 
     // --- Animation & Physics Loop ---
@@ -7646,6 +8009,15 @@
       requestAnimationFrame(animate);
       const dt = Math.min(0.05, (now - lastTime) / 1000);
       lastTime = now;
+syncClock();if((state.mode==='menu'||state.mode==='gameover'||state.mode==='paused')&&renderBudget<=0){sound.syncCustomBgmPlayback(false);return}
+if(flat){if(renderBudget>0)renderBudget--;
+ sound.syncCustomBgmPlayback(state.mode==='playing');
+ if(state.mode==='playing'){
+ liveMetrics.textContent=computeWpm()+' WPM · '+computeAcc()+'% ACC';
+ el('flatTime').value=timed()?state.blitzRemaining/60:state.gameType==='zen'?1:Math.max(0,1-state.wordTimer/state.wordTimeLimit);
+ if(sound.bgmStyle!=='custom'&&(beatAccum+=dt)>=sound.getStepSec()){beatAccum=0;sound.playBeatStep(beatStep++,state.multiplier)}
+ }return
+}
 
       if (state.hitStop > 0) {
         state.hitStop -= dt;
@@ -7978,15 +8350,15 @@
       }
 
       if (state.mode === 'playing') {
-        if (state.gameType === 'blitz') {
-          state.blitzRemaining -= dt;
-          const secs = Math.max(0, Math.ceil(state.blitzRemaining));
-          gravityNum.textContent = String(secs).padStart(2, '0');
-          gravityNum.classList.toggle('blitz-urgent', state.blitzRemaining <= 10);
-          if (state.blitzRemaining <= 0) {
-            triggerGameOver('BLITZ');
-          }
-        }
+
+
+
+
+
+
+
+
+
 
         if (state.activeWord) {
           const aw = state.activeWord;
@@ -8002,12 +8374,12 @@
             aw.squash = Math.max(0, aw.squash - dt * 0.7);
           }
           wordGroup.position.y = aw.dropY;
-          wordGroup.scale.set(1 + aw.squash, 1 - aw.squash, 1 + aw.squash * 0.5);
+const fit=state.wordFit||1;wordGroup.scale.set((1+aw.squash)*fit,(1-aw.squash)*fit,fit);
 
           liveMetrics.textContent = `${computeWpm()} WPM · ${computeAcc()}% ACC`;
 
           if (state.gameType === 'arcade' || state.gameType === 'sudden') {
-            state.wordTimer += dt;
+
             const prog = Math.min(1, state.wordTimer / state.wordTimeLimit);
             const urgent = state.wordTimeLimit - state.wordTimer < 2.5;
             pressureRing.scale.setScalar(Math.max(0.8, (1 - prog) * 5.2));
@@ -8015,38 +8387,38 @@
               ? 0.45 + Math.sin(now * 0.025) * 0.35
               : 0.12 + prog * 0.45;
 
-            if (state.wordTimer >= state.wordTimeLimit) {
-              state.shields = Math.max(0, state.shields - 1);
-              state.streak = 0;
-              state.multiplier = 1;
-              state.shake = 0.4;
-              sound.playGravityHit();
-              aw.units.forEach((u) => {
-                if (!u.shattered) {
-                  const wp = new THREE.Vector3();
-                  u.mesh.getWorldPosition(wp);
-                  wp.y += u.size * 0.5;
-                  u.mesh.visible = false;
-                  spawn3DShatter(wp, u.size, true, null);
-                }
-              });
-              state.activeWord = null;
-              updateHud();
-              if (state.shields <= 0) {
-                triggerGameOver(state.gameType === 'sudden' ? 'SUDDEN' : 'GRAVITY');
-              } else {
-                setTimeout(() => {
-                  if (state.mode === 'playing') spawnWord(false);
-                }, 380);
-              }
-            }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
           } else {
             pressureRingMat.opacity = 0;
           }
         }
       } else {
         pressureRingMat.opacity = 0;
-        wordGroup.scale.set(1, 1, 1);
+wordGroup.scale.setScalar(state.wordFit||1);
       }
 
       // 3D Rigid-Body Shards
@@ -8167,7 +8539,7 @@
       );
       camera.lookAt(baseCamLook);
 
-      renderer.render(scene, camera);
+if(state.mode==='playing'||state.mode==='ready'||renderBudget-- > 0)renderer.render(scene,camera);
     }
 
     // --- Boot ---
@@ -8267,6 +8639,192 @@
         state.fingerGuide = true;
       }
     } catch (_) {}
+function packName(){
+ return tested()?'มาตรฐาน '+targetWpm()+' WPM':state.wordPack==='lesson'?'บท '+(Number(el('lessonLevel').value)+1):['custom','review'].includes(state.wordPack)?packs[state.wordPack]+' '+specialPool().length+' คำ':packs[state.wordPack]||'รวม'
+}
+function syncClassroom(){
+ const exam=tested(),bad=invalidDeck();
+ el('deckBlock').hidden=exam;el('examTip').hidden=!exam;el('targetBox').hidden=!exam;
+ el('wordTools').hidden=state.wordPack!=='custom';el('lessonLevel').hidden=state.wordPack!=='lesson';
+ el('revPack').hidden=!reviewWords.length;
+ el('deckWarning').textContent=bad;startGameBtn.disabled=!!bad;
+ startGameBtn.textContent=exam?'เริ่มสอบ 60 วินาที  ↗':'เริ่มเกม   •   ENTER';
+ el('storageInfo').textContent=(hasGL?'':'เครื่องนี้ใช้ภาพ 2D • ')+(exam?'จัดอันดับเฉพาะรอบสอบที่มีคะแนนทักษะ':'คะแนนในเครื่องนี้ • แยกตามภาษาและชุดคำ');
+}
+function updateQuality(){
+ const mode=el('quality').value,was=flat;
+ flat=!hasGL||mode==='flat'||innerWidth/Math.max(1,innerHeight)<.86||innerHeight<480;
+ eco=mode==='eco'||(mode==='auto'&&innerWidth<1100);
+ document.body.classList.toggle('liteMode',flat);
+ renderer.shadowMap.enabled=!eco&&!flat;
+ renderer.setPixelRatio(flat||eco?1:Math.min(window.devicePixelRatio||1,mode==='high'?2:1.5));
+ if(was!==flat&&state.activeWord){
+   rebuildActiveWordVisuals();renderGhostWord(state.nextWordObj?.word);updateNextKeyHighlight();
+ }
+}
+function drawFlat(){
+ const aw=state.activeWord;if(!aw||state.mode==='gameover')return;
+ requestAnimationFrame(resizePanel);const next=getExpectedChar();if(!next)return;
+ const need=state.lang==='th'&&shiftRequiredChars.has(next);
+ const field=el('flatWord');field.replaceChildren();
+ const before=document.createElement('span'),after=document.createElement('span');
+ before.textContent=aw.word.slice(0,aw.unitIdx);after.textContent=aw.word.slice(aw.unitIdx);
+ field.append(before,after);
+ field.style.fontSize=Math.min(58,Math.max(16,innerWidth*1.15/aw.word.length))+'px';
+ el('flatTime').value=1;
+ el('flatHint').classList.remove('bad');
+ el('flatHint').textContent=(tested()?'ใช้แป้นจริง · ':'')+'กด '+(need?'Shift + ':'')+dotKey(next)+'  ·  '+(aw.unitIdx+1)+' / '+aw.word.length;
+ const keys=el('flatKeys');keys.replaceChildren();
+ for(const row of state.lang==='th'?KB_TH:KB_EN){
+  const line=document.createElement('div');
+  for(const k of row.keys){
+    if(state.lang==='en'&&!/^[a-z]$/.test(k.key))continue;
+    const b=document.createElement('button');b.type='button';
+    const ch=shiftHeld&&k.shift?k.shift:k.key;
+    b.textContent=k.isShiftKey?'⇧':dotKey(ch);
+    b.classList.toggle('lit',k.isShiftKey?need||shiftHeld:k.key.toUpperCase()===next.toUpperCase()||k.shift===next);
+    if(state.fingerGuide&&FINGER_ZONE_COLORS[k.code])b.style.borderBottomColor='#'+FINGER_ZONE_COLORS[k.code].toString(16).padStart(6,'0');
+    b.disabled=tested();b.tabIndex=-1;
+    b.addEventListener('click',()=>{
+     if(k.isShiftKey){setShiftState(!shiftHeld);return}
+     handleInput(ch,k.code,'screen');if(shiftHeld)setShiftState(false)
+    });line.append(b);
+  }
+  if(line.children.length)keys.append(line)
+ }
+}
+el('quality').addEventListener('change',updateCameraForViewport);
+renderer.domElement.addEventListener('webglcontextlost',e=>{e.preventDefault();pauseGame();hasGL=false;updateQuality()});
+el('goal').addEventListener('change',syncStartMenuUI);
+el('lessonLevel').addEventListener('change',syncStartMenuUI);
+customWordsInput.addEventListener('input',syncStartMenuUI);
+el('loadWords').addEventListener('click',()=>el('wordFile').click());
+el('wordFile').addEventListener('change',async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{if(file.size>64000)throw Error();customWordsInput.value=(await file.text()).replace(/"/g,'').trim();syncStartMenuUI()}
+ catch{el('deckWarning').textContent='เปิดไฟล์ไม่ได้ ใช้ TXT หรือ CSV แบบ UTF-8 ขนาดไม่เกิน 64 KB'}
+ e.target.value=''
+});
+el('practiceAgain').addEventListener('click',()=>{
+ reviewWords=[...state.toReview];if(!reviewWords.length)return;
+ state.gameType='zen';state.wordPack='review';syncStartMenuUI();resetGame(false)
+});
+function openPanel(teacher){
+ el('toolTitle').textContent=teacher?'ผลการฝึกและการสอบ':'วิธีเล่นและเกณฑ์คะแนน';
+ el('teacherPage').hidden=!teacher;el('guidePage').hidden=teacher;
+ if(teacher)refreshLog();el('toolbox').showModal();el('toolbox').scrollTop=0
+}
+for(const id of ['teacherBtn','mobileTeacher'])el(id).addEventListener('click',()=>openPanel(true));
+for(const id of ['guideBtn','mobileGuide'])el(id).addEventListener('click',()=>openPanel(false));
+el('closeTools').addEventListener('click',()=>el('toolbox').close());
+const imported=[];
+function subset(){
+ const q=el('search').value.trim().toLowerCase(),m=el('filter').value,l=el('fLang').value;
+ return leaderboard.concat(imported).filter(r=>(!m||r.mode===m)&&(!l||r.lang===l)&&(r.name+' '+r.group).toLowerCase().includes(q)).sort((a,b)=>b.ts-a.ts)
+}
+function node(tag,text=''){const n=document.createElement(tag);n.textContent=text;return n}
+function dateText(r){return new Date(r.ts).toLocaleString('th-TH',{dateStyle:'short',timeStyle:'short'})}
+function refreshLog(){
+ const rows=subset(),target=el('logRows');target.replaceChildren();
+ const examsOnly=rows.filter(r=>r.skill!=null);
+ const avg=(rs,k)=>rs.length?(rs.reduce((s,r)=>s+r[k],0)/rs.length).toFixed(1):'–';
+ el('metrics').replaceChildren(...[rows.length+' รอบ',avg(rows,'wpm')+' WPM เฉลี่ย',avg(rows,'acc')+'% แม่นยำ',avg(examsOnly,'skill')+' / 100 เฉลี่ยรอบสอบ'].map(t=>node('strong',t)));
+ for(const r of rows){
+  const row=node('tr');
+  for(const value of [r.name+' · '+(r.group||'–'),dateText(r),cards[r.mode]+' '+labels[r.lang]+' / '+r.pack,r.words,r.wpm,r.acc+'%',r.skill==null?'–':r.skill+' '+r.rank,r.missed||'–'])row.append(node('td',String(value)));
+  target.append(row)
+ }
+ el('logStatus').textContent=rows.length?'รอบสอบที่ตัดเกรด '+examsOnly.length+' รอบ • นำเข้าชั่วคราว '+imported.length+' รายการ':'ยังไม่มีผลที่ตรงกับตัวกรอง';
+ for(const id of ['csv','printAll','backup'])el(id).disabled=!rows.length
+}
+for(const k of ['search','filter','fLang'])el(k).addEventListener('input',refreshLog);
+function download(name,body,type){
+ const a=node('a');const url=URL.createObjectURL(new Blob([body],{type}));a.href=url;a.download=name;
+ el('toolbox').append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+function safeCell(x){let s=String(x??'');if(/^[\s\u0000-\u001f]*[=+@\-]/.test(s))s="'"+s;return '"'+s.replace(/"/g,'""')+'"'}
+function csvText(rows){
+ const keys=['name','group','mode','lang','pack','input','seconds','correct','attempts','words','timeouts','score','wpm','acc','target','skill','rank','missed'];
+ return '\ufeff'+[['วันเวลา','ผู้เล่น','ห้อง','โหมด','ภาษา','ชุดคำ','อุปกรณ์','วินาที','ถูก','กดทั้งหมด','จบคำ','หมดเวลา','แต้มเกม','WPM','แม่นยำ (%)','เป้า WPM','ทักษะ /100','เกรด','ควรกด → กดจริง'],...rows.map(r=>[dateText(r),...keys.map(k=>r[k])])].map(row=>row.map(safeCell).join(',')).join('\r\n')
+}
+el('csv').addEventListener('click',()=>download('HOT-KEYS-results.csv',csvText(subset()),'text/csv;charset=utf-8'));
+el('backup').addEventListener('click',()=>download('HOT-KEYS-results.json',JSON.stringify({format:'hk-class-1',results:subset()}),'application/json'));
+el('restore').addEventListener('click',()=>el('importScores').click());
+function validResult(r){
+ return !!r&&typeof r==='object'&&['name','group','id','mode','lang','pack','missed','rank','input'].every(k=>typeof r[k]==='string'&&r[k].length<300)&&Object.hasOwn(cards,r.mode)&&Object.hasOwn(labels,r.lang)&&['score','wpm','seconds','correct','attempts','words','timeouts','target','acc','ts'].every(k=>Number.isFinite(r[k])&&r[k]>=0)&&r.ts<8640000000000000&&r.acc<=100&&(r.skill===null||(r.mode==='exam'&&Number.isInteger(r.skill)&&r.skill>=0&&r.skill<=100))
+}
+el('importScores').addEventListener('change',async e=>{
+ let added=0,rejected=0;const ids=new Set(leaderboard.concat(imported).map(r=>r.id));
+ for(const f of e.target.files){
+  try{
+   if(f.size>5000000)throw Error();const raw=JSON.parse(await f.text());
+   if(raw.format!=='hk-class-1'||!Array.isArray(raw.results)||raw.results.length>10000||!raw.results.every(validResult))throw Error();
+   for(const r of raw.results)if(!ids.has(r.id)){ids.add(r.id);imported.push(r);added++}
+  }catch{rejected++}
+ }
+ refreshLog();el('logStatus').textContent='เพิ่ม '+added+' รอบ • อ่านไม่ได้ '+rejected+' ไฟล์ • ส่งออกไฟล์รวมก่อนปิดหน้านี้';e.target.value=''
+});
+function printResults(rows){
+ const p=el('paper');p.replaceChildren(node('h1','HOT KEYS 3D  /  รายงานผลการพิมพ์'),node('p','KRUCOM GAME STUDIO  •  '+rows.length+' รอบ  •  เฉพาะโหมดสอบที่ครบเงื่อนไขจะมีคะแนนทักษะ'));
+ const tbl=node('table');const head=node('tr');for(let col of ['ผู้เล่น / ห้อง','โหมด · ชุด','คำ / หมดเวลา','ถูก / กด','WPM','แม่นยำ','ทักษะ'])head.append(node('th',col));tbl.append(head);
+ for(let r of rows){
+  const tr=node('tr');for(const value of [(r.name||'ผู้ฝึก')+' '+r.group+' · '+dateText(r),cards[r.mode]+' '+labels[r.lang]+' '+r.pack,r.words+' / '+r.timeouts,r.correct+' / '+r.attempts,r.wpm,r.acc+'%',r.skill==null?'–':r.skill+'/100 '+r.rank])tr.append(node('td',String(value)));tbl.append(tr);
+ }
+ p.append(tbl);if(rows.length===1)p.append(node('p','ปุ่มที่ควรกด → กดจริง   '+(rows[0].missed||'ไม่มีข้อมูลการกดผิด')));
+ if(el('toolbox').open)el('toolbox').close();window.print()
+}
+el('printOne').addEventListener('click',()=>{if(lastResult)printResults([{name:playerNameInput.value.trim(),ts:Date.now(),...lastResult}])});
+el('printAll').addEventListener('click',()=>printResults(subset()));
+
+
+function focusedWords(){
+ const difficult=[...state.keyStats].filter(([,s])=>s.misses>0)
+ .sort((a,b)=>b[1].misses/(b[1].hits+b[1].misses)-a[1].misses/(a[1].hits+a[1].misses)).slice(0,3).map(([k])=>k);
+ const base=state.lang==='th'?WORDS_TH:WORDS_EN;
+ const pool=[...new Set([...base.easy,...base.medium,...Object.values(WORD_CATEGORIES).flatMap(a=>a[state.lang])])];
+ const picked=new Set();
+ for(const c of difficult){
+  for(const w of pool.filter(w=>w.toLowerCase().includes(c)&&!state.toReview.has(w)).sort((a,b)=>a.length-b.length).slice(0,4))picked.add(w)
+ }
+ return [...picked]
+}
+function beginReview(words){
+ reviewWords=words;state.gameType='zen';state.wordPack='review';syncStartMenuUI();resetGame(false)
+}
+el('smartReview').addEventListener('click',()=>{const words=focusedWords();if(words.length)beginReview(words)});
+el('nextLesson').addEventListener('click',()=>{
+ const stage=Number(el('lessonLevel').value);
+ if(stage<5){el('lessonLevel').value=String(stage+1);state.gameType='zen';state.wordPack='lesson';syncStartMenuUI();resetGame(false)}
+});
+function progressFor(record){
+ const previous=leaderboard.filter(r=>r.id!==record.id&&r.name===record.name&&r.group===record.group&&r.lane===record.lane&&r.input===record.input&&r.ts<=record.ts&&(record.skill==null||r.skill!=null)).sort((a,b)=>b.ts-a.ts)[0];
+ const diff=n=>n>0?'+'+n:String(n);
+ return previous?'เทียบรอบก่อน • '+diff(record.wpm-previous.wpm)+' WPM · ความแม่นยำ '+diff(record.acc-previous.acc)+' จุด'+(record.skill!=null?' · ทักษะ '+diff(record.skill-previous.skill)+' คะแนน':''):'บันทึกรอบแรกของชุดนี้แล้ว';
+}
+function marks(){
+ const names=[];
+ if(state.wordsCleared>=5&&!state.timeoutCount&&state.correctKeys===state.totalKeys)names.push('แม่นทุกปุ่ม');
+ if(state.wordsCleared>=10)names.push('ผ่าน 10 คำ');
+ if(state.correctKeys>=15&&elapsed()>=30000&&computeWpm()>=state.goal)names.push('เร็วถึงเป้า');
+ if(state.maxMultiplier>=50)names.push('คอมโบสูงสุด');
+ return names.length?'★ '+names.join('   ·   '):''
+}
+function resizePanel(){
+ if(!flat||!state.activeWord)return;
+ const top=Math.ceil(document.querySelector('.hud')?.getBoundingClientRect().bottom||0);
+ if(top>0)el('flatBoard').style.top=(top+3)+'px'
+}
+function signature(words){
+ let n=0;
+ for(const ch of words.join('|'))n=(Math.imul(n,31)+ch.charCodeAt(0))>>>0;
+ return n.toString(36)
+}
+
+if(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)el('quality').value='flat';
+function bootHealth(){
+ const full=WORDS_EN.easy.length>0&&WORDS_TH.easy.length>0&&allKeys.length>0;
+ el('statusBar').textContent=full?(hasGL?'พร้อมเล่น · 3D / 2D':'พร้อมเล่น · 2D'):'ตรวจสอบคลังคำศัพท์';
+}
     applyPalette();
     renderPaletteDots();
     renderKbThemeDots();
@@ -8276,7 +8834,31 @@
     updateCameraForViewport();
     resetGame(true);
     loadThaiTrue3DFont();
+bootHealth();
     requestAnimationFrame(animate);
   </script>
 </body>
+<!--
+Three.js r160
+MIT License
+Copyright (c) 2010-2023 three.js authors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+-->
 </html>
