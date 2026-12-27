@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>HOT KEYS 3D • Classroom Arena | KRUCOM GAME STUDIO</title>
+<title>HOT KEYS 3D • Racing Arena | KRUCOM GAME STUDIO</title>
   <style>
 
 
@@ -2835,6 +2835,69 @@ body[data-gui-theme="light"] .future-card{background:#fff;border-color:#cbd5e1}
 .ha #hxHome.student #hxConnection{max-width:530px;margin:16px auto}
 .ha #hxStatus:empty{display:none}
 @media(max-width:700px){.ha #hxPast .pair{grid-template-columns:minmax(0,1fr)}}
+.ha .pit{padding:15px 18px;background:linear-gradient(125deg,#153360,#142241);border:1px solid #366399;border-radius:14px}
+.ha .pit #hxRules,.ha #hxFanNote{font-size:14px;color:#9ef5e1}
+.ha #hxWait.fan{max-width:1140px;margin:0 auto;padding:12px 16px}
+.ha .fan #hxCounter{font-size:1.6rem}
+.ha .fan h2{font-size:1.4rem;margin:2px}
+.ha .fan p{margin:4px 0 9px;color:#ffdd87}
+.ha #hxCheers{display:flex;justify-content:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.ha #hxCheers button{border-radius:32px;background:#162e50}
+.ha #hxCheers button:not(:disabled):active{transform:scale(1.12)}
+.ha .circuit{padding:1.2em;border:1px solid #334c79;color:white;border-radius:20px;background:radial-gradient(ellipse at 25% 5%,#163464,transparent 65%),#080f23;display:flex;flex-direction:column;gap:.7em;min-width:0;margin-bottom:12px;text-align:left;font-size:clamp(12px,1.32vw,17px)}
+.ha .dash,.ha .news,.ha .orderHead{display:flex;gap:1em;align-items:center;justify-content:space-between}
+.ha .dash>div:first-child{min-width:0}
+.ha .dash strong,.ha .raceInfo{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:1.6em;line-height:1.4}
+.ha .raceInfo{color:#b6ccea;font-size:.89em}
+.ha .dash .clock{color:#ffdc87;white-space:nowrap;font-size:3.2em}
+.ha .dash .urgent{color:#ff7768}
+.ha .arenaBody{display:grid;grid-template-columns:minmax(0,2.65fr) minmax(0,1fr);gap:1em;flex:1;min-height:0}
+.ha .viewport{position:relative;isolation:isolate;overflow:hidden;border:1px solid #3d5282;border-radius:12px;background:#122542;display:grid;align-items:center;min-height:0;aspect-ratio:1200/760;width:100%;align-self:center}
+.ha .viewport canvas{display:block;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0;opacity:1;max-width:none;max-height:none}
+.ha .arenaBody aside{display:flex;flex-direction:column;gap:.4em;min-height:0}
+.ha .orderHead{font-weight:bold;line-height:1.3;color:#8eefff;font-size:.96em}
+.ha .topRows{display:grid;grid-template-rows:repeat(10,minmax(0,1fr));flex:1;gap:.25em;min-height:0}
+.ha .position{display:grid;align-items:center;grid-template-columns:1.7em minmax(0,1fr) auto;gap:.36em;padding:0 .55em 0 .25em;line-height:1.22;background:#192b49;border-left:4px solid var(--car);border-radius:5px;font-size:.95em;font-weight:bold}
+.ha .position:first-child{background:linear-gradient(116deg,#564020,#2d2b36);color:#ffe090}
+.ha .position>div{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ha .position small{display:block;font-size:.71em;color:#bbcaea;font-weight:500}
+.ha .position b{text-align:center;color:var(--car);font:bold 1.1em system-ui}
+.ha .position strong{font:bold 1.15em system-ui}
+.ha .news{justify-content:flex-start;min-height:2.08em}
+.ha .news b{background:#ff4264;letter-spacing:.12em;padding:.3em .8em;border-radius:4px;font:bold .8em system-ui}
+.ha .news span{font-size:1.13em;font-weight:bold;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ha .news small{margin-left:auto;color:#84a8db;white-space:nowrap}
+.ha .countLights:not(:empty),.ha .fanPulse:not(:empty){position:absolute;top:48%;left:50%;transform:translate(-50%,-50%);padding:.22em .8em;border:1px solid #f7dd87;box-shadow:0 6px 35px #080920ad;background:#091225ed;color:#ffde83;border-radius:14px;font-size:2em;font-weight:900;white-space:nowrap}
+.ha .fanPulse:not(:empty){top:10%;font-size:1.42em;background:#08122adb;animation:hkcheer .6s ease-out}
+@keyframes hkcheer{from{margin-top:1.2em;opacity:.4}}
+.ha .nextline{padding:.4em 1em;border-radius:8px;color:#ffdf87;background:#353152;text-align:center;font-weight:bold;overflow-wrap:anywhere}
+.ha.project .circuit{height:100dvh;margin:0;border:none;border-radius:0;font-size:clamp(12px,min(1.48vw,2.63vh),52px);padding:2vh 2.6vw 2vh}
+.ha.project .viewport{aspect-ratio:auto;height:100%}
+.ha.project .circuit .news{padding-right:5em}
+.ha.project #hxFs{z-index:10}
+.ha.project .screen .stand{padding:.32em 0}
+.ha.project .screen .awards{font-size:.87em}
+.ha.project .screen .medal strong{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ha .podCar{display:block;position:static;width:min(84%,10em,21vh);height:auto;margin:0 auto -.2em;animation:hkpark .85s ease-out;filter:drop-shadow(0 5px 9px #060b1d)}
+@keyframes hkpark{from{transform:translate(-50%,10%) rotate(-7deg);opacity:0}}
+.ha.project .screen:has(.podCar){font-size:clamp(12px,min(1.68vw,2.75vh),48px)}
+.ha .screen:has(.podCar) .stand{padding:.1em 0}
+@media(max-width:740px){
+.ha .arenaBody{display:block}
+.ha.project .circuit{height:auto;min-height:100dvh}
+.ha.project .viewport{aspect-ratio:1200/760;height:auto}
+.ha .arenaBody aside{margin-top:10px}
+.ha .topRows{grid-template-rows:auto;grid-auto-rows:minmax(36px,auto)}
+.ha .position{font-size:14px;min-height:36px}
+.ha .news small{display:none}
+.ha .dash .clock{font-size:2em}
+.ha .circuit{padding:9px}
+.ha .countLights:not(:empty){font-size:1.35em}
+.ha #hxWait.fan{padding:8px}
+.ha #hxCheers{position:sticky;bottom:0;background:#0e1d33;padding:4px;gap:4px}
+.ha #hxCheers button{font-size:13px;padding:6px}
+}
+
 #hxLaunch,#hxQuick{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#0a2945;color:#8bfff0;border:1px solid #21d9c2;border-radius:11px;font:bold 14px/1.3 system-ui;padding:9px 14px;cursor:pointer;white-space:nowrap}
 #hxLaunch:before,.ha .signal:before{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;background:#47ffcf;box-shadow:0 0 14px #3affda;margin-right:4px}
 @media(max-width:640px){#hxLaunch{padding:7px;font-size:12px}#startBestChip{display:none!important}}
@@ -3581,7 +3644,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
   <script src="../../studio-config.js?v=8.1"></script>
 <dialog id="hkArena" aria-label="สนามแข่งขันสด" class="ha">
  <div class="shell">
- <header class="flex"><div><div class="eyebrow">KRUCOM GAME STUDIO　/　HOT KEYS 3D</div><h1>Classroom <em>Arena</em></h1></div><div class="flex"><button id="hxNet" class="net">ตรวจการเชื่อมต่อ</button><button id="hxExit">กลับเกม</button></div></header>
+ <header class="flex"><div><div class="eyebrow">KRUCOM GAME STUDIO　/　HOT KEYS 3D</div><h1>Racing <em>Arena</em></h1></div><div class="flex"><button id="hxNet" class="net">ตรวจการเชื่อมต่อ</button><button id="hxExit">กลับเกม</button></div></header>
  <div id="hxAlert" role="status"></div>
  <section id="hxHome">
   <div class="ha-grid">
@@ -3590,11 +3653,22 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
     <label>รหัสห้อง 6 หลัก<input id="hxCode" maxlength="6" inputmode="numeric" placeholder="000000" autocomplete="off"></label>
     <label>ชื่อเล่นหรือเลขที่<input id="hxName" maxlength="20" placeholder="เช่น ดาว 08" autocomplete="off"></label>
     <button class="accent wide" id="hxJoin">เข้าห้อง →</button>
-    <p>เข้าห้องแล้วกด “ฉันพร้อมแล้ว” จากนั้นรอครูสั่งเริ่ม ใช้ชื่อเล่นหรือเลขที่ ไม่ต้องกรอกชื่อจริง ครูจะเห็นชื่อและคะแนนบนจอ และดูผลย้อนหลังได้ 30 วัน</p>
+    <p>เข้าห้องแล้วกด “ฉันพร้อมแล้ว” จากนั้นรอครูสั่งเริ่ม ใช้ชื่อเล่นหรือเลขที่ ไม่ต้องกรอกชื่อจริง ผู้ร่วมกิจกรรมจะเห็นชื่อและคะแนนบนจอ ครู และดูผลย้อนหลังได้ 30 วัน</p>
     <div class="note">ถูก +10　จบคำ +50　ผิด −5<br>เวลาเดินพร้อมกันทุกเครื่อง แม้ยังไม่ได้เริ่มพิมพ์</div>
    </section>
    <section class="pane" id="hxSetup">
     <div class="eyebrow">02　/　TEACHER</div><h2>จัดการแข่งขัน</h2>
+    <div class="pit"><div class="eyebrow">01 — RACE CONTROL</div>
+<label>รูปแบบการแข่งขัน<select id="hxFormat">
+<option value="cup">🏆 ทัวร์นาเมนต์อัตโนมัติ</option>
+<option value="quick">🏁 แข่งรอบเดียว</option>
+<option value="team">⚑ แบ่งทีมสี</option>
+<option value="duel">⚔ ดวล 1 ต่อ 1</option>
+<option value="king">♛ ผู้ชนะอยู่ต่อ</option>
+<option value="all">◎ แข่งพร้อมกันทั้งห้อง</option></select></label>
+<label id="hxSizeBox">นักแข่งต่อกลุ่ม (สูงสุด)<select id="hxSize"><option>4</option><option>6</option><option selected>8</option><option>10</option></select></label>
+<div id="hxRules" role="status"></div></div>
+
     <label>ชื่อห้องเรียน<input id="hxLabel" placeholder="เช่น ป.6/1" maxlength="32"></label>
     <div class="pair"><label>ภาษา<select id="hxLang"><option value="en">English</option><option value="th">ไทย</option></select></label>
     <label>เวลา (วินาที)<select id="hxSec"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>180</option></select></label></div>
@@ -3607,15 +3681,11 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
  <label>รหัสผ่าน<input type="password" id="hxPassword" autocomplete="current-password" required></label>
  <button type="submit" id="hxAccess" class="accent wide">เข้าสู่ระบบครู</button>
  </form>
- <details id="hxPinRow"><summary>มีรหัสครูชั่วคราว</summary>
- <label>รหัสใช้ครั้งเดียวจากผู้ดูแล<input id="hxPin" type="password" placeholder="รหัสครูสำหรับ 1 ห้อง" autocomplete="off" maxlength="36"></label>
- <small>ใช้จัดกิจกรรมได้ 1 ห้อง โปรดส่งออกผลก่อนปิด ไม่มีการเก็บประวัติบนคลาวด์</small></details>
  </section>
  <div id="hxSigned" hidden><div class="flex"><b>✓ เข้าสู่ระบบครูแล้ว</b><button id="hxLogout">ออกจากระบบ</button></div><button id="hxHistory" class="wide">ประวัติการแข่งขันและอันดับย้อนหลัง ↗</button></div>
  <p id="hxStatus" role="status"></p>
 
-    <button class="accent wide" id="hxCreate">สร้างห้องจริง</button>
-    <button id="hxDemo" class="wide">ทดลองจอครู · นักเรียนจำลอง 12 คน</button>
+    <button class="accent wide" id="hxCreate">สร้างห้องแข่งขัน</button>
    </section>
   </div>
   <div id="hxConnection" class="note"></div>
@@ -3633,7 +3703,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
    <button id="hxProject" class="accent">เปิดจอคะแนน ↗</button><button id="hxLink">คัดลอกลิงก์</button>
    <select id="hxIP" aria-label="ที่อยู่เครือข่าย" hidden></select>
    <button id="hxPage">แสดงทั้งห้อง</button><button id="hxGo" class="gold">เริ่มพร้อมกัน</button>
-   <button id="hxStop">จบรอบ</button><button id="hxXls">Excel</button><button id="hxPrint">พิมพ์ / PDF</button>
+   <button hidden id="hxHold">พักระบบอัตโนมัติ</button><button hidden id="hxReplay">แข่งรอบนี้ใหม่</button><button id="hxStop">จบรอบ</button><button id="hxXls">Excel</button><button id="hxPrint">พิมพ์ / PDF</button>
   </div>
   <div id="hxSaved" role="status"></div><div id="hxBoard"></div>
   <div class="pane"><div class="flex"><h2>รายชื่อและสถานะ</h2><span id="hxReadyCount"></span></div><div id="hxRoster"></div></div>
@@ -3642,7 +3712,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
  <section class="pane wait" id="hxWait" hidden>
   <div id="hxIdentity" class="eyebrow"></div>
   <h2 id="hxMessage" aria-live="polite"></h2><div id="hxCounter"></div><p id="hxDetail"></p>
-  <button id="hxReady" class="accent">ฉันพร้อมแล้ว</button>
+  <section id="hxFans" hidden><div id="hxWatch"></div><div id="hxCheers"></div><div id="hxFanNote" role="status"></div></section><button id="hxReady" class="accent">ฉันพร้อมแล้ว</button>
  </section>
  </div>
 </dialog>
@@ -10837,77 +10907,11 @@ function bootHealth(){
     if (cloudEnabled()) { flushCloudQueue(); pullCloudRows(true); }
     loadThaiTrue3DFont();
 bootHealth();
-setupArena();
+
 
     requestAnimationFrame(animate);
 
 // Room logic, shared between the local classroom server and the isolated preview.
-function hkEngine(random,clock=Date.now) {
- const rooms=new Map(), fail=m=>{throw Error(m)}, blank=()=>({hits:0,tries:0,combo:0,words:0,score:0})
- function call(q){
-  const now=clock(), op=q.op, token=q.token
-  if(!/^[0-9a-f]{48}$/.test(token))fail('รหัสประจำเครื่องไม่ถูกต้อง')
-  for(const [c,r] of rooms)if(now-r.created>21600000)rooms.delete(c)
-  if(op==='create'){
-   for(const r of rooms.values())if(r.owner===token)return view(r,null,true)
-   const {deck,lang,sec,label,pack}=q.cfg
-   if(!['en','th'].includes(lang)||![30,60,90,120,180].includes(sec)||!Array.isArray(deck)||!deck.length||deck.length>1200||deck.some(w=>typeof w!=='string'||!w.trim()||w.length>110||!/^[a-zA-Zก-๎ ]+$/.test(w))||typeof label!=='string'||label.length>32||typeof pack!=='string'||pack.length>48)fail('กรุณาตรวจภาษาและชุดคำ')
-   let code
-   do{code=String(100000+random()%900000)}while(rooms.has(code))
-   const r={code,owner:token,created:now,phase:'lobby',at:0,used:0,round:1,cfg:{deck,lang,sec,label,pack},players:new Map()}
-   rooms.set(code,r);return view(r,null,true)
-  }
-  const r=rooms.get(q.code)
-  if(!r)fail('ไม่พบห้อง หรือครูปิดห้องแล้ว')
-  const total=r.cfg.sec*1000,end=r.at+total-r.used,owner=r.owner===token
-  let p=r.players.get(token)
-  if(r.phase==='run'&&now>=end){r.phase='done';r.at=end;r.used=total}
-  if(op==='join'&&!p&&!owner){
-   if(r.phase!=='lobby'||r.players.size>=50)fail('ห้องเต็มหรือเริ่มแข่งแล้ว')
-   const name=String(q.name||'').trim().replace(/[\u0000-\u001f]/g,'').slice(0,20)
-   if(!name||[...r.players.values()].some(x=>x.name.toLowerCase()===name.toLowerCase()))fail('กรุณาใช้ชื่อเล่นที่ไม่ซ้ำ')
-   p={name,ready:false,prev:null,...blank()};r.players.set(token,p)
-  }
-  if(!owner&&!p)fail('ไม่มีสิทธิ์เข้าห้องนี้')
-  if(!['join','sync'].includes(op)&&q.round!==r.round)fail('เปลี่ยนรอบแล้ว')
-  if(owner){
-   if(op==='close'){rooms.delete(r.code);return {closed:true}}
-   if(op==='kick'&&r.phase==='lobby')for(const [k,x] of r.players)if(x.name===q.name)r.players.delete(k)
-   if(op==='start'&&r.phase==='lobby'){
-    if(!r.players.size||[...r.players.values()].some(x=>!x.ready||now-x.seen>7000))fail('รอนักเรียนทุกคนพร้อม หรือเอาคนที่ขาดการเชื่อมต่อออกก่อน')
-    r.phase='run';r.at=now+4000
-   }else if(op==='pause'&&r.phase==='run'&&now>=r.at){r.used+=now-r.at;r.phase='pause';r.at=now}
-   else if(op==='resume'&&r.phase==='pause'){r.phase='run';r.at=now+3200}
-   else if(op==='finish'&&['pause','run'].includes(r.phase)){if(r.phase==='run')r.used+=Math.max(0,now-r.at);r.phase='done';r.at=now}
-   else if(op==='again'&&r.phase==='done'&&now>=r.at+2500){
-    r.round++;r.phase='lobby';r.at=r.used=0
-    for(const x of r.players.values())Object.assign(x,{prev:x.score,ready:false},blank())
-   }else if(!['sync','kick'].includes(op))fail('ยังทำรายการนี้ไม่ได้')
-  }else{
-   p.seen=now
-   if(op==='leave'){if(r.phase==='lobby')r.players.delete(token);return {closed:true}}
-   if(op==='ready'&&r.phase==='lobby')p.ready=true
-   if(!['sync','join','ready'].includes(op))fail('เฉพาะครูเจ้าของห้อง')
-   if(q.round===r.round&&q.stats&&((r.phase==='run'&&now>=r.at)||(['pause','done'].includes(r.phase)&&now<=r.at+2400&&r.used>0))){
-    const {hits,tries,combo}=q.stats, ms=r.used+(r.phase==='run'?now-r.at:0)
-    if([tries,hits,combo].every(Number.isSafeInteger)&&tries>=p.tries&&hits>=p.hits&&combo>=p.combo&&combo<=hits&&hits-p.hits<=tries-p.tries&&tries<=Math.ceil(ms*.035)+12&&tries<=7600){
-     let n=hits,w=0
-     while(n>=r.cfg.deck[w%r.cfg.deck.length].length)n-=r.cfg.deck[w++%r.cfg.deck.length].length
-     Object.assign(p,{tries,hits,combo,words:w,score:Math.max(0,hits*10+w*50-(tries-hits)*5)})
-    }
-   }
-  }
-  return view(r,p,op==='join'||q.full)
-  function view(r,p,full){
-   const {deck,...cfg}=r.cfg
-   return {code:r.code,now,round:r.round,phase:r.phase,at:r.at,used:r.used,cfg:full?r.cfg:cfg,
-    ...(p?{me:{...p}}:{rows:Array.from(r.players.values(),x=>({...x}))})}
-  }
- }
- return call
-}
-
-// Offline QR, byte mode, error correction L, versions 4 and 10.
 function qrSVG(url){
  const bytes=new TextEncoder().encode(url)
  if(bytes.length>271)return ''
@@ -10976,15 +10980,280 @@ function hkSafe(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':
 function hkMs(r,t){return Math.min(r.cfg.sec*1000,r.used+(r.phase==='run'?Math.max(0,t-r.at):0))}
 function hkRank(r,t){
  const ms=hkMs(r,t)
- return r.rows.map(x=>({...x,wpm:Math.round(x.hits*12000/Math.max(ms,3000)),acc:x.tries?Math.round(x.hits*100/x.tries):0}))
- .sort((a,b)=>b.score-a.score||b.hits-a.hits||b.acc-a.acc||b.combo-a.combo||a.name.localeCompare(b.name,'th'))
+ return r.rows.filter(x=>!r.cfg.active||r.cfg.active.includes(x.name)).map(x=>({...x,wpm:Math.round(x.hits*12000/Math.max(ms,3000)),acc:x.tries?Math.round(x.hits*100/x.tries):0}))
+ .sort((a,b)=>b.score-a.score||b.hits-a.hits||b.acc-a.acc||b.combo-a.combo||(a.name<b.name?-1:a.name>b.name?1:0))
 }
 function hkPrizes(rows){
  const best=(key,ok=x=>x.hits>0)=>rows.filter(ok).sort((a,b)=>key(b)-key(a))[0]?.name||'–'
  return [['แชมป์ประจำรอบ',best(x=>x.score)],['เร็วที่สุด',best(x=>x.wpm)],['แม่นที่สุด',best(x=>x.hits/x.tries,x=>x.words>=3)],['คอมโบสูงสุด',best(x=>x.combo)],['พัฒนาการดีเด่น',best(x=>x.score-x.prev,x=>x.prev!=null&&x.score>x.prev)],['ไร้ข้อผิดพลาด',best(x=>x.words,x=>x.tries===x.hits&&x.words>=5)]]
 }
 function hkClock(sec){return String(Math.floor(sec/60)).padStart(2,'0')+':'+String(sec%60).padStart(2,'0')}
+const hkPaint=['#36e5ff','#ff5571','#ffbf3b','#7af58e','#ae87ff','#ff7bd2','#fb8443','#62a5ff','#22f2bc','#efed67','#fba78d','#86b5ff','#d493ff','#a8e65c']
+const hkTeam=['แดง','น้ำเงิน','เขียว','เหลือง'],hkTeamPaint=['#ff506c','#5aafff','#3ee7ad','#ffcb41']
+const hkGarage=new Map()
+function hkCar(color){
+ if(hkGarage.has(color))return hkGarage.get(color)
+ // Project a lit low-poly single-seater onto a transparent supersampled surface.
+ const c=document.createElement('canvas');c.width=440;c.height=196
+ const g=c.getContext('2d'),parts=[],V=THREE.Vector3
+ const ink='#15203b',dark='#111526',white='#e1f7ff'
+ const view=new V(.28,.61,.84).normalize(),right=new V(.949,0,-.316),up=new V().crossVectors(view,right).normalize(),sun=new V(.4,1,.36).normalize()
+ function mesh(geometry,x,y,z,paint){
+  const a=geometry.attributes.position,idx=geometry.index
+  for(let i=0;i<(idx?idx.count:a.count);i+=3){
+   const points=[0,1,2].map(k=>new V().fromBufferAttribute(a,idx?idx.getX(i+k):i+k).add(new V(x,y,z)))
+   const [p,q,r]=points,n=q.clone().sub(p).cross(r.clone().sub(p)).normalize()
+   if(n.dot(view)<0)continue
+   const light=.54+.54*Math.max(0,n.dot(sun))+.13*Math.max(0,n.y)
+   const shade='#'+new THREE.Color(paint).multiplyScalar(light*light).getHexString()
+   parts.push({d:points.reduce((z,v)=>z+v.dot(view),0)/3,shade,points:points.map(v=>[222+v.dot(right)*41,122-v.dot(up)*41])})
+  }
+  geometry.dispose()
+ }
+ const box=(x,y,z,w,h,d,p)=>mesh(new THREE.BoxGeometry(w,h,d),x,y,z,p)
+ const cyl=(x,y,z,r,d,p)=>mesh(new THREE.CylinderGeometry(r,r,d,18).rotateX(Math.PI/2),x,y,z,p)
+ box(0,.32,0,7.8,.34,1.82,dark)
+ box(-.65,.76,0,4.5,.65,2.52,color)
+ box(-.54,1.09,0,3.9,.12,2.1,ink)
+ box(-1.57,1.32,0,2.36,.52,1.13,color)
+ box(.73,1,0,2.8,.49,1.4,color)
+ box(2.99,.75,0,2.17,.47,.72,color)
+ box(2.87,1,0,1.77,.07,.24,white)
+ box(3.8,.32,0,1,.25,3.72,ink)
+ box(3.61,.49,0,.34,.14,3.69,color)
+ box(-3.67,1.03,0,.22,1.57,.49,ink)
+ box(-3.88,1.9,0,1.04,.2,3.41,color)
+ box(-3.9,2.03,0,.25,.08,3.42,white)
+ box(-4.05,.62,0,.32,.25,.49,'#ff4064')
+ mesh(new THREE.SphereGeometry(.68,14,9).scale(1,.92,.9),-.19,1.41,0,white)
+ mesh(new THREE.SphereGeometry(.63,14,7).scale(.9,.53,1),.03,1.54,.04,'#093257')
+ for(const z of [-1,1]){
+  box(-.44,.7,1.29*z,3.37,.19,.05,white)
+  box(-3.92,1.79,z*1.72,1.01,.66,.12,ink)
+  box(3.8,.52,z*1.84,.99,.46,.1,color)
+  for(const x of [-2.72,2.43]){
+   box(x,.58,z*1.15,.26,.17,1.52,dark)
+   cyl(x,.76,z*1.69,.79,.98,dark)
+   cyl(x,.76,z*2.19,.59,.06,'#405374')
+   cyl(x,.76,z*2.25,.47,.06,ink)
+   cyl(x,.76,z*2.29,.29,.06,color)
+   cyl(x,.76,z*2.33,.14,.06,white)
+  }
+ }
+ parts.sort((a,b)=>a.d-b.d)
+ for(const f of parts){
+  g.beginPath();for(const p of f.points)g.lineTo(...p)
+  g.closePath();g.fillStyle=g.strokeStyle=f.shade;g.lineWidth=1.15;g.fill();g.stroke()
+ }
+ hkGarage.set(color,c);return c
+}
+function hkSky(g){
+ const sky=g.createLinearGradient(0,0,0,126)
+ sky.addColorStop(0,'#101639');sky.addColorStop(.66,'#6246ad');sky.addColorStop(1,'#ff8a80');g.fillStyle=sky;g.fillRect(0,0,1200,135)
+ const rect=(x,y,w,h,c)=>{g.fillStyle=c;g.fillRect(x,y,w,h)}
+ for(let i=0;i<88;i++)rect((i*137)%1200,(i*49)%74,1.8,1.8,'#adc9ff')
+ g.fillStyle='#ffdfa3';g.beginPath();g.arc(827,78,54,0,7);g.fill()
+ for(let i=0;i<9;i++)rect(770,52+i*8,114,1+i*.45,'#82549a')
+ for(let k=0;k<2;k++)for(let i=0;i<47;i++){
+  let x=i*27-12+k*10,y=35+(i*13%45)+k*15
+  rect(x,y,27,110-y,k?'#18254b':'#393674')
+  if(i%4===0)rect(x+12,y-19,2,21,'#9097ff')
+  for(let j=0;j<3;j++)for(let m=0;m<5;m++)if((i+j*2+m)%3)rect(x+3+7*j,y+4+m*7,4,2,k?'#51739b':'#b1a3ff')
+ }
+ rect(0,82,1200,55,'#101530')
+ for(let i=0;i<1100;i++)rect(i*43%1200,84+(i*79%27),3,3,hkPaint[(i*13%17)%14])
+ for(const x of [75,390,926,1150]){
+  rect(x-2,30,5,70,'#131f46')
+  let glow=g.createRadialGradient(x,29,3,x,29,84);glow.addColorStop(0,'#d3fcffcd');glow.addColorStop(1,'#5288ff00');rect(x-90,-60,180,168,glow)
+  for(let j=0;j<9;j++)for(let m=0;m<3;m++)rect(x-34+j*8,17+7*m,6,5,'#ecffff')
+ }
+ rect(0,107,1200,28,'#101c3d');rect(0,106,1200,3,'#55ecff')
+ for(let i=0;i<6;i++){
+  g.font='italic 900 16px Arial';g.fillStyle=i%2?'#ffc958':'#83f7ff';g.fillText(i%2?'///   KRUCOM':'///   HOT KEYS 3D',i*200+30,128)
+ }
+}
+function hkCircuit(n){
+ const c=document.createElement('canvas');c.width=1200;c.height=760
+ const g=c.getContext('2d');hkSky(g)
+ const dy=590/n
+ g.save();g.transform(1,0,-.085,1,0,0)
+ for(let i=0;i<n;i++){
+  let y=143+i*dy
+  const pat=g.createLinearGradient(0,y,0,y+dy)
+  pat.addColorStop(0,'#131f3b');pat.addColorStop(1,i%2?'#233451':'#283b5e')
+  g.fillStyle=pat;g.fillRect(0,y,1310,dy)
+  g.fillStyle='#62779b';g.fillRect(0,y,1320,1.6)
+  for(let x=20;x<1300;x+=105){g.fillStyle='#afdbff38';g.fillRect(x,y+dy*.75,40,2.5)}
+  g.fillStyle='#9faedd55';g.fillRect(220,y+dy*.18,4,dy*.66);g.fillRect(220,y+dy*.18,55,3);g.fillRect(220,y+dy*.84,55,3)
+ }
+ for(let i=0;i<49;i++)for(let j=0;j<3;j++){g.fillStyle=(i+j)%2?'#d1e4ff':'#09132c';g.fillRect(1138+j*12,143+12*i,12,12)}
+ g.restore()
+ for(const y of [135,733]){
+  g.fillStyle='#51deff';g.fillRect(0,y,1200,8)
+  for(let i=0;i<1200;i+=52){g.fillStyle='#4266df';g.fillRect(i,y,26,8)}
+ }
+ return c
+}
+
+const hkIcons=['👏 ปรบมือ','🔥 สู้ ๆ','💛 ส่งใจ','🚀 เร่งเลย','🎉 สุดยอด']
+function hkFormat(c){
+ return ({cup:'สุ่มกลุ่มละไม่เกิน '+(c.size||8)+' คน · 2 อันดับแรกที่พิมพ์ถูกเข้าชิง · พัก 12 วิ',team:'สุ่ม 2 หรือ 4 ทีม · ตัดสินด้วยคะแนนเฉลี่ยต่อคน',king:'สุ่มคิว · ผู้ชนะอยู่ต่อจนถึงคนสุดท้าย · พัก 12 วิ',duel:'ดวล 1 ต่อ 1 · รับ 2 คน',quick:'แข่งรอบเดียว · โฟกัสกลุ่มผู้นำ',all:'แข่งพร้อมกัน · หมุนเวียนแสดงทั้งห้อง'})[c.race]||'แข่งขันพร้อมกัน'
+}
+function hkStage(r){
+ const c=r.cfg
+ return ({cup:!c.heat?'ทัวร์นาเมนต์':c.heats===1||c.heat>c.heats?'รอบชิงชนะเลิศ':'กลุ่ม '+String.fromCharCode(64+c.heat)+' / '+c.heats,king:'ผู้ชนะอยู่ต่อ'+(c.heat?' · '+c.heat+' / '+c.heats:''),quick:'แข่งรอบเดียว',team:'ศึกทีมสี',duel:'ดวล 1 ต่อ 1',all:'แข่งทั้งห้อง'})[c.race]||'รอบ '+r.round
+}
+function hkTeamId(c,name){return c.lineup.indexOf(name)%(c.lineup.length>=8?4:2)}
+function hkGroup(r,name){
+ const c=r.cfg
+ if(!c.lineup)return ''
+ const i=c.lineup.indexOf(name)
+ return c.race==='team'?'ทีม'+hkTeam[hkTeamId(c,name)]:c.race==='cup'&&c.heats>1?'กลุ่ม '+String.fromCharCode(65+i%c.heats):c.race==='king'?'คิว '+(i+1):'รถ '+(i+1)
+}
+function hkTeamScores(c,rows){
+ if(c.race!=='team'||!c.lineup)return ''
+ return hkTeam.map((name,i)=>{
+  const members=rows.filter(x=>hkTeamId(c,x.name)===i)
+  return {name,avg:members.length?members.reduce((s,x)=>s+x.score,0)/members.length:-1}
+ }).filter(x=>x.avg>=0).sort((a,b)=>b.avg-a.avg).map(x=>x.name+' '+Number(x.avg.toFixed(2))).join('　')
+}
+function hkDelay(r,t){
+ const c=r.cfg
+ const next=c.race==='king'?'ผู้ท้าชิง '+c.lineup[c.heat+1]:c.heat===c.heats?'รอบชิง':'กลุ่ม '+String.fromCharCode(65+c.heat)
+ return next+(c.hold?' · ครูพักระบบอัตโนมัติ':' ใน '+Math.max(0,Math.ceil((r.at+12000-t)/1000))+' วิ')
+}
+function hkSummary(r,rows,t){
+ const c=r.cfg
+ if(t<r.at+2500)return 'กำลังรวมคะแนน'
+ if(c.emptyFinal)return 'ไม่มีผู้ผ่านเข้าชิง · ครูเลือกแข่งใหม่ได้'
+ if(c.race==='team')return 'เฉลี่ยต่อคน　'+hkTeamScores(c,rows)
+ if(c.more){
+  const qualify=rows.slice(0,2).filter(x=>x.hits).map(x=>x.name).join(' • ')
+  return (c.race==='king'?'อยู่ต่อ '+(rows[0]?.hits?rows[0].name:c.active[0]):'เข้าชิง '+(qualify||'ยังไม่มีผู้ผ่าน'))+'　/　'+hkDelay(r,t)
+ }
+ return rows[0]?.hits?'🏁 '+hkStage(r)+'　·　ยินดีกับ '+rows[0].name:'รอครูจัดรอบใหม่'
+}
+function hkWait(r,name,t){
+ const c=r.cfg,idx=c.lineup.indexOf(name),group=hkGroup(r,name)
+ if(r.phase==='done')return group+' · '+hkSummary(r,hkRank(r,t),t)
+ if(c.qualified.includes(name))return group+' · ผ่านเข้าชิงแล้ว รอรอบชิง'
+ const away=c.race==='cup'?idx%c.heats+1-c.heat:idx-c.heat
+ if(away<=0)return group+' · จบรอบของคุณแล้ว เชียร์เพื่อนต่อได้เลย'
+ if(r.phase==='pause')return group+' · ครูพักการแข่งขัน'
+ const secs=Math.ceil(Math.max(0,r.at-t)/1000+c.sec-hkMs(r,t)/1000+12+(away-1)*(c.sec+22))
+ return group+' · '+(away===1?'รอบต่อไปเป็นของคุณ':'อีก '+away+' รอบ')+' · ถึงคิวในประมาณ '+hkClock(secs)
+}
+function hkStadium(root,r,t,opts){
+ const rows=hkRank(r,t),c=r.cfg,remaining=Math.ceil(c.sec-hkMs(r,t)/1000),count=r.phase==='run'&&t<r.at
+ const rolling=opts.all,length=rows.length
+ const pages=Math.max(1,Math.ceil((length-2)/8)),page=rolling?Math.floor(hkMs(r,t)/7200)%pages:0
+ const visible=length>10?[...rows.slice(0,2),...rows.slice(2+8*page,10+8*page)]:rows
+ const run=r.phase==='run'&&!count&&remaining>0
+ let scene=root.sceneRace
+ if(!scene||scene.id!==r.code+'/'+r.round){
+  scene=root.sceneRace={id:r.code+'/'+r.round,coords:new Map(),last:0,data:{rows},reduced:matchMedia('(prefers-reduced-motion: reduce)').matches}
+  root.innerHTML='<section class="circuit"><div class="dash"><div><div class="brand signal">HOT KEYS 3D　 /　 RACING ARENA</div><strong class="cupTitle"></strong><div class="raceInfo"></div></div><div class="clock"></div></div><div class="track"><i></i></div><div class="arenaBody"><div class="viewport"><canvas width="1200" height="760" aria-label="สนามแข่งรถจากคะแนนสด"></canvas><div class="countLights"></div><div class="fanPulse"></div></div><aside><div class="orderHead">อันดับสด <span>คะแนน</span></div><div class="topRows"></div></aside></div><div class="news"><b>LIVE</b><span></span><small></small></div></section>'
+  const get=k=>root.querySelector(k)
+  scene.canvas=get('canvas')
+  if(!scene.canvas)return
+  for(const k of ['cupTitle','raceInfo','clock','countLights','fanPulse','topRows','news'])scene[k]=get('.'+k)
+  scene.track=get('.track i')
+  scene.win=root.ownerDocument.defaultView
+  scene.frame=(stamp)=>{
+   if(root.sceneRace!==scene||scene.win.closed||!root.isConnected)return
+   if(!scene.reduced&&stamp-scene.last>=30){scene.last=stamp;hkPaintFrame(scene,stamp)}
+   if(!scene.reduced)scene.win.requestAnimationFrame(scene.frame)
+  }
+  scene.win.requestAnimationFrame(scene.frame)
+ }
+ if(!scene.canvas){scene.data={rows};return}
+ const prior=scene.data,stamp=scene.win.performance.now()
+ const id=name=>Math.max(0,(c.lineup||c.active||rows.map(x=>x.name)).indexOf(name))
+ const paint=name=>c.race==='team'?hkTeamPaint[hkTeamId(c,name)]:hkPaint[id(name)%hkPaint.length]
+ const trackRows=visible.slice().sort((a,b)=>id(a.name)-id(b.name))
+ const lanes=Math.max(5,visible.length)
+ if(scene.lanes!==lanes){scene.lanes=lanes;scene.bg=hkCircuit(lanes)}
+ scene.data={rows,trackRows,paint,run,count,stamp,progress:r.phase==='done'?1:hkMs(r,t)/(c.sec*1000),finish:r.phase==='done'}
+ if(opts.notice&&opts.notice!==scene.lastNotice)scene.focusUntil=stamp+2300
+ scene.lastNotice=opts.notice
+ const width=Math.min(148,Math.floor(1170/lanes))
+ for(const [i,x] of trackRows.entries()){
+  const dy=590/lanes,y=143+dy*(i+(lanes-trackRows.length)/2+.5)
+  const racer=scene.coords.get(x.name)||{x:310-y*.085,score:0,hits:0,tries:0}
+  const top=Math.max(1,rows[0].score),ratio=x.score/top
+  const distance=scene.data.progress+.19*(1-scene.data.progress)*Math.min(top/400,1)
+  racer.target=310-y*.085+ratio*distance*820
+  racer.y=y;racer.width=width;racer.place=rows.indexOf(x)+1
+  if(x.tries-x.hits>racer.tries-racer.hits)racer.bump=stamp+470
+  if(x.hits>racer.hits){racer.boost=stamp+1050;racer.streak=x.tries-x.hits>racer.tries-racer.hits?0:(racer.streak||0)+x.hits-racer.hits}
+  if(x.tries-x.hits>racer.tries-racer.hits)racer.streak=0
+  Object.assign(racer,{score:x.score,hits:x.hits,tries:x.tries})
+  scene.coords.set(x.name,racer)
+ }
+ const change=(e,v)=>{if(e.textContent!==v)e.textContent=v}
+ change(scene.cupTitle,hkStage(r)+'　·　'+c.label)
+ change(scene.raceInfo,'ห้อง '+r.code+'　/　'+c.pack+'　·　'+length+' นักแข่ง　·　'+Math.max(0,(c.lineup||rows).length-length)+' กองเชียร์')
+ change(scene.clock,count?Math.ceil((r.at-t)/1000)+' วิ':hkClock(remaining))
+ scene.clock.classList.toggle('urgent',remaining<=10&&run)
+ scene.track.style.width=(100-scene.data.progress*100)+'%'
+ const banner=opts.off?'รอการเชื่อมต่อ':r.phase==='pause'?'พักการแข่งขัน':r.phase==='done'||remaining===0?'🏁 รวมคะแนน':count?'เตรียมพิมพ์　'+Math.ceil((r.at-t)/1000):t-r.at<800?'GO!':''
+ change(scene.countLights,banner)
+ const cheers=r.rows.filter(x=>x.cheer_at>0&&t-x.cheer_at<2750&&hkIcons[x.cheer-1])
+ const pulse=cheers.length?[...new Set(cheers.map(x=>hkIcons[x.cheer-1].split(' ')[0]))].join(' ')+' × '+cheers.length:''
+ change(scene.fanPulse,pulse)
+ const board=visible.map(x=>{
+  const i=rows.indexOf(x),before=opts.ranks.get(x.name),up=before>i
+  if(up&&run&&x.score&&i<3){scene.flash=x.name+' แซงขึ้นอันดับ '+(i+1);scene.until=t+2500;scene.focus=x.name;scene.focusUntil=stamp+2100}
+  return '<div class="position" style="--car:'+paint(x.name)+'"><b>'+(i+1)+'</b><div>'+hkSafe(x.name)+'<small>'+(c.race==='team'?hkGroup(r,x.name)+' · ':'')+x.wpm+' WPM · '+x.acc+'%</small></div><strong>'+x.score.toLocaleString('en-US')+'</strong></div>'
+ }).join('')
+ if(board!==scene.board){scene.board=board;scene.topRows.innerHTML=board}
+ const news=c.race==='team'?'เฉลี่ยต่อคน　'+hkTeamScores(c,rows):opts.notice||(t<scene.until?scene.flash:remaining<=10?'โค้งสุดท้าย!':c.more&&c.race==='cup'?'2 อันดับแรกที่พิมพ์ถูกผ่านเข้าชิง':run&&rows[0]?.score?'นำโดย '+rows[0].name+'　•　'+rows[0].score+' คะแนน':'ส่งกำลังใจให้นักแข่งกันเลย')
+ change(scene.news.querySelector('span'),news)
+ change(scene.news.querySelector('small'),length>10?'กลุ่มภาพ '+(page+1)+' / '+pages:'KRUCOM　///')
+ if(scene.reduced||!prior.trackRows)hkPaintFrame(scene,stamp)
+}
+function hkPaintFrame(scene,stamp){
+ const {trackRows,paint,run}=scene.data,g=scene.canvas.getContext('2d')
+ const moving=run&&!scene.reduced
+ g.drawImage(scene.bg,0,0)
+ for(const x of trackRows){
+  const a=scene.coords.get(x.name),h=a.width*196/440,color=paint(x.name)
+  a.x+=scene.reduced?a.target-a.x:(a.target-a.x)*.105
+  const px=a.x,py=a.y+(moving&&stamp<a.bump?Math.sin(stamp*.09)*4:0)
+  if(moving&&stamp<scene.focusUntil&&x.name===(scene.lastNotice?scene.data.rows[0].name:scene.focus)){
+   const light=g.createRadialGradient(px,py,8,px,py,156)
+   light.addColorStop(0,color+'aa');light.addColorStop(1,color+'00')
+   g.fillStyle=light;g.fillRect(px-160,py-82,320,164)
+  }
+  g.save();g.translate(px,py)
+  if(moving&&stamp<a.boost){
+   const turbo=a.streak>=10
+   const w=(turbo?177:85)+Math.sin(stamp*.021)*14
+   let fire=g.createLinearGradient(-w-a.width*.3,0,-a.width*.3,0)
+   fire.addColorStop(0,color+'00');fire.addColorStop(.8,turbo?'#ffac35':color);fire.addColorStop(1,'white')
+   g.fillStyle=fire
+   for(const i of [-1,0,1])g.fillRect(-w-a.width*.33+Math.abs(i)*24,i*8,w-Math.abs(i)*24,i?3:6)
+   if(turbo){g.font='italic 900 16px Arial';g.fillStyle='#ffe48a';g.fillText('TURBO',-a.width*.33-83,-10)}
+  }
+  g.fillStyle='#0008';g.beginPath();g.ellipse(0,h*.15,a.width*.46,h*.32,0,0,7);g.fill()
+  g.rotate(-.18)
+  g.drawImage(hkCar(color),-a.width/2,-h/2,a.width,h)
+  g.restore()
+  const y=a.y
+  g.fillStyle='#0a112adb';g.fillRect(0,y-21,171,42)
+  g.fillStyle=color;g.fillRect(0,y-21,7,42)
+  g.font='bold 23px Tahoma, sans-serif';g.fillText(String(a.place).padStart(2,'0'),14,y+8)
+  g.fillStyle='#fff';g.fillText(x.name,52,y+8,112)
+  if(a.place===1&&x.hits){g.fillStyle='#ffdd66';g.beginPath();g.moveTo(px+6,y-h*.44);g.lineTo(px-4,y-h*.44-10);g.lineTo(px+16,y-h*.44-10);g.fill()}
+ }
+}
+
 function hkDraw(root,r,t,opts){
+ if(!root)return
+ const field=r.phase==='run'||r.phase==='pause'||(r.phase==='done'&&t-r.at<2500)
+ if(field){hkStadium(root,r,t,opts);return}
+ if(root.sceneRace){root.sceneRace=null;root.hk=null}
+
  const rows=hkRank(r,t),esc=hkSafe,ms=hkMs(r,t),s=Math.ceil(r.cfg.sec-ms/1000),wait=r.phase==='lobby',done=r.phase==='done',count=r.phase==='run'&&r.at>t
  const ready=rows.filter(x=>x.ready&&t-x.seen<7000).length
  const title=wait?'รอผู้เล่น':count?'กำลังจะเริ่ม':done?(t<r.at+2500?'รวมคะแนน':'จบการแข่งขัน'):r.phase==='pause'?'พักการแข่งขัน':'กำลังแข่งขัน'
@@ -10993,13 +11262,14 @@ function hkDraw(root,r,t,opts){
  const phase=r.round+'-'+r.phase+'-'+page+'-'+podium
  const last=root.hk||{},prev=new Map()
  if(phase===last.phase)for(const e of root.querySelectorAll('[data-hkrow]'))prev.set(e.dataset.hkrow,e.getBoundingClientRect().top)
- const art=opts.demo?'DEMO · ข้อมูลจำลอง':opts.off?'ขาดการเชื่อมต่อ':'LIVE ARENA'
- const body=['<section class="screen"><div class="top"><div><div class="brand signal">'+art+'　 /　 HOT KEYS 3D</div><div class="headline">'+esc(r.cfg.label)+' · '+title+'</div><div class="small">รอบ '+r.round+'　/　'+esc(r.cfg.lang.toUpperCase())+' · '+esc(r.cfg.pack)+' · '+r.cfg.sec+' วินาที　/　'+rows.length+' คน</div></div>',
+ const art=opts.off?'ขาดการเชื่อมต่อ':'LIVE ARENA'
+ const body=['<section class="screen"><div class="top"><div><div class="brand signal">'+art+'　 /　 HOT KEYS 3D</div><div class="headline">'+esc(r.cfg.label)+' · '+esc(hkStage(r))+' · '+title+'</div><div class="small">รอบ '+r.round+'　/　'+esc(r.cfg.lang.toUpperCase())+' · '+esc(r.cfg.pack)+' · '+r.cfg.sec+' วินาที　/　'+rows.length+' คน</div></div>',
  '<div><div class="small">รหัสห้อง</div><div class="pin">'+esc(r.code)+'</div></div><div><div class="small">'+(wait?'พร้อมแล้ว':count?'เริ่มใน':'เวลาคงเหลือ')+'</div><div class="clock '+(s<=10&&!wait&&!done?'urgent':'')+'">'+(wait?ready+' / '+rows.length:count?Math.ceil((r.at-t)/1000):done?'00:00':hkClock(s))+'</div></div></div><div class="track"><i style="width:'+(done?0:100*(1-ms/(r.cfg.sec*1000)))+'%"></i></div>']
  if(wait){
-  body.push('<div class="lobby">'+(opts.qr?'<div class="qr">'+opts.qr+'</div>':'')+'<div><div class="small">'+(opts.demo?'โหมดทดลอง · ไม่มีห้องจริง':opts.qr?'สแกน QR หรือเปิดเกมแล้วกรอกรหัส':'เปิดเกม เลือก “แข่งสด” แล้วกรอกรหัส')+'</div><div class="pin">'+esc(r.code)+'</div><div class="headline">'+(rows.length&&ready===rows.length?'พร้อมทุกคนแล้ว':'เข้าห้องแล้วกด “พร้อม”')+'</div><div class="names">'+rows.slice(0,14).map(x=>esc(x.name)+(x.ready?' ✓':'')).join('　')+(rows.length>14?'　+'+(rows.length-14):'')+'</div></div></div>')
+  body.push('<div class="lobby">'+(opts.qr?'<div class="qr">'+opts.qr+'</div>':'')+'<div><div class="small">'+(opts.qr?'สแกน QR หรือเปิดเกมแล้วกรอกรหัส':'เปิดเกม เลือก “แข่งสด” แล้วกรอกรหัส')+'</div><div class="pin">'+esc(r.code)+'</div><div class="headline">'+(rows.length&&ready===rows.length?'พร้อมทุกคนแล้ว':'เข้าห้องแล้วกด “พร้อม”')+'</div><div class="names">'+rows.slice(0,14).map(x=>esc(x.name)+(x.ready?' ✓':'')).join('　')+(rows.length>14?'　+'+(rows.length-14):'')+'</div></div></div>')
  }else if(podium){
-  body.push('<div class="stand">')
+  body.push('<div class="nextline">'+hkSafe(hkSummary(r,rows,t))+'</div><div class="stand">')
+  if(!rows[0]?.hits)body.push('<div class="headline">ยังไม่มีผู้พิมพ์ถูกในรอบนี้</div>')
   for(const i of [1,0,2])if(rows[i]?.hits)body.push('<div class="medal" style="--c:'+['#ffe28d','#c5dafa','#ffb888'][i]+'">'+['👑','🥈','🥉'][i]+'<strong>'+esc(rows[i].name)+'</strong>'+rows[i].score.toLocaleString('en-US')+' คะแนน<div class="plinth" style="height:'+ [2,1.4,1.1][i]+'em">'+(i+1)+'</div></div>')
   body.push('</div><div class="awards">'+hkPrizes(rows).map(([a,b])=>'<div><span class="small">'+a+'</span><br>'+esc(b)+'</div>').join('')+'</div>')
  }else{
@@ -11011,10 +11281,21 @@ function hkDraw(root,r,t,opts){
   })
   body.push('</div>')
  }
- body.push('<div class="foot flex"><span>'+esc(opts.notice||'KRUCOM GAME STUDIO　 /　 CLASSROOM ARENA')+'</span><span>'+(wait?esc(opts.url?.length>60?'เปิดเกมแล้วใส่รหัสห้อง':opts.url||''):done?'ผลการแข่งขัน · รอบ '+r.round:opts.all?'หน้า '+(page+1)+' / '+pages:'10 อันดับแรก')+'</span></div></section>')
+ body.push('<div class="foot flex"><span>'+esc((wait?hkFormat(r.cfg):opts.notice)||'KRUCOM GAME STUDIO　 /　 RACING ARENA')+'</span><span>'+(wait?esc(opts.url?.length>60?'เปิดเกมแล้วใส่รหัสห้อง':opts.url||''):done?'ผลการแข่งขัน · รอบ '+r.round:opts.all?'หน้า '+(page+1)+' / '+pages:'10 อันดับแรก')+'</span></div></section>')
  const content=body.join('')
+ if(podium&&phase===last.phase&&last.staticRows===JSON.stringify(rows.map(x=>[x.name,x.score]))){
+  const label=root.querySelector('.nextline');if(label)label.textContent=hkSummary(r,rows,t)
+  return
+ }
  if(last.content===content)return
- root.hk={content,phase};root.innerHTML=content
+ root.hk={content,phase,staticRows:JSON.stringify(rows.map(x=>[x.name,x.score]))};root.innerHTML=content
+ if(podium&&r.cfg.lineup){
+  for(const e of root.querySelectorAll('.medal')){
+   const name=e.querySelector('strong').textContent
+   const paint=r.cfg.race==='team'?hkTeamPaint[hkTeamId(r.cfg,name)]:hkPaint[r.cfg.lineup.indexOf(name)%hkPaint.length]
+   const car=document.createElement('canvas');car.width=440;car.height=196;car.className='podCar';car.getContext('2d').drawImage(hkCar(paint),0,0);e.prepend(car)
+  }
+ }
  if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
   for(const e of root.querySelectorAll('[data-hkrow]'))if(prev.has(e.dataset.hkrow)){
    const delta=prev.get(e.dataset.hkrow)-e.getBoundingClientRect().top
@@ -11026,13 +11307,14 @@ function hkDraw(root,r,t,opts){
  }
 }
 
+setupArena();
 function setupArena(){
  const D=el('hkArena'),$=k=>el('hx'+k),click=(k,f)=>$(k).addEventListener('click',f)
  const lan=/*HK_LAN*/null,cloud=Object.freeze({url:window.STUDIO_CONFIG?.url||'',key:window.STUDIO_CONFIG?.publishableKey||''})
  const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0]
  const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')
- let a=null,win=null,engine=null,guests=[],inFlight=false,urgent=false,offset=0,last=0,serial=0
- let all=false,rank=new Map(),notice='',until=0,qr='',link='',records=new Map(),demoAt=0,renderAt=0
+ let a=null,win=null,inFlight=false,urgent=false,offset=0,last=0,serial=0
+ let all=false,rank=new Map(),notice='',until=0,qr='',link='',records=new Map(),syncAt=0,renderAt=0
  let socket=null,heartbeat=0
  const now=()=>performance.now()+offset
  const alertText=t=>{$('Alert').textContent=t}
@@ -11043,10 +11325,10 @@ function setupArena(){
   $('Login').hidden=!!lan||!!grant;$('Signed').hidden=!grant
   $('Connection').textContent=lan?'เครือข่ายห้องเรียน':'นักเรียนใช้ชื่อเล่นหรือเลขที่เท่านั้น • ห้องละไม่เกิน 50 คน • ครูให้เปิดหน้าควบคุมไว้จนบันทึกผลเสร็จ'
   $('Status').textContent=grant?'เก็บผลย้อนหลังได้ 30 วัน · ออกจากระบบเมื่อใช้เครื่องร่วมกัน':''
-  $('Create').hidden=!lan&&!grant&&!$('Pin').value.trim()
+  $('Create').hidden=!lan&&!grant
  }
  async function checkNetwork(){
-  if(lan||networkCheck||engine)return
+  if(lan||networkCheck)return
   networkCheck=true
   try{const info=await rpc({op:'ping'});if(info.online){$('Net').textContent='● ออนไลน์ · 50 ที่นั่ง';$('Net').className='ok'}}
   catch{$('Net').textContent='ตรวจการเชื่อมต่ออีกครั้ง';$('Net').className='warn'}
@@ -11054,9 +11336,8 @@ function setupArena(){
  }
  function erase(){
   grant='';pastId++;archive=[];archiveSheet=[];$('Past').hidden=true;$('HistoryRows').replaceChildren();$('Group').replaceChildren();$('Round').replaceChildren()
-  $('Email').value='';$('Pin').value='';$('Password').value='';settings()
+  $('Email').value='';$('Password').value='';settings()
  }
- $('Pin').addEventListener('input',()=>{$('Create').hidden=!grant&&$('Pin').value.trim().length!==36})
  $('Sign').addEventListener('submit',async ev=>{
   ev.preventDefault()
   if($('Access').disabled||a)return
@@ -11069,7 +11350,7 @@ function setupArena(){
    if(error||!data.session)throw Error('กรุณาตรวจอีเมลและรหัสผ่านของบัญชีครู')
    const ok=await rpc({op:'teacher'},data.session.access_token)
    if(!ok.teacher||!D.open||a)throw Error('กรุณาเข้าสู่ระบบครูอีกครั้ง')
-   grant=data.session.access_token;$('Pin').value='';settings();alertText('')
+   grant=data.session.access_token;settings();alertText('')
   }catch(e){
    grant='';if(teacher)await teacher.auth.signOut({scope:'local'}).catch(()=>{})
    $('Status').textContent=e.name==='TypeError'?'เชื่อมต่อระบบเข้าสู่ระบบไม่ได้ กรุณาตรวจเครือข่าย':e.message
@@ -11089,8 +11370,8 @@ function setupArena(){
   if(selected){
    const rows=hkRank(selected,selected.at)
    const prizes=hkPrizes(rows)
-   data.push(['อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล'])
-   rows.forEach((x,i)=>data.push([i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(z=>z[1]===x.name).map(z=>z[0]).join(' / ')]))
+   data.push(['อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล','ทีม / กลุ่ม'])
+   rows.forEach((x,i)=>data.push([i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(z=>z[1]===x.name).map(z=>z[0]).join(' / '),hkGroup(selected,x.name)]))
   }else{
    const by=new Map()
    for(const r of list)for(const x of hkRank(r,r.at)){
@@ -11105,7 +11386,7 @@ function setupArena(){
  }
  function chooseGroup(){
   const list=archive.filter(r=>r.cfg.label===$('Group').value)
-  $('Round').innerHTML='<option value="best">อันดับความเร็ว · 30 วัน</option>'+list.map((r,i)=>'<option value="'+i+'">'+hkSafe(new Date(r.at).toLocaleString('th-TH')+' · '+r.code+' / '+r.round+' · '+r.cfg.lang.toUpperCase()+' '+r.cfg.pack+' '+r.cfg.sec+' วิ')+'</option>').join('')
+  $('Round').innerHTML='<option value="best">อันดับความเร็ว · 30 วัน</option>'+list.map((r,i)=>'<option value="'+i+'">'+hkSafe(new Date(r.at).toLocaleString('th-TH')+' · '+r.code+' / '+r.round+' · '+hkStage(r)+' · '+r.cfg.lang.toUpperCase()+' '+r.cfg.pack+' '+r.cfg.sec+' วิ')+'</option>').join('')
   $('Round').value='0';historyView()
  }
  $('Group').addEventListener('change',chooseGroup);$('Round').addEventListener('change',historyView)
@@ -11131,6 +11412,33 @@ function setupArena(){
  click('Net',checkNetwork)
 
 
+let cheerUntil=0,fanAt=0
+ const rules=()=>{
+  $('SizeBox').hidden=$('Format').value!=='cup'
+  $('Rules').textContent=hkFormat({race:$('Format').value,size:$('Size').value})+' · นับถอยหลัง 10 วิ'
+ }
+ $('Format').addEventListener('change',rules);$('Size').addEventListener('change',rules);rules()
+ $('Cheers').innerHTML=hkIcons.map((z,i)=>'<button data-cheer="'+(i+1)+'">'+z+'</button>').join('')
+ $('Cheers').addEventListener('click',e=>{
+  const icon=Number(e.target.dataset.cheer)
+  if(!icon||!a?.r?.watch||a.r.phase!=='run'||now()<cheerUntil||a.lost)return
+  cheerUntil=now()+5200
+  request('cheer',{icon})
+ })
+ function renderFans(r,x,t,offline){
+  const show=!offline&&!!r.rows&&(r.watch||r.phase==='done')
+  $('Fans').hidden=!show
+  $('Wait').classList.toggle('fan',show)
+  if(!show){$('Watch').sceneRace=null;return}
+  $('Cheers').hidden=!r.watch||r.phase!=='run'
+  for(const b of $('Cheers').querySelectorAll('button'))b.disabled=t<cheerUntil||!!a.lost
+  $('FanNote').textContent=$('Cheers').hidden?'':t<cheerUntil?'เชียร์ได้อีกใน '+Math.ceil((cheerUntil-t)/1000)+' วิ':'กดเชียร์ให้เพื่อนบนจอใหญ่ได้ทุก 5 วิ · ไม่มีผลต่อคะแนน'
+  if(performance.now()<fanAt&&$('Watch').lastPhase===r.phase)return
+  $('Watch').lastPhase=r.phase
+  fanAt=performance.now()+250
+  hkDraw($('Watch'),r,t,{off:a.lost,all:true,ranks:new Map(),notice:''})
+ }
+
  function home(){
   settings();panel('Home');alertText('');$('Setup').hidden=!!lan&&!lan.teacher;$('Home').classList.remove('student');checkNetwork()
   $('Label').value=el('classGroup').value.trim();$('Lang').value=state.lang
@@ -11151,19 +11459,20 @@ function setupArena(){
    deck=[...getActiveWordPool()];label=packName()
   }finally{[state.lang,state.wordPack,state.gameType,el('lessonLevel').value,customWordsInput.value]=orig}
   for(let i=deck.length-1;i>0;i--){const j=rnd()%(i+1);[deck[j],deck[i]]=[deck[i],deck[j]]}
-  return {lang,sec:Number($('Sec').value),pack:label,label:$('Label').value.trim()||'ห้องเรียน',deck}
+  return {lang,race:lan?'all':$('Format').value||'cup',size:Number($('Size').value)||8,sec:Number($('Sec').value),pack:label,label:$('Label').value.trim()||'ห้องเรียน',deck}
  }
- const persist=()=>{if(a&&!a.demo)try{sessionStorage.setItem('hk.live.session',JSON.stringify({host:a.host,token:a.token,code:a.code,endpoint:lan?'lan':cloud.url,game:a.game}))}catch{}}
+ const persist=()=>{if(a)try{sessionStorage.setItem('hk.live.session',JSON.stringify({host:a.host,token:a.token,code:a.code,endpoint:lan?'lan':cloud.url,game:a.game}))}catch{}}
  function teardown(){
-  serial++;inFlight=false;a=null;engine=null;guests=[];liveMatch=null;rank.clear();records.clear();notice='';until=0;all=false
+  serial++;inFlight=false;a=null;liveMatch=null;rank.clear();records.clear();notice='';until=0;all=false
   clearInterval(heartbeat);socket?.close();socket=null
   try{sessionStorage.removeItem('hk.live.session')}catch{}
   if(win&&!win.closed)win.close();win=null
+  $('Board').sceneRace=null;$('Watch').sceneRace=null;$('Board').hk=null;$('Watch').hk=null;$('Board').replaceChildren();$('Watch').replaceChildren();$('Roster').last=null;cheerUntil=0
   $('Live').hidden=true;document.body.classList.remove('hkPlaying');$('Exit').textContent='กลับเกม';D.close();alertText('')
   state.gameType='battle';state.wordPack='animals';resetGame(true)
  }
  function subscribe(){
-  if(lan||a.demo||a.host||!window.WebSocket||!a.r.channel||socket)return
+  if(lan||a.host||!window.WebSocket||!a.r.channel||socket)return
   const s=socket=new WebSocket(cloud.url.replace('https:','wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloud.key)+'&vsn=1.0.0')
   let ref=0;const send=(topic,event,payload)=>s.send(JSON.stringify({topic,event,payload,ref:String(++ref),...(event==='phx_join'?{join_ref:'1'}:{})}))
   s.onopen=()=>{if(socket!==s)return;send('realtime:'+a.r.channel,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{enabled:false},postgres_changes:[],private:false}})
@@ -11172,7 +11481,6 @@ function setupArena(){
   s.onclose=()=>{if(socket===s){clearInterval(heartbeat);socket=null;const id=serial;setTimeout(()=>{if(a&&id===serial)subscribe()},10000)}}
  }
  async function rpc(q,bearer){
-  if(engine&&q.op!=='ping'&&q.op!=='teacher'&&q.op!=='history')return engine(q)
   if(!lan&&!cloudOK())throw Error('โหลดการตั้งค่าออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ')
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),4500)
   try{
@@ -11183,26 +11491,17 @@ function setupArena(){
   }finally{clearTimeout(tm)}
  }
  function makeLink(){
-  link=a.demo?'':(lan?($('IP').value||lan.urls[0]||''):(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:''));if(link){link+='#room='+a.code
+  link=(lan?($('IP').value||lan.urls[0]||''):(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:''));if(link){link+='#room='+a.code
    
   }
   qr=link?qrSVG(link):'';$('Link').disabled=!link
  }
- function bots(){
-  if(!a.demo)return
-  const r=a.r,elapsed=hkMs(r,now())
-  for(const [i,g] of guests.entries()){
-   let hits=Math.floor(elapsed*(2+i*.34+Math.sin(elapsed/4200+i)*.12)/1000)
-   hits=g.hits=Math.max(g.hits||0,hits)
-   engine({op:r.phase==='lobby'?'ready':'sync',code:a.code,round:r.round,token:g.token,stats:{hits,tries:hits+(i%4?Math.floor(hits/(i+7)):0),combo:i%4?Math.min(hits,i+7):hits}})
-  }
- }
- async function begin(host,demo=false,saved=null){
+ async function begin(host,saved=null){
   if(a||inFlight)return
   let cfg
   try{if(host&&!saved)cfg=config()}catch(e){alertText(e.message);return}
-  a={host,demo,token:saved?.token||token(),code:saved?.code||$('Code').value.trim(),game:saved?.game||null}
-  if(demo)engine=hkEngine(rnd)
+  a={host,token:saved?.token||token(),code:saved?.code||$('Code').value.trim(),game:saved?.game||null}
+
   if(!host&&!saved&&(!/^\d{6}$/.test(a.code)||!$('Name').value.trim())){a=null;alertText('กรอกรหัส 6 หลักและชื่อเล่น');return}
   if(lan){$('IP').hidden=lan.urls.length<2;$('IP').innerHTML=lan.urls.map(u=>'<option>'+hkSafe(u)+'</option>').join('')}
   await request(saved?'sync':host?'create':'join',{cfg,full:true,name:$('Name').value.trim()})
@@ -11219,11 +11518,10 @@ function setupArena(){
   const id=serial, t0=performance.now()
   inFlight=true
   try{
-   if(a.demo&&a.r)bots()
+
    const payload={op,token:a.token,code:a.code,round:a.r?.round,...extras}
-   if(op==='create'&&!lan&&!a.demo)payload.pin=$('Pin').value.trim()
    if(!a.host&&a.game&&a.r?.round===a.game.round)payload.stats={hits:a.game.hits,tries:a.game.tries,combo:a.game.combo}
-   const r=await rpc(payload,op==='create'&&!lan&&!a.demo&&!payload.pin?await teacherAccess():null)
+   const r=await rpc(payload,op==='create'&&!lan?await teacherAccess():null)
    if(id!==serial)return
    if(r.closed){teardown();return}
    const first=!a.r,changed=!first&&a.r.round!==r.round
@@ -11231,24 +11529,21 @@ function setupArena(){
    if(first||Math.abs(sample-offset)>300)offset=sample
    else if(performance.now()-t0<500)offset=offset*.75+sample*.25
    if(!r.cfg.deck&&a.r)r.cfg.deck=a.r.cfg.deck
-   if(changed){rank.clear();a.game=null;liveMatch=null;notice='';for(const g of guests)g.hits=0}
+   if(changed){if(liveMatch)state.mode='paused';rank.clear();a.game=null;liveMatch=null;notice='';cheerUntil=0;D.scrollTop=0}
    a.r=r;a.code=r.code;last=performance.now();a.lost=false
    if(first){
-    if(a.demo){
-     guests=Array.from({length:12},(_,i)=>({token:token(),name:['สายฟ้า','ดาว','เมฆ','ปัน','มะลิ','ทิว','ภูผา','ออม','ปาล์ม','บัว','ต้นกล้า','น้ำใส'][i]}))
-     guests.forEach(g=>engine({...g,op:'join',code:r.code}));bots();r.rows=engine({op:'sync',code:r.code,token:a.token}).rows
-    }
     $('Exit').textContent=a.host?'ปิดห้อง':'ออกจากห้อง'
-    if(a.host){$('Pin').value='';makeLink();panel('Host');D.scrollTop=0}else panel('Wait')
+    if(a.host){makeLink();panel('Host')}else panel('Wait');D.scrollTop=0
     try{subscribe()}catch{}
    }
+   if(a.host&&first)all=r.cfg.race==='all'||r.cfg.race==='team'
    if(a.host&&r.phase==='done')records.set(r.round,r)
-   if(a.host)$('Saved').textContent=a.demo?'โหมดทดลอง · คะแนนจำลอง ไม่บันทึกออนไลน์':r.archived?'✓ บันทึกผลรอบนี้ในประวัติครูแล้ว':grant?(r.phase==='done'?'กำลังบันทึกผล กรุณาเปิดหน้าต่างไว้':'ห้องออนไลน์ · สูงสุด 50 คน · ระบบบันทึกผลหลังจบรอบ'):'ห้องชั่วคราว · ส่งออก Excel ก่อนปิดห้อง'
+   if(a.host)$('Saved').textContent=(r.archived?'✓ บันทึกผลรอบนี้ในประวัติครูแล้ว':r.phase==='done'?'กำลังบันทึกผล · โปรดเปิดหน้าต่างไว้':'เปิดหน้าควบคุมไว้ตลอดการแข่งขัน')+'　·　'+hkFormat(r.cfg)
    alertText('');persist();renderAt=0;draw()
   }catch(e){
    if(id!==serial||!a)return
    const msg=e.name==='AbortError'||e.name==='TypeError'?'เชื่อมต่อไม่ได้ ตรวจเครือข่ายและที่อยู่เซิร์ฟเวอร์':e.message
-   if(!a.r){engine=null;a=null;panel('Home');D.scrollTop=0}
+   if(!a.r){a=null;panel('Home');D.scrollTop=0}
    else if(op==='sync'){
     a.lost=true
     if(/ไม่พบห้อง|ไม่มีสิทธิ์/.test(msg)){teardown();home()}
@@ -11259,18 +11554,25 @@ function setupArena(){
  function sync(){if(a?.r&&!inFlight)request('sync')}
  function drawHost(r,t){
   const rows=hkRank(r,t),done=r.phase==='done',settled=done&&t-r.at>2600
-  const ready=rows.filter(x=>x.ready&&t-x.seen<7000).length
+  const ready=r.rows.filter(x=>x.ready&&t-x.seen<7000).length
   const prev=[...rank.keys()][0]
   if(prev&&rows[0]?.name!==prev&&r.phase==='run'&&rows[0]?.score){notice='▲ '+rows[0].name+' ขึ้นนำแล้ว';until=t+3300}
-  const opts={qr,url:link.split('&')[0],all,notice:t<until?notice:'',demo:a.demo,off:a.lost||performance.now()-last>5000,ranks:rank}
+  const opts={qr,url:link.split('&')[0],all,notice:t<until?notice:'',off:a.lost||performance.now()-last>5000,ranks:rank}
   hkDraw($('Board'),r,t,opts)
   if(win&&!win.closed){try{hkDraw(win.document.getElementById('stage'),r,t,opts)}catch{win=null}}
   rank=new Map(rows.map((x,i)=>[x.name,i]))
-  $('ReadyCount').textContent=ready+' / '+rows.length+' พร้อม'
-  const roster=rows.map(x=>'<div class="flex"><span>'+hkSafe(x.name)+'<br><small>'+(t-x.seen>7000?'ขาดการเชื่อมต่อ':r.phase==='lobby'?(x.ready?'✓ พร้อม':'รอยืนยัน'):x.score+' คะแนน · '+x.words+' คำ')+'</small></span>'+(r.phase==='lobby'?'<button data-out="'+hkSafe(x.name)+'" aria-label="นำออก">×</button>':'')+'</div>').join('')
+  $('ReadyCount').textContent=r.phase==='lobby'?ready+' / '+rows.length+' พร้อม':rows.length+' นักแข่ง　·　'+(r.rows.length-rows.length)+' ผู้ชม'
+  const roster=r.rows.slice().sort((x,y)=>(r.cfg.lineup||[]).indexOf(x.name)-(r.cfg.lineup||[]).indexOf(y.name)).map(x=>'<div class="flex"><span>'+hkSafe(x.name)+'<br><small>'+(t-x.seen>7000?'ขาดการเชื่อมต่อ':r.phase==='lobby'?(x.ready?'✓ พร้อม':'รอยืนยัน'):hkGroup(r,x.name)+(r.cfg.active&&!r.cfg.active.includes(x.name)?' · เชียร์': ' · '+x.score+' คะแนน'))+'</small></span>'+(r.phase==='lobby'?'<button data-out="'+hkSafe(x.name)+'" aria-label="นำออก">×</button>':'')+'</div>').join('')
   if($('Roster').last!==roster){$('Roster').innerHTML=roster;$('Roster').last=roster}
   $('Go').textContent=({lobby:'เริ่มพร้อมกัน',run:'พักทุกเครื่อง',pause:'เล่นต่อ',done:'แข่งอีกครั้ง'})[r.phase]
   $('Go').disabled=a.lost||r.phase==='lobby'&&(!rows.length||ready!==rows.length)||r.phase==='run'&&t<r.at||done&&!settled
+  $('Hold').hidden=!done||!r.cfg.more
+  $('Hold').textContent=r.cfg.hold?'เปิดอัตโนมัติต่อ':'พักระบบอัตโนมัติ'
+  $('Replay').hidden=!done||!r.cfg.active
+  $('Replay').disabled=!settled||a.lost
+  if(done&&r.cfg.more)$('Go').textContent='ข้ามช่วงพัก → รอบต่อไป'
+  if(done&&!r.cfg.more)$('Go').textContent='กลับห้องรอ'
+  if(r.phase==='lobby'&&r.cfg.race==='cup')$('Go').textContent='เริ่มทัวร์นาเมนต์'
   $('Page').textContent=all?'แสดง 10 อันดับแรก':'หมุนเวียนทั้งห้อง'
   $('Stop').hidden=!['run','pause'].includes(r.phase)
   $('Xls').disabled=$('Print').disabled=!records.size||done&&!settled
@@ -11281,7 +11583,8 @@ function setupArena(){
   if(a.host){if(performance.now()>=renderAt){drawHost(r,t);renderAt=performance.now()+220}return}
   const x=r.me,ms=hkMs(r,t),run=r.phase==='run'&&t>=r.at&&ms<r.cfg.sec*1000
   const offline=performance.now()-last>5000
-  if(run&&!offline){
+  if(run&&!offline&&!r.watch){
+   $('Watch').sceneRace=null
    if(!liveMatch||liveMatch.round!==r.round)launch(r)
    if(!a?.r||!liveMatch)return
    if(D.open)D.close();document.body.classList.add('hkPlaying')
@@ -11292,11 +11595,18 @@ function setupArena(){
   }
   if(liveMatch)state.mode='paused'
   $('Live').hidden=true;document.body.classList.remove('hkPlaying');panel('Wait')
+  renderFans(r,x,t,offline)
   $('Identity').textContent=r.cfg.label+'　•　'+r.code+'　/　'+x.name+'　/　รอบ '+r.round
   $('Ready').hidden=x.ready||r.phase!=='lobby'
+  if(r.watch&&!offline){
+   $('Message').textContent='กองเชียร์ · '+hkStage(r)
+   $('Counter').textContent=r.phase==='pause'?'พักการแข่งขัน':r.phase==='done'?'จบรอบ':t<r.at?'เริ่มใน '+Math.ceil((r.at-t)/1000)+' วิ':hkClock(Math.ceil(r.cfg.sec-ms/1000))
+   $('Detail').textContent=hkWait(r,x.name,t)
+   return
+  }
   $('Message').textContent=offline?'กำลังเชื่อมต่อใหม่':r.phase==='lobby'?(x.ready?'พร้อมแล้ว รอครูเริ่ม':'เข้าห้องสำเร็จ'):r.phase==='pause'?'ครูพักการแข่งขัน':r.phase==='done'?'จบการแข่งขัน':t<r.at?'เตรียมพิมพ์':'กำลังรวมคะแนน'
   $('Counter').textContent=r.phase==='done'?x.score.toLocaleString('en-US'):r.phase==='run'&&r.at>t?Math.ceil((r.at-t)/1000):hkClock(Math.ceil(r.cfg.sec-ms/1000))
-  $('Detail').textContent=r.phase==='done'?x.words+' คำ · '+Math.round(x.hits*12000/Math.max(3000,ms))+' WPM · แม่นยำ '+(x.tries?Math.round(100*x.hits/x.tries):0)+'% · รอครูเปิดรอบใหม่':r.cfg.pack+' · '+r.cfg.lang.toUpperCase()+' · พิมพ์ถูก +10 จบคำ +50 ผิด −5'
+  $('Detail').textContent=r.phase==='done'?x.words+' คำ · '+Math.round(x.hits*12000/Math.max(3000,ms))+' WPM · แม่นยำ '+(x.tries?Math.round(100*x.hits/x.tries):0)+'% · '+(r.rows?hkSummary(r,hkRank(r,t),t):'รอครูเปิดรอบใหม่'):hkStage(r)+' · '+hkGroup(r,x.name)+' · '+r.cfg.pack+' · '+r.cfg.lang.toUpperCase()+' · พิมพ์ถูก +10 จบคำ +50 ผิด −5'
  }
  function launch(r){
   const x=r.me
@@ -11330,10 +11640,10 @@ function setupArena(){
   drawHost(a.r,now())
  }
  function reports(){
-  const list=[['ห้อง','รหัส','รอบ','ภาษา','ชุดคำ','วินาที','อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล']]
+  const list=[['ห้อง','รหัส','รอบ','ภาษา','ชุดคำ','วินาที','อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล','การแข่งขัน','ทีม / กลุ่ม']]
   for(const r of records.values()){
    const rows=hkRank(r,r.now),prizes=hkPrizes(rows)
-   rows.forEach((x,i)=>list.push([r.cfg.label,r.code,r.round,r.cfg.lang,r.cfg.pack,r.used/1000,i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(([_,n])=>n===x.name).map(z=>z[0]).join(' / ')]))
+   rows.forEach((x,i)=>list.push([r.cfg.label,r.code,r.round,r.cfg.lang,r.cfg.pack,r.used/1000,i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(([_,n])=>n===x.name).map(z=>z[0]).join(' / '),hkStage(r),hkGroup(r,x.name)]))
   }
   return list
  }
@@ -11342,25 +11652,27 @@ function setupArena(){
   if(!p){alertText('โปรดอนุญาตหน้าต่างใหม่');return}
   p.opener=null;p.document.title='HOT KEYS 3D • '+a.code
   const list=reports()
-  p.document.body.innerHTML='<style>@page{size:A4 landscape;margin:12mm}body{font:12px Tahoma,sans-serif;color:#102442}table{border-collapse:collapse;width:100%}td{padding:5px;border:1px solid #bbc9db}thead{font-weight:bold}tr{break-inside:avoid}tr:nth-child(even){background:#edf4ff}</style><h2>HOT KEYS 3D　/　ผลการแข่งขัน '+(a.demo?'(ข้อมูลจำลอง)':'')+'</h2><p>KRUCOM GAME STUDIO　·　'+new Date().toLocaleDateString('th-TH')+'</p><table><thead>'+list.map((row,i)=>(i===1?'</thead><tbody>':'')+'<tr>'+row.map(x=>'<td>'+hkSafe(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
+  p.document.body.innerHTML='<style>@page{size:A4 landscape;margin:12mm}body{font:12px Tahoma,sans-serif;color:#102442}table{border-collapse:collapse;width:100%}td{padding:5px;border:1px solid #bbc9db}thead{font-weight:bold}tr{break-inside:avoid}tr:nth-child(even){background:#edf4ff}</style><h2>HOT KEYS 3D　/　ผลการแข่งขัน '+'</h2><p>KRUCOM GAME STUDIO　·　'+new Date().toLocaleDateString('th-TH')+'</p><table><thead>'+list.map((row,i)=>(i===1?'</thead><tbody>':'')+'<tr>'+row.map(x=>'<td>'+hkSafe(x)+'</td>').join('')+'</tr>').join('')+'</tbody></table>'
   p.focus();p.print()
  })
  click('Xls',()=>{
   const b=document.createElement('a'),blob=new Blob([sheetBytes(reports())],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})
-  b.href=URL.createObjectURL(blob);b.download='Arena-'+(a.demo?'DEMO-':'')+a.code+'.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)
+  b.href=URL.createObjectURL(blob);b.download='Arena-'+a.code+'.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)
  })
- click('Create',()=>begin(true));click('Demo',()=>begin(true,true));click('Join',()=>begin(false))
+ click('Create',()=>begin(true));click('Join',()=>begin(false))
  click('Project',project);click('Page',()=>{all=!all;renderAt=0})
  $('Roster').addEventListener('click',e=>{if(e.target.dataset.out)request('kick',{name:e.target.dataset.out})})
  $('IP').addEventListener('change',makeLink)
  click('Link',async()=>{try{await navigator.clipboard.writeText(link);alertText('คัดลอกลิงก์แล้ว')}catch{window.prompt('คัดลอกลิงก์เข้าห้อง',link)}})
- click('Go',()=>request(({lobby:'start',run:'pause',pause:'resume',done:'again'})[a.r.phase]))
+ click('Go',()=>request(({lobby:'start',run:'pause',pause:'resume',done:a.r.cfg.more?'next':'again'})[a.r.phase]))
+ click('Hold',()=>request('hold'))
+ click('Replay',()=>{if(confirm('ใช้ผู้แข่งขันชุดเดิมแข่งใหม่ เก็บผลรอบเก่าไว้ แต่ใช้รอบใหม่คัดตัวใช่ไหม'))request('replay')})
  click('Ready',()=>{sound.init();request('ready')})
  click('Stop',()=>{if(confirm('จบรอบนี้ทุกเครื่องและรวมคะแนนเลยหรือไม่'))request('finish')})
  click('Exit',async()=>{
-  if(!a){$('Pin').value='';$('Password').value='';D.close();return}
-  if(a.host&&!a.demo&&!a.lost&&a.r&&['run','pause'].includes(a.r.phase)){alertText('กดจบรอบและรอรวมคะแนนก่อนปิดห้อง');return}
-  if(a.host&&!a.demo&&a.r?.phase==='done'&&now()-a.r.at<2600){alertText('กรุณารอรวมคะแนนก่อนปิดห้อง');return}
+  if(!a){$('Password').value='';D.close();return}
+  if(a.host&&!a.lost&&a.r&&['run','pause'].includes(a.r.phase)){alertText('กดจบรอบและรอรวมคะแนนก่อนปิดห้อง');return}
+  if(a.host&&a.r?.phase==='done'&&now()-a.r.at<2600){alertText('กรุณารอรวมคะแนนก่อนปิดห้อง');return}
   if(!confirm(a.host?'ปิดห้องและจอคะแนนหรือไม่ ควรส่งออกผลก่อนปิด':'ต้องการออกจากการแข่งขันหรือไม่'))return
   if(!a.r){teardown();return}
   try{await rpc({op:a.host?'close':'leave',token:a.token,code:a.code,round:a.r.round})}
@@ -11368,14 +11680,14 @@ function setupArena(){
   const admin=a.host&&!!grant;teardown();if(admin)home()
  })
  D.addEventListener('cancel',e=>{if(a)e.preventDefault()})
- D.addEventListener('close',()=>{$('Password').value='';$('Pin').value=''})
+ D.addEventListener('close',()=>{$('Password').value=''})
  click('Launch',home);click('Quick',home)
  setInterval(()=>{
   if(!a?.r)return
   draw()
   const r=a.r,idle=r.phase==='lobby'||r.phase==='pause'||(r.phase==='done'&&now()-r.at>3600)
-  const cadence=lan||a.demo?800:a.lost?2100:a.host?(idle?1400:900):idle?2150:1050
-  if(performance.now()-last>cadence&&!inFlight&&performance.now()-demoAt>550){demoAt=performance.now();sync()}
+  const cadence=lan?800:a.lost?2100:a.host?(idle?1400:900):idle?2150:1050
+  if(performance.now()-last>cadence&&!inFlight&&performance.now()-syncAt>550){syncAt=performance.now();sync()}
  },100)
  window.addEventListener('online',sync)
  window.addEventListener('pagehide',()=>{if(win&&!win.closed)win.close()})
@@ -11383,7 +11695,7 @@ function setupArena(){
  const hash=new URLSearchParams(location.hash.slice(1)),code=/^\d{6}$/.test(hash.get('room'))?hash.get('room'):null
  let save
  try{save=JSON.parse(sessionStorage.getItem('hk.live.session'))}catch{}
- if(save&&save.endpoint===(lan?'lan':cloud.url)&&(!code||save.code===code)&&(!code||!save.host)){home();begin(save.host,false,save)}
+ if(save&&save.endpoint===(lan?'lan':cloud.url)&&(!code||save.code===code)&&(!code||!save.host)){home();begin(save.host,save)}
  else if(code||location.hash==='#teacher'||location.hash==='#join'){home();if(code||location.hash==='#join'){$('Code').value=code||'';$('Setup').hidden=true;$('Home').classList.add('student');$(code?'Name':'Code').focus()}}
 }
 
