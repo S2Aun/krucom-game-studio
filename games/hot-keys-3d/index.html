@@ -2818,6 +2818,23 @@ body[data-gui-theme="light"] .future-card{background:#fff;border-color:#cbd5e1}
  .hub-tab{font-size:11px;padding:6px 4px}
 }
 </style><style id="hkStyle">
+.ha .authbox{padding:16px;margin:12px 0;border-radius:14px;background:#0b182f;border:1px solid #2a4366}
+.ha #hxNet{font-size:14px;padding:7px 12px;border-radius:50px}
+.ha #hxNet.ok,.ha #hxSaved,.ha #hxSigned b{color:#63f3cc}
+.ha #hxNet.warn,.ha #hxStatus{color:#ffd788}
+.ha #hxSaved:not(:empty){padding:0 0 10px}
+.ha .history-table{margin:18px 0;overflow:auto;max-height:52vh}
+.ha .history-table table{width:100%;border-collapse:collapse;white-space:nowrap;text-align:left}
+.ha .history-table th,.ha .history-table td{padding:10px 14px;border-bottom:1px solid #2d4666}
+.ha .history-table th{position:sticky;top:0;color:#67f3d5;background:#122b48}
+.ha .history-table tr:nth-child(even){background:#142745}
+.ha #hxPast .pair{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+.ha #hxPast select{width:100%}
+.ha .ha-grid{align-items:start}
+.ha #hxHome.student .ha-grid{display:block;max-width:530px;margin:auto}
+.ha #hxHome.student #hxConnection{max-width:530px;margin:16px auto}
+.ha #hxStatus:empty{display:none}
+@media(max-width:700px){.ha #hxPast .pair{grid-template-columns:minmax(0,1fr)}}
 #hxLaunch,#hxQuick{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:#0a2945;color:#8bfff0;border:1px solid #21d9c2;border-radius:11px;font:bold 14px/1.3 system-ui;padding:9px 14px;cursor:pointer;white-space:nowrap}
 #hxLaunch:before,.ha .signal:before{content:'';display:inline-block;width:8px;height:8px;border-radius:100%;background:#47ffcf;box-shadow:0 0 14px #3affda;margin-right:4px}
 @media(max-width:640px){#hxLaunch{padding:7px;font-size:12px}#startBestChip{display:none!important}}
@@ -3434,7 +3451,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
             <span id="launchMetaHint">กด Enter เพื่อเริ่มทันที</span>
           </div>
           <button class="btn-dark" id="startGameBtn" type="button">เริ่มเกม (START · ENTER)</button>
-          <p class="hub-footer-line">Esc พักหรือจบเกม · เริ่มนับเวลาที่ตัวอักษรแรก · Developed by Apirat Saowapakrattanachat</p>
+          <p class="hub-footer-line">Esc พักหรือจบเกม · แข่งสดเริ่มตามเวลาครู โหมดทั่วไปเริ่มที่ตัวอักษรแรก · Developed by Apirat Saowapakrattanachat</p>
         </div>
       </div>
 
@@ -3561,9 +3578,10 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
     </div>
   </div>
 
-  <dialog id="hkArena" aria-label="สนามแข่งขันสด" class="ha">
+  <script src="../../studio-config.js?v=8.1"></script>
+<dialog id="hkArena" aria-label="สนามแข่งขันสด" class="ha">
  <div class="shell">
- <header class="flex"><div><div class="eyebrow">KRUCOM GAME STUDIO　/　HOT KEYS 3D</div><h1>Classroom <em>Arena</em></h1></div><button id="hxExit">กลับเกม</button></header>
+ <header class="flex"><div><div class="eyebrow">KRUCOM GAME STUDIO　/　HOT KEYS 3D</div><h1>Classroom <em>Arena</em></h1></div><div class="flex"><button id="hxNet" class="net">ตรวจการเชื่อมต่อ</button><button id="hxExit">กลับเกม</button></div></header>
  <div id="hxAlert" role="status"></div>
  <section id="hxHome">
   <div class="ha-grid">
@@ -3572,7 +3590,7 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
     <label>รหัสห้อง 6 หลัก<input id="hxCode" maxlength="6" inputmode="numeric" placeholder="000000" autocomplete="off"></label>
     <label>ชื่อเล่นหรือเลขที่<input id="hxName" maxlength="20" placeholder="เช่น ดาว 08" autocomplete="off"></label>
     <button class="accent wide" id="hxJoin">เข้าห้อง →</button>
-    <p>เมื่อเข้าห้องแล้วให้กด “พร้อม” และรอสัญญาณจากครู ใช้ชื่อเล่นที่ไม่ซ้ำกัน</p>
+    <p>เข้าห้องแล้วกด “ฉันพร้อมแล้ว” จากนั้นรอครูสั่งเริ่ม ใช้ชื่อเล่นหรือเลขที่ ไม่ต้องกรอกชื่อจริง ครูจะเห็นชื่อและคะแนนบนจอ และดูผลย้อนหลังได้ 30 วัน</p>
     <div class="note">ถูก +10　จบคำ +50　ผิด −5<br>เวลาเดินพร้อมกันทุกเครื่อง แม้ยังไม่ได้เริ่มพิมพ์</div>
    </section>
    <section class="pane" id="hxSetup">
@@ -3582,18 +3600,34 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
     <label>เวลา (วินาที)<select id="hxSec"><option>30</option><option selected>60</option><option>90</option><option>120</option><option>180</option></select></label></div>
     <label>ชุดคำ<select id="hxPack"></select></label>
     <textarea id="hxWords" hidden rows="3" placeholder="แยกคำด้วยช่องว่าง เช่น CAT DOG SUN"></textarea>
-    <label id="hxPinRow" hidden>รหัสครูจาก arena.sql<input id="hxPin" type="password" autocomplete="off" placeholder="teacher_key"></label><button class="accent wide" id="hxCreate">สร้างห้องจริง</button>
+<section id="hxLogin" class="authbox">
+ <form id="hxSign">
+ <div class="eyebrow">KRUCOM · ครูเจ้าของเว็บ</div>
+ <label>อีเมลครู<input type="email" id="hxEmail" autocomplete="username" placeholder="อีเมลที่ใช้เข้า KRUCOM" required></label>
+ <label>รหัสผ่าน<input type="password" id="hxPassword" autocomplete="current-password" required></label>
+ <button type="submit" id="hxAccess" class="accent wide">เข้าสู่ระบบครู</button>
+ </form>
+ <details id="hxPinRow"><summary>มีรหัสครูชั่วคราว</summary>
+ <label>รหัสใช้ครั้งเดียวจากผู้ดูแล<input id="hxPin" type="password" placeholder="รหัสครูสำหรับ 1 ห้อง" autocomplete="off" maxlength="36"></label>
+ <small>ใช้จัดกิจกรรมได้ 1 ห้อง โปรดส่งออกผลก่อนปิด ไม่มีการเก็บประวัติบนคลาวด์</small></details>
+ </section>
+ <div id="hxSigned" hidden><div class="flex"><b>✓ เข้าสู่ระบบครูแล้ว</b><button id="hxLogout">ออกจากระบบ</button></div><button id="hxHistory" class="wide">ประวัติการแข่งขันและอันดับย้อนหลัง ↗</button></div>
+ <p id="hxStatus" role="status"></p>
+
+    <button class="accent wide" id="hxCreate">สร้างห้องจริง</button>
     <button id="hxDemo" class="wide">ทดลองจอครู · นักเรียนจำลอง 12 คน</button>
    </section>
   </div>
   <div id="hxConnection" class="note"></div>
-  <details id="hxCloud"><summary>ตั้งค่า Supabase สำหรับแข่งต่างเครือข่าย</summary>
-   <p>ใช้โปรเจกต์ที่ติดตั้ง arena.sql แล้วเท่านั้น ตั้งค่าที่เครื่องครูและนักเรียน หรือฝังค่าสาธารณะก่อนนำไฟล์ขึ้นเว็บ ห้ามใส่คีย์ลับ</p>
-   <label>Project URL<input id="hxURL" placeholder="https://….supabase.co"></label>
-   <label>Publishable key<input id="hxPub" placeholder="sb_publishable_…" autocomplete="off"></label>
-   <button id="hxConnect">ใช้ค่าบนเครื่องนี้</button> <button id="hxClear">ล้างค่า</button>
-  </details>
  </section>
+<section id="hxPast" hidden class="pane">
+ <div class="flex"><h2>ประวัติการแข่งขัน</h2><button id="hxPastClose">กลับไปจัดแข่ง</button></div>
+ <p>100 รอบล่าสุดใน 30 วัน · ระบุตัวผู้เล่นด้วยชื่อเล่นและห้องเท่านั้น</p>
+ <div class="pair"><label>ห้องเรียน<select id="hxGroup"></select></label><label>การแสดงผล<select id="hxRound"></select></label></div>
+ <div id="hxHistoryRows" class="history-table"></div>
+ <button id="hxPastDownload" class="accent">ดาวน์โหลด Excel</button>
+ </section>
+
  <section id="hxHost" hidden>
   <div class="flex controls">
    <button id="hxProject" class="accent">เปิดจอคะแนน ↗</button><button id="hxLink">คัดลอกลิงก์</button>
@@ -3601,9 +3635,9 @@ body.hkPlaying :is(#pauseBtn,#currentModeBtn,#langEnBtn,#langThBtn){opacity:.5;p
    <button id="hxPage">แสดงทั้งห้อง</button><button id="hxGo" class="gold">เริ่มพร้อมกัน</button>
    <button id="hxStop">จบรอบ</button><button id="hxXls">Excel</button><button id="hxPrint">พิมพ์ / PDF</button>
   </div>
-  <div id="hxBoard"></div>
+  <div id="hxSaved" role="status"></div><div id="hxBoard"></div>
   <div class="pane"><div class="flex"><h2>รายชื่อและสถานะ</h2><span id="hxReadyCount"></span></div><div id="hxRoster"></div></div>
-  <p>เก็บผลก่อนปิดห้อง · ปุ่ม Excel และ PDF รวมทุกรอบที่จบในหน้าครูนี้</p>
+  <p>เปิดหน้านี้ไว้จนรวมคะแนนเสร็จ · Excel และ PDF รวมทุกรอบที่จบในหน้านี้</p>
  </section>
  <section class="pane wait" id="hxWait" hidden>
   <div id="hxIdentity" class="eyebrow"></div>
@@ -10790,7 +10824,7 @@ function bootHealth(){
  const full=WORDS_EN.easy.length>0&&WORDS_TH.easy.length>0&&allKeys.length>0;
  el('statusBar').textContent=full?(hasGL?'พร้อมเล่น · 3D / 2D':'พร้อมเล่น · 2D'):'ตรวจสอบคลังคำศัพท์';
 }
-    if(!/^#(teacher|room=)/.test(location.hash))loadCloudStorage();
+    if(!/^#(teacher|room=|join)/.test(location.hash))loadCloudStorage();
     applyPalette();
     renderPaletteDots();
     renderKbThemeDots();
@@ -10994,9 +11028,7 @@ function hkDraw(root,r,t,opts){
 
 function setupArena(){
  const D=el('hkArena'),$=k=>el('hx'+k),click=(k,f)=>$(k).addEventListener('click',f)
- const lan=/*HK_LAN*/null,defaults={url:'',key:''} // Optional public Supabase URL and sb_publishable_ key
- let cloud=defaults
- try{cloud=JSON.parse(localStorage.getItem('hk.live.public'))||defaults}catch{}
+ const lan=/*HK_LAN*/null,cloud=Object.freeze({url:window.STUDIO_CONFIG?.url||'',key:window.STUDIO_CONFIG?.publishableKey||''})
  const rnd=()=>crypto.getRandomValues(new Uint32Array(1))[0]
  const token=()=>Array.from(crypto.getRandomValues(new Uint8Array(24)),x=>x.toString(16).padStart(2,'0')).join('')
  let a=null,win=null,engine=null,guests=[],inFlight=false,urgent=false,offset=0,last=0,serial=0
@@ -11004,16 +11036,103 @@ function setupArena(){
  let socket=null,heartbeat=0
  const now=()=>performance.now()+offset
  const alertText=t=>{$('Alert').textContent=t}
- const panel=key=>{for(const k of ['Home','Host','Wait'])$(k).hidden=k!==key;if(!D.open)D.showModal()}
- const cloudOK=()=>/^https:\/\/[a-z0-9-]+\.supabase\.co$/.test(cloud.url)&&/^sb_publishable_[\w-]+$/.test(cloud.key)
+ const panel=key=>{for(const k of ['Home','Host','Wait','Past'])$(k).hidden=k!==key;if(!D.open)D.showModal()}
+ const cloudOK=()=>cloud.url==='https://gufngjdddzwqtqjmmwim.supabase.co'&&/^sb_publishable_[\w-]+$/.test(cloud.key)
+ let teacher=null,grant='',archive=[],archiveSheet=[],pastId=0,networkCheck=false
  function settings(){
-  $('URL').value=cloud.url;$('Pub').value=cloud.key
-  $('Cloud').hidden=!!lan;$('PinRow').hidden=!!lan||!cloudOK()
-  $('Connection').textContent=lan?'เครือข่ายห้องเรียน · ใช้งานได้โดยไม่ต้องต่ออินเทอร์เน็ต':cloudOK()?'เชื่อมต่อผ่าน '+cloud.url+' · ใช้ชื่อเล่นสำหรับการแข่งขัน':'ทดลองจอได้ทันที • แข่งหลายเครื่องให้เปิดผ่าน START-ARENA.cmd ที่เครื่องครู หรือตั้งค่า Supabase ด้านล่าง'
-  if(lan&&!lan.teacher)$('Setup').hidden=true
+  $('Login').hidden=!!lan||!!grant;$('Signed').hidden=!grant
+  $('Connection').textContent=lan?'เครือข่ายห้องเรียน':'นักเรียนใช้ชื่อเล่นหรือเลขที่เท่านั้น • ห้องละไม่เกิน 50 คน • ครูให้เปิดหน้าควบคุมไว้จนบันทึกผลเสร็จ'
+  $('Status').textContent=grant?'เก็บผลย้อนหลังได้ 30 วัน · ออกจากระบบเมื่อใช้เครื่องร่วมกัน':''
+  $('Create').hidden=!lan&&!grant&&!$('Pin').value.trim()
  }
+ async function checkNetwork(){
+  if(lan||networkCheck||engine)return
+  networkCheck=true
+  try{const info=await rpc({op:'ping'});if(info.online){$('Net').textContent='● ออนไลน์ · 50 ที่นั่ง';$('Net').className='ok'}}
+  catch{$('Net').textContent='ตรวจการเชื่อมต่ออีกครั้ง';$('Net').className='warn'}
+  finally{networkCheck=false}
+ }
+ function erase(){
+  grant='';pastId++;archive=[];archiveSheet=[];$('Past').hidden=true;$('HistoryRows').replaceChildren();$('Group').replaceChildren();$('Round').replaceChildren()
+  $('Email').value='';$('Pin').value='';$('Password').value='';settings()
+ }
+ $('Pin').addEventListener('input',()=>{$('Create').hidden=!grant&&$('Pin').value.trim().length!==36})
+ $('Sign').addEventListener('submit',async ev=>{
+  ev.preventDefault()
+  if($('Access').disabled||a)return
+  $('Access').disabled=true;$('Status').textContent='กำลังตรวจบัญชีครู…'
+  try{
+   if(!cloudOK())throw Error('กรุณาโหลดหน้าเว็บใหม่')
+   const {createClient}=await import('https://esm.sh/@supabase/supabase-js@2.49.4')
+   if(!teacher)teacher=createClient(cloud.url,cloud.key,{auth:{persistSession:false,autoRefreshToken:false,detectSessionInUrl:false,storageKey:'hk-live-signin'}})
+   const {data,error}=await teacher.auth.signInWithPassword({email:$('Email').value.trim(),password:$('Password').value})
+   if(error||!data.session)throw Error('กรุณาตรวจอีเมลและรหัสผ่านของบัญชีครู')
+   const ok=await rpc({op:'teacher'},data.session.access_token)
+   if(!ok.teacher||!D.open||a)throw Error('กรุณาเข้าสู่ระบบครูอีกครั้ง')
+   grant=data.session.access_token;$('Pin').value='';settings();alertText('')
+  }catch(e){
+   grant='';if(teacher)await teacher.auth.signOut({scope:'local'}).catch(()=>{})
+   $('Status').textContent=e.name==='TypeError'?'เชื่อมต่อระบบเข้าสู่ระบบไม่ได้ กรุณาตรวจเครือข่าย':e.message
+  }finally{$('Password').value='';$('Access').disabled=false}
+ })
+ click('Logout',async()=>{const old=teacher;teacher=null;erase();if(old)await old.auth.signOut({scope:'local'}).catch(()=>{});alertText('ออกจากระบบครูแล้ว')})
+ async function teacherAccess(){
+  if(!teacher||!grant)return ''
+  const {data,error}=await teacher.auth.getSession()
+  if(error||!data?.session){erase();throw Error('เซสชันหมดอายุ กรุณาเข้าสู่ระบบครูอีกครั้ง')}
+  return grant=data.session.access_token
+ }
+ function historyView(){
+  const list=archive.filter(r=>r.cfg.label===$('Group').value)
+  const id=$('Round').value,selected=id==='best'?null:list[Number(id)]
+  const data=[]
+  if(selected){
+   const rows=hkRank(selected,selected.at)
+   const prizes=hkPrizes(rows)
+   data.push(['อันดับ','ชื่อเล่น','คะแนน','WPM','แม่นยำ %','จบคำ','คอมโบ','รางวัล'])
+   rows.forEach((x,i)=>data.push([i+1,x.name,x.score,x.wpm,x.acc,x.words,x.combo,prizes.filter(z=>z[1]===x.name).map(z=>z[0]).join(' / ')]))
+  }else{
+   const by=new Map()
+   for(const r of list)for(const x of hkRank(r,r.at)){
+    if(!by.has(x.name))by.set(x.name,[])
+    by.get(x.name).push(x)
+   }
+   data.push(['อันดับ','ชื่อเล่น','WPM สูงสุด','WPM ล่าสุด','แม่นยำล่าสุด %','รอบ','WPM เทียบครั้งก่อน'])
+   ;[...by.values()].map(v=>[v[0].name,Math.max(...v.map(x=>x.wpm)),v[0].wpm,v[0].acc,v.length,v[1]?v[0].wpm-v[1].wpm:'–']).sort((a,b)=>b[1]-a[1]||b[3]-a[3]).forEach((r,i)=>data.push([i+1,...r]))
+  }
+  archiveSheet=[[$('Group').value,$('Round').selectedOptions[0]?.textContent||''],...data]
+  $('HistoryRows').innerHTML='<table>'+data.map((row,i)=>'<tr>'+row.map(v=>i?'<td>'+hkSafe(v)+'</td>':'<th>'+hkSafe(v)+'</th>').join('')+'</tr>').join('')+'</table>'
+ }
+ function chooseGroup(){
+  const list=archive.filter(r=>r.cfg.label===$('Group').value)
+  $('Round').innerHTML='<option value="best">อันดับความเร็ว · 30 วัน</option>'+list.map((r,i)=>'<option value="'+i+'">'+hkSafe(new Date(r.at).toLocaleString('th-TH')+' · '+r.code+' / '+r.round+' · '+r.cfg.lang.toUpperCase()+' '+r.cfg.pack+' '+r.cfg.sec+' วิ')+'</option>').join('')
+  $('Round').value='0';historyView()
+ }
+ $('Group').addEventListener('change',chooseGroup);$('Round').addEventListener('change',historyView)
+ click('History',async()=>{
+  if(!grant||a)return
+  const turn=++pastId
+  try{
+   $('History').disabled=true
+   const result=await rpc({op:'history'},await teacherAccess())
+   if(!grant||turn!==pastId||a||!D.open)return
+   archive=result.records
+   if(!archive.length){alertText('ยังไม่มีรอบที่จบในช่วง 30 วัน');return}
+   $('Group').innerHTML=[...new Set(archive.map(r=>r.cfg.label))].map(g=>'<option value="'+hkSafe(g)+'">'+hkSafe(g)+'</option>').join('')
+   chooseGroup();panel('Past');alertText('');D.scrollTop=0
+  }catch(e){alertText(e.message)}finally{$('History').disabled=false}
+ })
+ click('PastClose',()=>{panel('Home');alertText('')})
+ click('PastDownload',()=>{
+   const b=document.createElement('a')
+   b.href=URL.createObjectURL(new Blob([sheetBytes(archiveSheet)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))
+   b.download='Arena-results.xlsx';b.click();setTimeout(()=>URL.revokeObjectURL(b.href),5000)
+ })
+ click('Net',checkNetwork)
+
+
  function home(){
-  settings();panel('Home');alertText('');$('Setup').hidden=!!lan&&!lan.teacher
+  settings();panel('Home');alertText('');$('Setup').hidden=!!lan&&!lan.teacher;$('Home').classList.remove('student');checkNetwork()
   $('Label').value=el('classGroup').value.trim();$('Lang').value=state.lang
   $('Words').value=customWordsInput.value;$('Pack').value=state.wordPack==='lesson'?'lesson'+el('lessonLevel').value:['review','standard','dictation'].includes(state.wordPack)?'animals':state.wordPack
   $('Words').hidden=$('Pack').value!=='custom'
@@ -11044,28 +11163,28 @@ function setupArena(){
   state.gameType='battle';state.wordPack='animals';resetGame(true)
  }
  function subscribe(){
-  if(lan||a.demo||!window.WebSocket||!a.r.channel||socket)return
+  if(lan||a.demo||a.host||!window.WebSocket||!a.r.channel||socket)return
   const s=socket=new WebSocket(cloud.url.replace('https:','wss:')+'/realtime/v1/websocket?apikey='+encodeURIComponent(cloud.key)+'&vsn=1.0.0')
-  let ref=0;const send=(topic,event,payload)=>s.send(JSON.stringify({topic,event,payload,ref:String(++ref)}))
+  let ref=0;const send=(topic,event,payload)=>s.send(JSON.stringify({topic,event,payload,ref:String(++ref),...(event==='phx_join'?{join_ref:'1'}:{})}))
   s.onopen=()=>{if(socket!==s)return;send('realtime:'+a.r.channel,'phx_join',{config:{broadcast:{self:false,ack:false},presence:{enabled:false},postgres_changes:[],private:false}})
    heartbeat=setInterval(()=>{if(s.readyState===1)send('phoenix','heartbeat',{})},23000)}
   s.onmessage=evt=>{try{if(JSON.parse(evt.data).event==='broadcast'&&performance.now()-last>100)sync()}catch{}}
   s.onclose=()=>{if(socket===s){clearInterval(heartbeat);socket=null;const id=serial;setTimeout(()=>{if(a&&id===serial)subscribe()},10000)}}
  }
- async function rpc(q){
-  if(engine)return engine(q)
-  if(!lan&&!cloudOK())throw Error('เปิดผ่านเครื่องครูบนเครือข่ายเดียวกัน หรือตั้งค่า Supabase ให้ครบ')
+ async function rpc(q,bearer){
+  if(engine&&q.op!=='ping'&&q.op!=='teacher'&&q.op!=='history')return engine(q)
+  if(!lan&&!cloudOK())throw Error('โหลดการตั้งค่าออนไลน์ไม่สำเร็จ กรุณารีเฟรชหน้าเว็บ')
   const ac=new AbortController(),tm=setTimeout(()=>ac.abort(),4500)
   try{
-   const r=await fetch(lan?'/arena':cloud.url+'/rest/v1/rpc/hk_arena',{method:'POST',headers:{'Content-Type':'application/json',...(lan?{}:{apikey:cloud.key})},body:JSON.stringify(lan?q:{q}),signal:ac.signal,referrerPolicy:'no-referrer',redirect:'error'})
+   const r=await fetch(lan?'/arena':cloud.url+'/rest/v1/rpc/hk_arena',{method:'POST',headers:{'Content-Type':'application/json',...(lan?{}:{apikey:cloud.key}),...(bearer?{Authorization:'Bearer '+bearer}:{})},body:JSON.stringify(lan?q:{q}),signal:ac.signal,referrerPolicy:'no-referrer',redirect:'error'})
    const obj=await r.json()
-   if(!r.ok||obj.error)throw Error(obj.error||obj.message||'ตรวจการติดตั้ง arena.sql')
+   if(!r.ok||obj.error)throw Error(r.status===429?'มีการเชื่อมต่อจำนวนมาก รอสักครู่แล้วลองใหม่':obj.code==='P0001'||lan?obj.error||obj.message:'เชื่อมต่อห้องไม่ได้ กรุณาลองอีกครั้ง')
    return obj
   }finally{clearTimeout(tm)}
  }
  function makeLink(){
   link=a.demo?'':(lan?($('IP').value||lan.urls[0]||''):(/^https?:$/.test(location.protocol)?location.href.split('#')[0]:''));if(link){link+='#room='+a.code
-   if(!lan&&cloudOK())link+='&ref='+cloud.url.split('//')[1].split('.')[0]+'&pub='+cloud.key
+   
   }
   qr=link?qrSVG(link):'';$('Link').disabled=!link
  }
@@ -11104,7 +11223,7 @@ function setupArena(){
    const payload={op,token:a.token,code:a.code,round:a.r?.round,...extras}
    if(op==='create'&&!lan&&!a.demo)payload.pin=$('Pin').value.trim()
    if(!a.host&&a.game&&a.r?.round===a.game.round)payload.stats={hits:a.game.hits,tries:a.game.tries,combo:a.game.combo}
-   const r=await rpc(payload)
+   const r=await rpc(payload,op==='create'&&!lan&&!a.demo&&!payload.pin?await teacherAccess():null)
    if(id!==serial)return
    if(r.closed){teardown();return}
    const first=!a.r,changed=!first&&a.r.round!==r.round
@@ -11124,11 +11243,12 @@ function setupArena(){
     try{subscribe()}catch{}
    }
    if(a.host&&r.phase==='done')records.set(r.round,r)
+   if(a.host)$('Saved').textContent=a.demo?'โหมดทดลอง · คะแนนจำลอง ไม่บันทึกออนไลน์':r.archived?'✓ บันทึกผลรอบนี้ในประวัติครูแล้ว':grant?(r.phase==='done'?'กำลังบันทึกผล กรุณาเปิดหน้าต่างไว้':'ห้องออนไลน์ · สูงสุด 50 คน · ระบบบันทึกผลหลังจบรอบ'):'ห้องชั่วคราว · ส่งออก Excel ก่อนปิดห้อง'
    alertText('');persist();renderAt=0;draw()
   }catch(e){
    if(id!==serial||!a)return
    const msg=e.name==='AbortError'||e.name==='TypeError'?'เชื่อมต่อไม่ได้ ตรวจเครือข่ายและที่อยู่เซิร์ฟเวอร์':e.message
-   if(!a.r){engine=null;a=null;panel('Home')}
+   if(!a.r){engine=null;a=null;panel('Home');D.scrollTop=0}
    else if(op==='sync'){
     a.lost=true
     if(/ไม่พบห้อง|ไม่มีสิทธิ์/.test(msg)){teardown();home()}
@@ -11238,34 +11358,33 @@ function setupArena(){
  click('Ready',()=>{sound.init();request('ready')})
  click('Stop',()=>{if(confirm('จบรอบนี้ทุกเครื่องและรวมคะแนนเลยหรือไม่'))request('finish')})
  click('Exit',async()=>{
-  if(!a){$('Pin').value='';D.close();return}
+  if(!a){$('Pin').value='';$('Password').value='';D.close();return}
+  if(a.host&&!a.demo&&!a.lost&&a.r&&['run','pause'].includes(a.r.phase)){alertText('กดจบรอบและรอรวมคะแนนก่อนปิดห้อง');return}
+  if(a.host&&!a.demo&&a.r?.phase==='done'&&now()-a.r.at<2600){alertText('กรุณารอรวมคะแนนก่อนปิดห้อง');return}
   if(!confirm(a.host?'ปิดห้องและจอคะแนนหรือไม่ ควรส่งออกผลก่อนปิด':'ต้องการออกจากการแข่งขันหรือไม่'))return
   if(!a.r){teardown();return}
   try{await rpc({op:a.host?'close':'leave',token:a.token,code:a.code,round:a.r.round})}
   catch(e){if(a.host&&!confirm('ติดต่อห้องไม่ได้ ห้องอาจยังเปิดอยู่ ออกจากหน้านี้หรือไม่'))return}
-  teardown()
+  const admin=a.host&&!!grant;teardown();if(admin)home()
  })
  D.addEventListener('cancel',e=>{if(a)e.preventDefault()})
- click('Connect',()=>{const prev=cloud;cloud={url:$('URL').value.trim().replace(/\/+$/,''),key:$('Pub').value.trim()}
-  if(!cloudOK()){cloud=prev;alertText('ตรวจ URL ของ Supabase และใช้เฉพาะ sb_publishable_…');return}
-  try{localStorage.setItem('hk.live.public',JSON.stringify(cloud))}catch{}
-  settings();alertText('ตั้งค่าแล้ว ระบบจะตรวจการเชื่อมต่อเมื่อสร้างหรือเข้าห้อง')
- })
- click('Clear',()=>{cloud=defaults;try{localStorage.removeItem('hk.live.public')}catch{}settings()})
+ D.addEventListener('close',()=>{$('Password').value='';$('Pin').value=''})
  click('Launch',home);click('Quick',home)
- setInterval(()=>{if(!a?.r)return;draw();if(performance.now()-last>(a.lost?1400:800)&&!inFlight&&performance.now()-demoAt>600){demoAt=performance.now();sync()}},100)
+ setInterval(()=>{
+  if(!a?.r)return
+  draw()
+  const r=a.r,idle=r.phase==='lobby'||r.phase==='pause'||(r.phase==='done'&&now()-r.at>3600)
+  const cadence=lan||a.demo?800:a.lost?2100:a.host?(idle?1400:900):idle?2150:1050
+  if(performance.now()-last>cadence&&!inFlight&&performance.now()-demoAt>550){demoAt=performance.now();sync()}
+ },100)
  window.addEventListener('online',sync)
  window.addEventListener('pagehide',()=>{if(win&&!win.closed)win.close()})
  settings()
  const hash=new URLSearchParams(location.hash.slice(1)),code=/^\d{6}$/.test(hash.get('room'))?hash.get('room'):null
- if(code&&!lan&&hash.has('ref')&&hash.has('pub')){
-  const savedCloud=cloud;cloud={url:'https://'+hash.get('ref')+'.supabase.co',key:hash.get('pub')}
-  if(!cloudOK())cloud=savedCloud
- }
  let save
  try{save=JSON.parse(sessionStorage.getItem('hk.live.session'))}catch{}
  if(save&&save.endpoint===(lan?'lan':cloud.url)&&(!code||save.code===code)&&(!code||!save.host)){home();begin(save.host,false,save)}
- else if(code||location.hash==='#teacher'){home();if(code){$('Code').value=code;$('Setup').hidden=true;$('Name').focus()}}
+ else if(code||location.hash==='#teacher'||location.hash==='#join'){home();if(code||location.hash==='#join'){$('Code').value=code||'';$('Setup').hidden=true;$('Home').classList.add('student');$(code?'Name':'Code').focus()}}
 }
 
 

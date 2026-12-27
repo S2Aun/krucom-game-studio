@@ -1781,7 +1781,7 @@ const LOCAL_FALLBACK_CATALOG = {
       categories:['คอมพิวเตอร์','ภาษาไทย','ภาษาอังกฤษ'],
       level:'ทุกระดับ',
       plays:2,
-      description:'HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน พร้อมหน้าควบคุมครูและจอคะแนนแยก ทดลองแข่งกับผู้เล่นจำลอง 12 คนได้ทันที การแข่งหลายเครื่องต้องเชื่อมเซิร์ฟเวอร์ห้องเรียน',
+      description:'HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน แข่งออนไลน์ได้สูงสุด 50 คนต่อห้อง เข้าด้วยรหัส 6 หลักหรือ QR พร้อมจอคะแนนสดและประวัติผลสำหรับครู',
       cover:'assets/hot-keys-cover.webp',
       guide:'assets/hot-keys-guide.webp',
       playUrl:'games/hot-keys-3d/index.html',
@@ -1899,7 +1899,7 @@ async function load(){
       }catch{}
     }else model=await api('/api/catalog');
     const typingGame=model.games.find(g=>g.id==='hot-keys-3d' && g.playUrl==='games/hot-keys-3d/index.html');
-    if(typingGame && (typingGame.description==="HOT KEYS 3D • Classroom Edition ฝึกพิมพ์ไทย–อังกฤษ 5 โหมด พร้อมบทเรียน 6 ระดับ สอบ 60 วินาที ฝึกคำที่พลาด และส่งออกผลการฝึกสำหรับครู" || typingGame.description==="เกมฝึกพิมพ์ไทย–อังกฤษ WebGL 3D อัปเกรดใหม่ 4 โหมด พร้อมตารางคะแนน คำแปล 2 ภาษา คีย์บอร์ด 5 ธีม และไกด์ฝึกพิมพ์ 10 นิ้ว"))typingGame.description="HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน พร้อมหน้าควบคุมครูและจอคะแนนแยก ทดลองแข่งกับผู้เล่นจำลอง 12 คนได้ทันที การแข่งหลายเครื่องต้องเชื่อมเซิร์ฟเวอร์ห้องเรียน";
+    if(typingGame && (typingGame.description==="HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน พร้อมหน้าควบคุมครูและจอคะแนนแยก ทดลองแข่งกับผู้เล่นจำลอง 12 คนได้ทันที การแข่งหลายเครื่องต้องเชื่อมเซิร์ฟเวอร์ห้องเรียน" || typingGame.description==="HOT KEYS 3D • Classroom Edition ฝึกพิมพ์ไทย–อังกฤษ 5 โหมด พร้อมบทเรียน 6 ระดับ สอบ 60 วินาที ฝึกคำที่พลาด และส่งออกผลการฝึกสำหรับครู" || typingGame.description==="เกมฝึกพิมพ์ไทย–อังกฤษ WebGL 3D อัปเกรดใหม่ 4 โหมด พร้อมตารางคะแนน คำแปล 2 ภาษา คีย์บอร์ด 5 ธีม และไกด์ฝึกพิมพ์ 10 นิ้ว"))typingGame.description="HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน แข่งออนไลน์ได้สูงสุด 50 คนต่อห้อง เข้าด้วยรหัส 6 หลักหรือ QR พร้อมจอคะแนนสดและประวัติผลสำหรับครู";
     $('#localDemoPill').hidden=true;
     $('#privacySettings').hidden=usingLocalDemo;
     catalogReady=true;
@@ -2131,7 +2131,7 @@ async function play(id){
       if(nonce!==playNonce)return;
       const base='<base href="'+safe(new URL('.',g.playUrl).href)+'">';
       f.srcdoc=/<head\b[^>]*>/i.test(html)?html.replace(/<head\b[^>]*>/i,match=>match+base):base+html
-    }else{f.removeAttribute('srcdoc');f.src=g.playUrl==='games/hot-keys-3d/index.html'?g.playUrl+'?v=arena-94a57ec7':g.playUrl}
+    }else{f.removeAttribute('srcdoc');f.src=g.playUrl==='games/hot-keys-3d/index.html'?g.playUrl+'?v=online-8554999e':g.playUrl}
     gameTimer=setTimeout(()=>{if(nonce===playNonce&&$('#playDialog').open)gameLoading(true,'เกมใช้เวลาโหลดนาน ลองเปิดใหม่อีกครั้ง')},18000);
     recentId=id;setLocal('kru-recent',id);renderRecent();
     if(usingLocalDemo){
