@@ -961,7 +961,32 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 .game-overlay p{color:#c9cdde;margin:10px 0 16px}
 .game-overlay .spinner{display:block;width:36px;height:36px;border:3px solid rgba(255,255,255,.22);border-top-color:var(--accent);border-radius:50%;margin:0 auto 14px;animation:spin 1s linear infinite}
 @keyframes spin{to{transform:rotate(1turn)}}
-.game-modal:fullscreen{border:0;width:100%;height:100%;max-height:none;border-radius:0}
+.game-viewport{position:relative;display:flex;flex-direction:column;flex:1;min-height:0;width:100%;overflow:hidden;background:#101326}
+.game-modal.viewport-fill{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-height:none;border:0;border-radius:0}
+.game-modal .modalhead h2{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+.game-modal .screen-tab{display:none}
+.game-modal.expanded .modalhead{
+  position:absolute;inset:0 0 auto;z-index:6;transform:translateY(-100%);
+  padding-top:calc(8px + env(safe-area-inset-top));transition:transform .18s ease;
+}
+.game-modal.expanded .modalhead::after{content:"";position:absolute;inset:100% 0 auto;height:6px}
+.game-modal.expanded .modalhead.controls-open,.game-modal.expanded .modalhead:focus-within{transform:none}
+.game-modal.expanded .screen-tab{
+  display:grid;place-items:center;position:absolute;top:100%;left:50%;transform:translateX(-50%);
+  width:64px;height:19px;z-index:1;cursor:pointer;color:#fff;background:#101525bc;
+  border:1px solid #ffffff50;border-top:0;border-radius:0 0 12px 12px;touch-action:manipulation;
+}
+.screen-tab::before{content:"";width:20px;height:3px;border-radius:3px;background:currentColor}
+@media (any-pointer:coarse){
+  .game-modal.expanded .screen-tab{height:calc(28px + env(safe-area-inset-top));padding-top:env(safe-area-inset-top)}
+  .game-modal.expanded .modalhead::after{display:none}
+}
+@media(max-width:640px){
+  .game-modal .modalhead{padding:7px 8px;gap:6px}
+  .game-modal .modalhead h2{font-size:14px}
+  .game-modal .modalhead .button{padding:8px 10px;min-height:40px;font-size:13px;white-space:nowrap}
+}
+@media(prefers-reduced-motion:reduce){.game-modal.expanded .modalhead{transition:none}}
 
 /* Admin Modal */
 .admin-modal{width:min(1140px,96vw)}
@@ -1694,12 +1719,14 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
 </dialog>
 
 <dialog id="playDialog" class="game-modal" aria-labelledby="playTitle">
+  <div id="gameViewport" class="game-viewport">
   <div class="modalhead">
     <h2 id="playTitle">เกม</h2>
     <div class="actions">
-      <button class="button ghost" id="fullScreenBtn"><svg class="ico" aria-hidden="true"><use href="#ico-expand"></use></svg> เต็มจอ</button>
+      <button class="button ghost" id="fullScreenBtn" type="button" aria-pressed="false"><svg class="ico" aria-hidden="true"><use href="#ico-expand"></use></svg> <span>เต็มจอ</span></button>
       <button class="button ghost" data-close="playDialog">ออกจากเกม</button>
     </div>
+    <button type="button" class="screen-tab" id="gameControlsTab" aria-label="แสดงปุ่มควบคุมเกม"></button>
   </div>
   <div class="frame-wrap">
     <iframe id="gameFrame" class="gameframe" title="เกมการเรียนรู้" sandbox="allow-scripts allow-forms allow-pointer-lock allow-modals allow-downloads" referrerpolicy="no-referrer" allow="fullscreen; autoplay" allowfullscreen src="about:blank"></iframe>
@@ -1711,6 +1738,7 @@ dialog::backdrop{background:rgba(7,9,20,.82);backdrop-filter:blur(8px)}
         <button id="gameRetry" class="button primary" hidden>ลองเปิดเกมใหม่</button>
       </div>
     </div>
+  </div>
   </div>
 </dialog>
 
@@ -2193,13 +2221,86 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if((e.key==='Enter'||e.key===' ')&&e.target.matches('[data-detail][role=button]')){e.preventDefault();showDetail(e.target.dataset.detail)}
 });
-$('#playDialog').addEventListener('close',()=>{
-  ++playNonce;clearTimeout(gameTimer);playingId=null;
-  $('#gameFrame').onload=null;$('#gameFrame').removeAttribute('srcdoc');$('#gameFrame').src='about:blank';gameLoading(false);
-  if(document.fullscreenElement===$('#playDialog'))document.exitFullscreen().catch(()=>{});
-});
-document.addEventListener('fullscreenchange',()=>{$('#fullScreenBtn').textContent=document.fullscreenElement?'ออกจากเต็มจอ':'เต็มจอ'});
-$('#fullScreenBtn').onclick=async()=>{try{document.fullscreenElement?await document.exitFullscreen():await $('#playDialog').requestFullscreen()}catch{toast('เบราว์เซอร์ไม่รองรับการเต็มจอ')}};
+// Fullscreen targets a permanent child of the dialog. Never move or reload the game iframe.
+(()=>{
+  const dialog=$('#playDialog'), viewport=$('#gameViewport'), frame=$('#gameFrame');
+  const bar=viewport.querySelector('.modalhead'), toggle=$('#fullScreenBtn'), tab=$('#gameControlsTab');
+  const current=()=>document.fullscreenElement||document.webkitFullscreenElement;
+  const native=()=>current()===viewport;
+  const expanded=()=>dialog.classList.contains('expanded');
+  const focusGame=()=>{if(dialog.open)frame.focus({preventScroll:true})};
+  let timer, pending=false, lastExit=-Infinity;
+  function showBar(show,delay=0){
+    clearTimeout(timer);
+    bar.classList.toggle('controls-open',show);
+    if(delay)timer=setTimeout(()=>showBar(false),delay);
+  }
+  function escapeInFrame(e){
+    if(e.key==='Escape' && expanded() && !native()){
+      e.preventDefault();e.stopPropagation();setMode(false);
+    }
+  }
+  function listenForEscape(on){
+    // Sandboxed and cross-origin games use the always accessible top tab.
+    try{frame.contentDocument?.[on?'addEventListener':'removeEventListener']('keydown',escapeInFrame,true)}catch{}
+  }
+  function setMode(on,fill=false){
+    if(expanded()&&!on)lastExit=performance.now();
+    dialog.classList.toggle('expanded',on);
+    dialog.classList.toggle('viewport-fill',on&&fill);
+    toggle.querySelector('span').textContent=on?(fill?'ย่อหน้าจอ':'ออกจากเต็มจอ'):'เต็มจอ';
+    toggle.setAttribute('aria-pressed',String(on));
+    listenForEscape(on&&fill);
+    showBar(on,on?1800:0);
+    focusGame();
+  }
+  async function leave(){
+    if(!native()){setMode(false);return}
+    try{await (document.exitFullscreen||document.webkitExitFullscreen).call(document)}
+    catch{if(native())showBar(true)}
+  }
+  function sync(){
+    if(native()){
+      if(!dialog.open){void leave();return}
+      if(!expanded()||dialog.classList.contains('viewport-fill'))setMode(true);
+    }else if(expanded()&&!dialog.classList.contains('viewport-fill'))setMode(false);
+  }
+  document.addEventListener('fullscreenchange',sync);
+  document.addEventListener('webkitfullscreenchange',sync);
+  frame.addEventListener('load',()=>{if(dialog.classList.contains('viewport-fill'))listenForEscape(true)});
+  toggle.onclick=async()=>{
+    if(pending)return;
+    pending=true;
+    const nonce=playNonce;
+    try{
+      if(expanded()||native()){await leave();return}
+      const request=viewport.requestFullscreen||viewport.webkitRequestFullscreen;
+      if(!request)throw new Error('Fullscreen unavailable');
+      await request.call(viewport);
+      sync();
+    }catch{
+      if(dialog.open&&nonce===playNonce&&!native())setMode(true,true);
+    }finally{pending=false}
+  };
+  bar.addEventListener('pointerenter',e=>{if(expanded()&&e.pointerType==='mouse')showBar(true)});
+  bar.addEventListener('pointerleave',e=>{if(expanded()&&bar.classList.contains('controls-open')&&e.pointerType==='mouse')showBar(true,450)});
+  tab.onclick=e=>{
+    if(!expanded())return;
+    showBar(true,3500);
+    if(e.detail)focusGame();else toggle.focus({preventScroll:true});
+  };
+  dialog.addEventListener('cancel',e=>{
+    if(expanded()||native()){
+      e.preventDefault();void leave();
+    }else if(performance.now()-lastExit<400)e.preventDefault();
+  });
+  dialog.addEventListener('close',()=>{
+    if(native())void leave();
+    setMode(false);
+    ++playNonce;clearTimeout(gameTimer);playingId=null;
+    frame.onload=null;frame.removeAttribute('srcdoc');frame.src='about:blank';gameLoading(false);
+  });
+})();
 
 /* ==========================================================================
    ADMIN PANEL (100% ORIGINAL API CONTRACTS + ZIP UNPACKER PRESERVED)
