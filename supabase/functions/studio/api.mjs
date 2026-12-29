@@ -1,4 +1,4 @@
-// Studio v8. The three GitHub games remain in their original directories.
+// Studio v8. The GitHub games remain in their original directories.
 const initial={
   settings:{theme:'cyber',name:'KRUCOM GAME STUDIO',accent:'',featured:'word-battle-arena-3d'},
   games:[
@@ -41,7 +41,24 @@ const initial={
   ]
 };
 const defaultSettings=initial.settings;
-const builtins=initial.games.map((g,i)=>({...g,createdAt:'2026-12-19T0'+(3-i)+':00:00Z',prefix:'bundled'}));
+initial.games.push({
+  "id": "nongphai-echo",
+  "title": "โรงเรียนร้างบ้านหนองไผ่",
+  "categories": [
+    "สยองขวัญ",
+    "สืบสวนไขปริศนา",
+    "เกมเพื่อการศึกษา"
+  ],
+  "level": "ประถมปลาย–มัธยม",
+  "plays": 0,
+  "description": "คืนขานชื่อ — เงาฝน • คืนหนึ่งในปี พ.ศ. 2512 เกิดเพลิงไหม้โรงเรียนกลางพายุฝน ครูละเอียดขานชื่อนักเรียนได้เพียงสี่คน แล้วเด็กคนที่ห้าหายไปไหน ร่วมค้นหาความจริงที่ถูกปิดบังมานานหลายสิบปี • 26 ภารกิจ • 5 ตัวละคร • ป.4–ม.6",
+  "cover": "assets/nongphai-echo-cover.svg",
+  "playUrl": "games/nongphai-echo/index.html",
+  "trusted": true,
+  "createdAt": "2026-12-29T16:00:00Z",
+  "deleted": false
+});
+const builtins=initial.games.map((g,i)=>({...g,createdAt:g.createdAt||'2026-12-19T0'+(3-i)+':00:00Z',prefix:'bundled'}));
 const themes=new Set(['cyber','red','purple','emerald','gold','minimal']);
 const json=(data,status=200)=>new Response(JSON.stringify(data),{status,headers:{'Content-Type':'application/json;charset=utf-8','Cache-Control':'no-store','X-Content-Type-Options':'nosniff'}});
 const err=(msg,status)=>json({error:msg},status);
@@ -62,7 +79,7 @@ function canAdmin(request,env){return !!env.owner && env.uid===env.owner}
 
 async function imageUpload(file,env,key){if(!(file instanceof File)||file.size>5*1024*1024||!file.size)throw Error('ภาพต้องมีขนาดไม่เกิน 5 MB');const ab=await file.arrayBuffer(),b=new Uint8Array(ab);let ext=b[0]===0x89&&b[1]===0x50&&b[2]===0x4e&&b[3]===0x47?'png':b[0]===0xff&&b[1]===0xd8?'jpg':String.fromCharCode(...b.slice(0,4))==='RIFF'&&String.fromCharCode(...b.slice(8,12))==='WEBP'?'webp':null;if(!ext)throw Error('รองรับภาพ PNG JPEG WebP เท่านั้น');let path=key+'.'+ext;await env.BUCKET.put(path,ab,{httpMetadata:{contentType:fileTypes[ext]}});return '/media/'+pathUrl(path)}
 function limitedString(x,n){return typeof x==='string'?x.trim().slice(0,n):''}
-async function updateGame(req,env){if(Number(req.headers.get('content-length')||0)>32*1024*1024)return err('ไฟล์ใหญ่เกินกำหนด',413);let form=await req.formData(),m;try{m=JSON.parse(form.get('meta')||'{}')}catch{return err('ข้อมูลเกมไม่ถูกต้อง',400)}if(!m||typeof m!=='object'||Array.isArray(m))return err('ข้อมูลเกมไม่ถูกต้อง',400);let all=await rows(env),old=all.find(g=>g.id===m.id&&!g.deleted);if(m.id&&!old)return err('ไม่พบเกมที่ต้องการแก้ไข',404);let id=old?.id||crypto.randomUUID(),title=limitedString(m.title,100),description=limitedString(m.description,600),categories=Array.isArray(m.categories)?[...new Set(m.categories.map(c=>limitedString(c,32)).filter(Boolean))].slice(0,8):[];if(!title||!description||!categories.length)return err('กรอกชื่อเกม รายละเอียด และหมวดหมู่',400);let level=['ทุกระดับ','อนุบาล','ประถมต้น','ประถมปลาย','มัธยม'].includes(m.level)?m.level:'ทุกระดับ';if(m.publishedAt&&!Number.isFinite(Date.parse(m.publishedAt)))return err('วันเผยแพร่ไม่ถูกต้อง',400);let g={...old,id,title,description,categories,level,draft:typeof m.draft==='boolean'?m.draft:!!old?.draft,publishedAt:m.publishedAt||'',createdAt:old?.createdAt||new Date().toISOString()};let files=form.getAll('files');
+async function updateGame(req,env){if(Number(req.headers.get('content-length')||0)>32*1024*1024)return err('ไฟล์ใหญ่เกินกำหนด',413);let form=await req.formData(),m;try{m=JSON.parse(form.get('meta')||'{}')}catch{return err('ข้อมูลเกมไม่ถูกต้อง',400)}if(!m||typeof m!=='object'||Array.isArray(m))return err('ข้อมูลเกมไม่ถูกต้อง',400);let all=await rows(env),old=all.find(g=>g.id===m.id&&!g.deleted);if(m.id&&!old)return err('ไม่พบเกมที่ต้องการแก้ไข',404);let id=old?.id||crypto.randomUUID(),title=limitedString(m.title,100),description=limitedString(m.description,600),categories=Array.isArray(m.categories)?[...new Set(m.categories.map(c=>limitedString(c,32)).filter(Boolean))].slice(0,8):[];if(!title||!description||!categories.length)return err('กรอกชื่อเกม รายละเอียด และหมวดหมู่',400);let level=['ทุกระดับ','อนุบาล','ประถมต้น','ประถมปลาย','มัธยม','ประถมปลาย–มัธยม'].includes(m.level)?m.level:'ทุกระดับ';if(m.publishedAt&&!Number.isFinite(Date.parse(m.publishedAt)))return err('วันเผยแพร่ไม่ถูกต้อง',400);let g={...old,id,title,description,categories,level,draft:typeof m.draft==='boolean'?m.draft:!!old?.draft,publishedAt:m.publishedAt||'',createdAt:old?.createdAt||new Date().toISOString()};let files=form.getAll('files');
 if(m.paths){
  if(!Array.isArray(m.paths)||files.length!==m.paths.length||m.paths.some(x=>!validPath(x)))return err('ตรวจสอบชื่อไฟล์ใน ZIP',400);
  files=files.map((f,i)=>new File([f],m.paths[i]));
@@ -179,7 +196,7 @@ async function getAnalytics(url,env){
 }
 
 async function route(request,env){const url=new URL(request.url),p=url.pathname,m=request.method;try{
-if(p==='/api/catalog'&&m==='GET'){let games=await rows(env);return json({games:games.filter(isPublished).map(expose),settings:await getSettings(env)})}
+if(p==='/api/catalog'&&m==='GET'){let games=await rows(env);return json({bundledIds:builtins.map(g=>g.id),games:games.filter(isPublished).map(expose),settings:await getSettings(env)})}
 if(p.startsWith('/media/')){let key=decodeURIComponent(p.slice(7));if(!key.startsWith('images/')||!validPath(key))return err('ไม่พบภาพ',404);let object=await env.BUCKET.get(key);if(!object)return err('ไม่พบภาพ',404);return asset(object.body,object.httpMetadata?.contentType||'application/octet-stream',{'Content-Security-Policy':"default-src 'none'; sandbox"})}
 if(p.startsWith('/gamefiles/')&&(m==='GET'||m==='HEAD')){let [, ,encoded,...rest]=p.split('/'),id=decodeURIComponent(encoded),rel=rest.map(decodeURIComponent).join('/');if(!validPath(rel))return err('ไม่พบไฟล์เกม',404);let g=(await rows(env)).find(x=>x.id===id);if(!g||g.prefix==='bundled'||!isPublished(g))return err('ไม่พบเกม',404);let object=await env.BUCKET.get(g.prefix+'/'+rel);if(!object)return err('ไม่พบไฟล์เกม',404);return asset(m==='HEAD'?null:object.body,fileTypes[rel.split('.').pop().toLowerCase()]||'application/octet-stream',{...gameHeaders,'Cache-Control':'no-store'})}
 if(p==='/api/play'&&m==='POST'){const {id}=await request.json(),g=(await rows(env)).find(x=>x.id===id&&isPublished(x));if(!g)return err('ไม่พบเกม',404);const {plays,deleted,...data}=g;await env.DB.prepare('INSERT INTO games(id,data,deleted,plays) VALUES(?,?,0,?) ON CONFLICT(id) DO UPDATE SET plays=games.plays+1').bind(id,JSON.stringify(data),plays+1).run();return json({ok:true})}

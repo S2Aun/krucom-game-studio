@@ -1903,6 +1903,16 @@ async function api(url,options={}){
   return studioAssets(await r.json());
 }
 
+// GitHub Pages can publish built-in games before the studio API is deployed.
+// Once the API manages an ID it also owns visibility (including drafts and deletions).
+function withPublishedGame(catalog){
+  const game=LOCAL_FALLBACK_CATALOG.games.find(g=>g.id==='nongphai-echo');
+  if(catalog.bundledIds?.includes(game.id)||catalog.games.some(g=>g.id===game.id||g.playUrl===game.playUrl))return catalog;
+  let plays=0;
+  try{plays=Number(JSON.parse(localStorage.getItem('kru-local-plays')||'{}')[game.id])||0}catch{}
+  return {...catalog,games:[{...game,plays,siteOnly:true},...catalog.games]};
+}
+
 async function load(){
   $('#gamegrid').setAttribute('aria-busy','true');
   try{
@@ -1914,7 +1924,7 @@ async function load(){
         const saved=JSON.parse(localStorage.getItem('kru-local-plays')||'{}');
         for(const g of model.games)if(typeof saved[g.id]==='number')g.plays=Math.max(g.plays||0,saved[g.id])
       }catch{}
-    }else model=await api('/api/catalog');
+    }else model=withPublishedGame(await api('/api/catalog'));
     const typingGame=model.games.find(g=>g.id==='hot-keys-3d' && g.playUrl==='games/hot-keys-3d/index.html');
     if(typingGame && (typingGame.description==="HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน แข่งออนไลน์ได้สูงสุด 50 คนต่อห้อง เข้าด้วยรหัส 6 หลักหรือ QR พร้อมจอคะแนนสดและประวัติผลสำหรับครู" || typingGame.description==="HOT KEYS 3D • Classroom Arena ฝึกพิมพ์ไทย–อังกฤษ 7 โหมด 10 บทเรียน พร้อมหน้าควบคุมครูและจอคะแนนแยก ทดลองแข่งกับผู้เล่นจำลอง 12 คนได้ทันที การแข่งหลายเครื่องต้องเชื่อมเซิร์ฟเวอร์ห้องเรียน" || typingGame.description==="HOT KEYS 3D • Classroom Edition ฝึกพิมพ์ไทย–อังกฤษ 5 โหมด พร้อมบทเรียน 6 ระดับ สอบ 60 วินาที ฝึกคำที่พลาด และส่งออกผลการฝึกสำหรับครู" || typingGame.description==="เกมฝึกพิมพ์ไทย–อังกฤษ WebGL 3D อัปเกรดใหม่ 4 โหมด พร้อมตารางคะแนน คำแปล 2 ภาษา คีย์บอร์ด 5 ธีม และไกด์ฝึกพิมพ์ 10 นิ้ว"))typingGame.description=LOCAL_FALLBACK_CATALOG.games.find(g=>g.id==='hot-keys-3d').description;
     $('#localDemoPill').hidden=true;
@@ -2100,7 +2110,7 @@ function showDetail(id){
           <button class="button primary" data-play="${safe(g.id)}">${ico('play')} เริ่มเล่น</button>
           ${g.guide?`<button class="button ghost" data-guide="${safe(g.id)}">คู่มือการเล่น</button>`:''}
           <button class="button ghost" data-share="${safe(g.id)}">แชร์เกม</button>
-          <button class="button ghost" data-community="${safe(g.id)}">เสนอแนะเกมนี้</button>
+          <button class="button ghost" data-community="${safe(g.id)}">${g.siteOnly?'เสนอแนะผ่านเว็บไซต์':'เสนอแนะเกมนี้'}</button>
         </div>
       </div>
     </div>`;
@@ -2151,7 +2161,7 @@ async function play(id){
     }else{f.removeAttribute('srcdoc');f.src=g.playUrl==='games/hot-keys-3d/index.html'?g.playUrl+'?v=clean-6e77e8e5':g.playUrl}
     gameTimer=setTimeout(()=>{if(nonce===playNonce&&$('#playDialog').open)gameLoading(true,'เกมใช้เวลาโหลดนาน ลองเปิดใหม่อีกครั้ง')},18000);
     recentId=id;setLocal('kru-recent',id);renderRecent();
-    if(usingLocalDemo){
+    if(usingLocalDemo||g.siteOnly){
       g.plays=(g.plays||0)+1;
       try{
         const savedPlays=JSON.parse(localStorage.getItem('kru-local-plays')||'{}');
@@ -2238,7 +2248,7 @@ $('#adminbody').onclick=async e=>{
   if(b.dataset.delete&&confirm('นำเกมนี้ออกจากคลัง? สามารถกู้คืนได้ภายหลัง')){adminBusy=true;b.disabled=true;try{await api('/api/admin/delete',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({id:b.dataset.delete})});await refreshAdmin();toast('นำเกมออกแล้ว')}catch(e){toast(e.message);b.disabled=false}finally{adminBusy=false}}
 };
 
-async function refreshAdmin(){const d=await api('/api/admin');adminGames=d.games;model.settings=d.settings;model=await api('/api/catalog');render();applyTheme();renderAdmin()}
+async function refreshAdmin(){const d=await api('/api/admin');adminGames=d.games;model.settings=d.settings;model=withPublishedGame(await api('/api/catalog'));render();applyTheme();renderAdmin()}
 async function saveDesign(e){e.preventDefault();if(adminBusy)return;adminBusy=true;let btn=e.target.querySelector('button[type=submit]'),f=new FormData(e.target);btn.disabled=true;try{await api('/api/admin/settings',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:f.get('name'),theme:f.get('theme'),accent:f.get('useAccent')?f.get('accent'):'',featured:f.get('featured'),intro:f.get('intro'),banner:f.get('banner'),hero:await readHero(f)})});visitorTheme=null;visitorAccent=null;setLocal('kru-theme',null);setLocal('kru-accent',null);await refreshAdmin();toast('บันทึกธีมเว็บไซต์แล้ว')}catch(e){toast(e.message);btn.disabled=false}finally{adminBusy=false}}
 
 const validPath=p=>p&&p.length<220&&!p.startsWith('/')&&!p.includes('\\')&&!p.split('/').some(x=>x==='..'||x===''||x==='.')&&!p.includes('\0');
@@ -2303,7 +2313,7 @@ const communityPost=(url,data)=>api(url,{method:'POST',headers:{'Content-Type':'
 function fillCommunityGames(){
   for(const [sel,label] of [['#messageGame','เว็บไซต์โดยรวม'],['#commentGame','ทุกเกมและเว็บไซต์']]){
     const el=$(sel),old=el.value;
-    el.innerHTML='<option value="">'+label+'</option>'+model.games.map(g=>'<option value="'+safe(g.id)+'">'+safe(g.title)+'</option>').join('');
+    el.innerHTML='<option value="">'+label+'</option>'+model.games.filter(g=>!g.siteOnly).map(g=>'<option value="'+safe(g.id)+'">'+safe(g.title)+'</option>').join('');
     if(model.games.some(g=>g.id===old))el.value=old;
   }
 }
@@ -2355,7 +2365,7 @@ $('#commentGame').onchange=()=>{commentsPage=1;loadComments()};
 $('#refreshComments').onclick=()=>{commentsPage=1;loadComments()};
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-community],[data-page="comments"]');if(!b)return;
-  if(b.dataset.community){if($('#detailDialog').open)$('#detailDialog').close();$('#messageGame').value=b.dataset.community;setCommunityKind('feedback');location.hash='#community';$('#messageText').focus({preventScroll:true})}
+  if(b.dataset.community){if($('#detailDialog').open)$('#detailDialog').close();const game=model.games.find(g=>g.id===b.dataset.community);$('#messageGame').value=game?.siteOnly?'':b.dataset.community;if(game?.siteOnly&&!$('#messageText').value)$('#messageText').value='['+game.title+'] ';setCommunityKind('feedback');location.hash='#community';$('#messageText').focus({preventScroll:true})}
   else{commentsPage=Number(b.dataset.value);loadComments()}
 });
 
