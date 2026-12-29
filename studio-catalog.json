@@ -1,6 +1,23 @@
 {
   "games": [
     {
+      "id": "nongphai-echo",
+      "title": "โรงเรียนร้างบ้านหนองไผ่",
+      "categories": [
+        "สยองขวัญ",
+        "สืบสวนไขปริศนา",
+        "เกมเพื่อการศึกษา"
+      ],
+      "level": "ประถมปลาย–มัธยม",
+      "plays": 0,
+      "description": "คืนขานชื่อ — เงาฝน • คืนหนึ่งในปี พ.ศ. 2512 เกิดเพลิงไหม้โรงเรียนกลางพายุฝน ครูละเอียดขานชื่อนักเรียนได้เพียงสี่คน แล้วเด็กคนที่ห้าหายไปไหน ร่วมค้นหาความจริงที่ถูกปิดบังมานานหลายสิบปี • 26 ภารกิจ • 5 ตัวละคร • ป.4–ม.6",
+      "cover": "assets/nongphai-echo-cover.svg",
+      "playUrl": "games/nongphai-echo/index.html",
+      "trusted": true,
+      "createdAt": "2026-12-29T16:00:00Z",
+      "deleted": false
+    },
+    {
       "id": "khaohom-world-3d",
       "title": "KHAO HOM WORLD 3D",
       "categories": [

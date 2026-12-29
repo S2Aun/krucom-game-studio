@@ -1764,6 +1764,23 @@ const LOCAL_FALLBACK_CATALOG = {
   settings:{theme:'cyber',name:'KRUCOM GAME STUDIO',accent:'',featured:'word-battle-arena-3d'},
   games:[
     {
+      "id": "nongphai-echo",
+      "title": "โรงเรียนร้างบ้านหนองไผ่",
+      "categories": [
+        "สยองขวัญ",
+        "สืบสวนไขปริศนา",
+        "เกมเพื่อการศึกษา"
+      ],
+      "level": "ประถมปลาย–มัธยม",
+      "plays": 0,
+      "description": "คืนขานชื่อ — เงาฝน • คืนหนึ่งในปี พ.ศ. 2512 เกิดเพลิงไหม้โรงเรียนกลางพายุฝน ครูละเอียดขานชื่อนักเรียนได้เพียงสี่คน แล้วเด็กคนที่ห้าหายไปไหน ร่วมค้นหาความจริงที่ถูกปิดบังมานานหลายสิบปี • 26 ภารกิจ • 5 ตัวละคร • ป.4–ม.6",
+      "cover": "assets/nongphai-echo-cover.svg",
+      "playUrl": "games/nongphai-echo/index.html",
+      "trusted": true,
+      "createdAt": "2026-12-29T16:00:00Z",
+      "deleted": false
+    },
+    {
       id:'khaohom-world-3d',
       title:'KHAO HOM WORLD 3D',
       categories:['คณิตศาสตร์','ภาษาไทย','วิทยาศาสตร์','เทคโนโลยี','สังคมศึกษา','ภาษาอังกฤษ'],
@@ -1950,7 +1967,7 @@ function render(){
 function drawGames(){
   if(!catalogReady)return;
   let q=$('#search').value.toLowerCase().trim(), level=$('#level').value;
-  let list=model.games.filter(g=>(!cat||(g.categories||[]).includes(cat))&&(!level||g.level===level||g.level==='ทุกระดับ')&&(!q||[g.title,g.description,...g.categories].join(' ').toLowerCase().includes(q)));
+  let list=model.games.filter(g=>(!cat||(g.categories||[]).includes(cat))&&(!level||g.level===level||g.level==='ทุกระดับ'||(g.level==='ประถมปลาย–มัธยม'&&['ประถมปลาย','มัธยม'].includes(level)))&&(!q||[g.title,g.description,...g.categories].join(' ').toLowerCase().includes(q)));
   list=list.filter(g=>!favoritesOnly||favorites.has(g.id));
   let sort=$('#sort').value;
   if(sort==='popular')list.sort((a,b)=>(b.plays||0)-(a.plays||0));
@@ -2199,7 +2216,7 @@ function renderAdmin(){
     html+='<div class="adminstats"><div class="stat"><small>เกมในคลัง</small><strong>'+active.length+'</strong></div><div class="stat"><small>เผยแพร่แล้ว</small><strong>'+live.length+'</strong></div><div class="stat"><small>ฉบับร่าง / รอเผยแพร่</small><strong>'+(active.length-live.length)+'</strong></div><div class="stat"><small>ครั้งที่เปิดเกม</small><strong>'+active.reduce((n,g)=>n+(g.plays||0),0)+'</strong></div></div><div class="admin-summary-head"><h3>รายการเกม</h3><button class="button primary" data-admin-tab="edit">'+ico('plus')+' เพิ่มเกมใหม่</button></div>'+adminTable(active)+(removed.length?'<h3 class="admin-section-title">นำออกจากคลัง · กู้คืนได้</h3>'+adminTable(removed):'');
   }else if(adminTab==='edit'){
     let g=adminGames.find(x=>x.id===editId)||{};
-    html+='<form id="gameForm"><div class="formgrid"><label class="full">ชื่อเกม<input required maxlength="100" name="title" class="field" value="'+safe(g.title)+'"></label><label>หมวดหมู่ (คั่นด้วยเครื่องหมาย ,)<input required name="categories" class="field" value="'+safe((g.categories||[]).join(', '))+'" placeholder="ภาษาอังกฤษ, คณิตศาสตร์"></label><label>ระดับชั้น<select class="field" name="level">'+['ทุกระดับ','อนุบาล','ประถมต้น','ประถมปลาย','มัธยม'].map(l=>'<option '+(l===g.level?'selected':'')+'>'+l+'</option>').join('')+'</select></label><label class="full">รายละเอียด<textarea required maxlength="600" class="field" name="description">'+safe(g.description)+'</textarea></label><label>ภาพปกเกม<input type="file" accept="image/png,image/jpeg,image/webp" name="cover" class="field"><small>ภาพแนวนอน 16:9</small></label><label class="full">ภาพคู่มือการเล่น (ไม่บังคับ)<input type="file" accept="image/png,image/jpeg,image/webp" name="guide" class="field"><small>จะแสดงเมื่อผู้เล่นกดปุ่มคู่มือบนการ์ดเกมเท่านั้น</small></label><label class="full">ไฟล์เกม HTML หรือ ZIP<input type="file" name="game" accept=".html,.htm,.zip" class="field" '+(!editId?'required':'')+'><small>ZIP ต้องมี index.html และไฟล์ประกอบอยู่ในโฟลเดอร์เดียวกัน ขนาดรวมไม่เกิน 20 MB</small></label><label>ตั้งเวลาเผยแพร่<input type="datetime-local" name="publishedAt" class="field" value="'+(g.publishedAt?new Date(Date.parse(g.publishedAt)-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'')+'"><small>เว้นว่างเพื่อเผยแพร่ทันที เมื่อไม่ได้เลือกฉบับร่าง</small></label><label class="full checkbox-label"><input type="checkbox" name="draft" '+(g.draft?'checked':'')+'> บันทึกเป็นฉบับร่าง (ผู้เล่นยังมองไม่เห็น)</label></div><div class="notice" id="uploadStatus" hidden></div><div class="actions" style="margin-top:22px;display:flex;gap:10px"><button class="button primary" type="submit">บันทึกเกม</button><button class="button ghost" type="button" data-admin-tab="games">ยกเลิก</button></div></form>';
+    html+='<form id="gameForm"><div class="formgrid"><label class="full">ชื่อเกม<input required maxlength="100" name="title" class="field" value="'+safe(g.title)+'"></label><label>หมวดหมู่ (คั่นด้วยเครื่องหมาย ,)<input required name="categories" class="field" value="'+safe((g.categories||[]).join(', '))+'" placeholder="ภาษาอังกฤษ, คณิตศาสตร์"></label><label>ระดับชั้น<select class="field" name="level">'+['ทุกระดับ','อนุบาล','ประถมต้น','ประถมปลาย','มัธยม','ประถมปลาย–มัธยม'].map(l=>'<option '+(l===g.level?'selected':'')+'>'+l+'</option>').join('')+'</select></label><label class="full">รายละเอียด<textarea required maxlength="600" class="field" name="description">'+safe(g.description)+'</textarea></label><label>ภาพปกเกม<input type="file" accept="image/png,image/jpeg,image/webp" name="cover" class="field"><small>ภาพแนวนอน 16:9</small></label><label class="full">ภาพคู่มือการเล่น (ไม่บังคับ)<input type="file" accept="image/png,image/jpeg,image/webp" name="guide" class="field"><small>จะแสดงเมื่อผู้เล่นกดปุ่มคู่มือบนการ์ดเกมเท่านั้น</small></label><label class="full">ไฟล์เกม HTML หรือ ZIP<input type="file" name="game" accept=".html,.htm,.zip" class="field" '+(!editId?'required':'')+'><small>ZIP ต้องมี index.html และไฟล์ประกอบอยู่ในโฟลเดอร์เดียวกัน ขนาดรวมไม่เกิน 20 MB</small></label><label>ตั้งเวลาเผยแพร่<input type="datetime-local" name="publishedAt" class="field" value="'+(g.publishedAt?new Date(Date.parse(g.publishedAt)-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16):'')+'"><small>เว้นว่างเพื่อเผยแพร่ทันที เมื่อไม่ได้เลือกฉบับร่าง</small></label><label class="full checkbox-label"><input type="checkbox" name="draft" '+(g.draft?'checked':'')+'> บันทึกเป็นฉบับร่าง (ผู้เล่นยังมองไม่เห็น)</label></div><div class="notice" id="uploadStatus" hidden></div><div class="actions" style="margin-top:22px;display:flex;gap:10px"><button class="button primary" type="submit">บันทึกเกม</button><button class="button ghost" type="button" data-admin-tab="games">ยกเลิก</button></div></form>';
   }else{
     let s=model.settings;
     html+='<form id="designForm"><div class="formgrid"><label class="full">ชื่อเว็บไซต์<input name="name" required maxlength="60" value="'+safe(s.name)+'" class="field"></label><label>ธีมหลัก<select name="theme" class="field">'+Object.entries(themeDefs).map(([k,t])=>'<option value="'+k+'" '+(s.theme===k?'selected':'')+'>'+t.label+'</option>').join('')+'</select></label><label>สีไฮไลต์ที่กำหนดเอง<input name="accent" type="color" class="field" value="'+(hex(s.accent)||themeDefs[s.theme]?.accent||'#d9ff3f')+'"><small><input type="checkbox" name="useAccent" '+(s.accent?'checked':'')+'> ใช้สีที่เลือกแทนธีม</small></label><label class="full">เกมแนะนำ<select name="featured" class="field">'+adminGames.filter(g=>!g.deleted).map(g=>'<option value="'+safe(g.id)+'" '+(s.featured===g.id?'selected':'')+'>'+safe(g.title)+'</option>').join('')+'</select></label></div><div class="actions" style="margin-top:22px"><button class="button primary" type="submit">บันทึกการตั้งค่า</button></div></form><p class="notice">ธีมนี้เป็นค่าเริ่มต้นของผู้เข้าชมทุกคน ผู้เล่นสามารถเลือกธีมส่วนตัวได้จากปุ่มเปลี่ยนธีมด้านบน</p>';
